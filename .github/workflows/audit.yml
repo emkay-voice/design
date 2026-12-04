@@ -1,10 +1,10 @@
-# Every Monday: check emkay-voice's skills and plugins against the design guide
+# Every day: check emkay-voice's skills and plugins against the design guide
 # and keep one issue ("Design audit") up to date with what is missing.
 name: Design audit
 
 on:
   schedule:
-    - cron: "17 6 * * 1"
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:

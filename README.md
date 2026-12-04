@@ -23,7 +23,7 @@ skill can move to OpenVoiceOS without being rebuilt.
 
 - `python tools/make_icons.py` – draws every icon in [icons/](icons) (SVG and 512 px PNG).
 - `python tools/audit.py` – checks every emkay-voice skill and plugin against
-  these pages and prints what is missing. It also runs every Monday as a
+  these pages and prints what is missing. It also runs every day as a
   GitHub Action and keeps one issue in this repo up to date.
 
 ## The icons
