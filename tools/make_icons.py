@@ -310,6 +310,10 @@ EXAMPLES = {
         '<path d="M206 380 H306 M222 428 H290"/></g>'),
     "house-example": example(
         f'<g {W}><path d="M76 250 L256 96 L436 250"/><path d="M120 214 V420 H392 V214"/><path d="M220 420 V320 H292 V420"/></g>'),
+    "home-example": example(
+        f'<g {W}><path d="M76 250 L256 96 L436 250"/><path d="M120 214 V420 H392 V214"/></g>',
+        '<rect x="200" y="262" width="112" height="100" rx="10" fill="#fff"/>',
+        f'<g {W}><path d="M256 236 V196 M196 252 L172 228 M316 252 L340 228"/></g>'),
     "music-example": example(
         f'<g {W}><path d="M200 370 V140 L392 100 V330"/><circle cx="160" cy="370" r="44"/><circle cx="352" cy="330" r="44"/></g>'),
     "radio-example": example(
