@@ -1,0 +1,35 @@
+# <img src='icons/emkay.png' card_color='#000000' width='50' height='50' style='vertical-align:bottom'/> emkay-voice design
+
+How emkay-voice does things, so its skills and plugins look and feel alike –
+in the store, on GitHub and on PyPI. Short on purpose: each page is a few
+rules, why, and an example. When in doubt, look at a repo that does it well
+(ovos-skill-exercise-coach is the reference skill).
+
+It builds on OpenVoiceOS' own formats and only says what emkay-voice adds, so a
+skill can move to OpenVoiceOS without being rebuilt.
+
+| Page | What |
+|---|---|
+| [icons](guide/icons.md) | The three icon families, the sizes, brand logos |
+| [readme](guide/readme.md) | How a README starts and ends |
+| [skill.json](guide/skill-json.md) | What we put in each language's `skill.json` |
+| [pyproject](guide/pyproject.md) | The fields we fill in `pyproject.toml` |
+| [repo](guide/repo.md) | Names, topics, license, versions and releases |
+| [languages](guide/languages.md) | Which languages and what gets translated |
+| [control panel](guide/control-panel.md) | `controlpanel.json` or just `settingsmeta.json` |
+| [store](guide/store.md) | What it takes to get into the Emkay store |
+
+## Tools
+
+- `python tools/make_icons.py` – draws every icon in [icons/](icons) (SVG and 512 px PNG).
+- `python tools/audit.py` – checks every emkay-voice skill and plugin against
+  these pages and prints what is missing. It also runs every Monday as a
+  GitHub Action and keeps one issue in this repo up to date.
+
+## The icons
+
+<img src="icons/overview.png" alt="All of emkay-voice's drawn icons" width="760">
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.

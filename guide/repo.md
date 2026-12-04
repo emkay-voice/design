@@ -1,0 +1,17 @@
+# The repo
+
+- **Name**: OpenVoiceOS' own names – `ovos-skill-…`, `ovos-PHAL-plugin-…`,
+  `ovos-tts-plugin-…` and so on – one skill or plugin per repo. Emkay's own
+  parts (emkay, design, dev, blocks, store …) have short names.
+- **Description**: one sentence, ending "Made for Emkay, works on any OpenVoiceOS" where true.
+- **Topics, right away** – without them Klondike can't find it:
+  `emkay`, `openvoiceos`, `ovos`, plus `ovos-skill` or `ovos-plugin`, plus a few about what it does.
+- **License**: Apache-2.0, everywhere (`LICENSE`, pyproject, `skill.json`, README).
+- **Discussions**: only in [emkay-voice/emkay](https://github.com/emkay-voice/emkay/discussions), not in each repo.
+- **Versions**: `0.1.0a1`, `0.1.0a2` … while it is alpha; the first non-alpha
+  release is `0.1.0`. The version lives in `pyproject.toml` only.
+- **Releases**: `.github/workflows/publish.yml` builds and tests every push to
+  `main`; pushing a tag `vX.Y.Z` (matching the version) publishes to PyPI with
+  trusted publishing. Andreas sets up each PyPI project's trusted publisher.
+- **Tests**: `pytest` in `tests/`, run by the same workflow.
+- **Code that isn't used is removed**, not left behind.

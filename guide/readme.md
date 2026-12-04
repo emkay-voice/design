@@ -1,0 +1,34 @@
+# README
+
+Write for someone who has never heard of the skill: what it does, what to say,
+and how to change it. Keep the order below; leave out what doesn't apply and
+add sections where the skill needs them.
+
+```markdown
+# <img src='icon.png' card_color='#2BB39A' width='50' height='50' style='vertical-align:bottom'/> Grimm Tales
+
+One or two sentences: what it does. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS.
+
+## Examples        – things to say
+## Settings        – what can be changed, and where
+## Languages
+## …               – whatever this skill needs (how it works, where things come from)
+## Category
+**Entertainment**
+## Tags
+#stories #fairytales
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+```
+
+- **The first line** is the icon and the name. `card_color` is the icon's tile colour.
+- **Say "made for Emkay"** near the top where it is, and that it works on any
+  OpenVoiceOS when it does.
+- **License is the last section**, always with the "Made by" line. Credits for
+  borrowed texts, data or brand logos go under it.
+- **Category and Tags** follow OpenVoiceOS' skill README convention (the store and Klondike read them).
+- Badges and pictures are welcome; one good picture beats many.
+
+Example skills (`*-example`) are templates for newcomers: no "Made by" line, since
+it would follow into their own skills. Their License section just says `Apache-2.0`.

@@ -1,0 +1,281 @@
+"""emkay-voice's icons, drawn from code so they stay alike.
+
+    python tools/make_icons.py          writes icons/<name>.svg and icons/<name>.png (512 px)
+
+Three families (guide/icons.md says which to use when):
+  * emkay   - black, white strokes, Emkay's face: things about Emkay itself
+  * tile    - a coloured square, one white symbol, no face: for any OpenVoiceOS
+  * teacher - dark navy, coloured details: the teacher and music skills
+
+Every icon is a 512 x 512 square with rounded corners (rx 96). A new icon is a
+new entry in ICONS; copy icons/<name>.png into the repo as icon.png.
+"""
+import math
+import shutil
+import subprocess
+from pathlib import Path
+
+BLUE = "#22a7f0"     # Emkay's accent colour
+NAVY = "#1E2735"     # the teacher family's tile
+W = 'fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"'
+
+
+# ---- building blocks ---------------------------------------------------------
+
+def face(cx, cy, gap, r, mouth_y, mouth_w, width=26):
+    """Emkay's eyes (a grey ring with a white arc on top) and smile around (cx, cy)."""
+    eyes = "".join(
+        f'<circle cx="{x}" cy="{cy}" r="{r}" stroke="#555"/>'
+        f'<path d="M{x - r} {cy}a{r} {r} 0 0 1 {2 * r} 0" stroke="#fff"/>'
+        for x in (cx - gap, cx + gap))
+    smile = f'<path d="M{cx - mouth_w} {mouth_y}q{mouth_w} {mouth_w * 0.7:.0f} {2 * mouth_w} 0" stroke="#fff"/>'
+    return f'<g fill="none" stroke-width="{width}" stroke-linecap="round">{eyes}{smile}</g>'
+
+
+def tile(color, *parts):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">'
+            f'<rect width="512" height="512" rx="96" fill="{color}"/>{"".join(parts)}</svg>\n')
+
+
+def emkay(*parts):
+    """The Emkay family: a black tile."""
+    return tile("#000", *parts)
+
+
+def star(cx, cy, r):
+    k = r * 0.28
+    return (f'<path d="M{cx} {cy - r} Q{cx + k} {cy - k} {cx + r} {cy} Q{cx + k} {cy + k} {cx} {cy + r} '
+            f'Q{cx - k} {cy + k} {cx - r} {cy} Q{cx - k} {cy - k} {cx} {cy - r} Z" fill="#fff"/>')
+
+
+def open_book(top, bottom, dip=30):
+    """An open book seen from the front: two pages and the spine."""
+    return (f'<path d="M256 {top + dip} C206 {top} 138 {top - 6} 76 {top + 14} V{bottom - 20} '
+            f'C138 {bottom - 40} 206 {bottom - 34} 256 {bottom} C306 {bottom - 34} 374 {bottom - 40} 436 {bottom - 20} '
+            f'V{top + 14} C374 {top - 6} 306 {top} 256 {top + dip} Z M256 {top + dip} V{bottom}" {W}/>')
+
+
+def question(x, y=330):
+    return (f'<text x="{x}" y="{y}" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" '
+            f'font-size="200" fill="#fff" text-anchor="middle">?</text>')
+
+
+EAR = ('<path d="M150 214 a106 106 0 0 1 212 0 c0 62 -50 84 -62 122 c-12 40 -36 74 -82 74 '
+       'c-30 0 -50 -16 -58 -36"/><path d="M206 222 a50 50 0 0 1 100 0 c0 30 -28 40 -40 60"/>')
+
+HOUSE = ('<path d="M76 246 L256 92 L436 246" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>'
+         '<path d="M118 214 V418 H394 V214" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>'
+         '<path d="M342 164 V108 H384 V198" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+# ---- the icons -----------------------------------------------------------------
+
+ICONS = {
+    # ---- emkay family ----
+    # Emkay's own logo: just the face
+    "emkay": emkay('<g fill="none" stroke-width="30" stroke-linecap="round">'
+                   '<circle cx="166" cy="210" r="56" stroke="#555"/><path d="M110 210a56 56 0 0 1 112 0" stroke="#fff"/>'
+                   '<circle cx="346" cy="210" r="56" stroke="#555"/><path d="M290 210a56 56 0 0 1 112 0" stroke="#fff"/>'
+                   '<path d="M186 352q70 50 140 0" stroke="#fff"/></g>'),
+    # Emkay Home: the house with its chimney, the face in it (also ovos-skill-home, ovos-PHAL-plugin-home)
+    "emkay-home": emkay(HOUSE, face(256, 290, 50, 32, 362, 40, 22)),
+    # a shield, the face on it: Guardian (also ovos-network-log)
+    "guardian": emkay(
+        '<path d="M256 64 L416 118 V244 Q416 384 256 452 Q96 384 96 244 V118 Z" fill="none" '
+        'stroke="#fff" stroke-width="26" stroke-linejoin="round"/>',
+        face(256, 226, 58, 34, 318, 48, 22)),
+    # a shopping bag with the face on it: the store
+    "store": emkay(
+        f'<g {W}><path d="M116 186 H396 L374 436 Q372 452 356 452 H156 Q140 452 138 436 Z"/>'
+        '<path d="M198 186 V150 a58 58 0 0 1 116 0 V186"/></g>',
+        face(256, 276, 50, 30, 362, 44, 22)),
+    # a screen on a stand, the face on the screen: kiosk
+    "kiosk": emkay(
+        f'<g {W}><rect x="84" y="88" width="344" height="244" rx="30"/><path d="M256 332 V404 M172 424 H340"/></g>',
+        face(256, 196, 64, 32, 268, 46, 22)),
+    # a browser window, the face in it: the browser plugins
+    "browser": emkay(
+        f'<g {W}><rect x="64" y="84" width="384" height="344" rx="34"/><path d="M64 164 H448"/></g>',
+        f'<g fill="{BLUE}"><circle cx="112" cy="124" r="14"/><circle cx="156" cy="124" r="14"/><circle cx="200" cy="124" r="14"/></g>',
+        face(256, 270, 56, 32, 352, 46, 22)),
+    # Hears: a microphone with the face in its head, sound coming in (STT plugins)
+    "hears": emkay(
+        f'<g {W}><rect x="176" y="64" width="160" height="244" rx="80"/>'
+        '<path d="M130 250 a126 126 0 0 0 252 0 M256 376 V440 M196 444 H316"/></g>',
+        face(256, 170, 36, 22, 232, 30, 18),
+        f'<g fill="none" stroke="{BLUE}" stroke-width="22" stroke-linecap="round">'
+        '<path d="M120 120 q-34 56 0 112 M74 92 q-52 84 0 168"/></g>'),
+    # Speaks: a speech bubble with the face in it, sound going out (TTS plugins)
+    "speaks": emkay(
+        f'<g {W}><path d="M120 84 H340 Q392 84 392 136 V300 Q392 352 340 352 H210 L132 428 V352 H120 '
+        'Q68 352 68 300 V136 Q68 84 120 84 Z"/></g>',
+        face(230, 196, 50, 28, 276, 42, 22),
+        f'<g fill="none" stroke="{BLUE}" stroke-width="22" stroke-linecap="round">'
+        '<path d="M418 176 q20 42 0 84 M450 150 q34 68 0 136"/></g>'),
+    # a loudspeaker with the face on it: sound played in the browser
+    "audio": emkay(
+        f'<g {W}><rect x="128" y="56" width="256" height="400" rx="34"/><circle cx="256" cy="330" r="70"/></g>',
+        f'<circle cx="256" cy="330" r="20" fill="{BLUE}"/>',
+        face(256, 146, 44, 24, 204, 34, 18)),
+    # Thinks: a brain, the face in it (the assist pipeline)
+    "thinks": emkay(
+        f'<g {W}><path d="M256 98 C232 70 168 72 158 122 C112 118 82 162 100 202 C64 226 66 290 108 306 '
+        'C100 356 150 392 196 376 C210 410 248 420 256 404 C264 420 302 410 316 376 C362 392 412 356 404 306 '
+        'C446 290 448 226 412 202 C430 162 400 118 354 122 C344 72 280 70 256 98 Z"/><path d="M256 98 V170"/></g>',
+        face(256, 240, 58, 30, 318, 46, 22)),
+    # three Emkays, linked: peers
+    "peers": emkay(
+        f'<g fill="none" stroke="{BLUE}" stroke-width="18" stroke-linecap="round">'
+        '<path d="M210 196 L160 300 M302 196 L352 300 M226 380 H286"/></g>',
+        f'<g {W.replace("26", "22")}><rect x="186" y="64" width="140" height="124" rx="26"/>'
+        '<rect x="66" y="308" width="140" height="124" rx="26"/><rect x="306" y="308" width="140" height="124" rx="26"/></g>',
+        face(256, 120, 26, 14, 156, 20, 12), face(136, 364, 26, 14, 400, 20, 12),
+        face(376, 364, 26, 14, 400, 20, 12)),
+
+    # ---- tile family ----
+    # a calendar page: the calendar plugins
+    "calendar": tile("#5C6BC0",
+        f'<g {W}><rect x="88" y="116" width="336" height="316" rx="40"/><path d="M88 200 H424 M176 80 V146 M336 80 V146"/></g>',
+        '<g fill="#fff">' + "".join(f'<circle cx="{x}" cy="{y}" r="16"/>'
+                                     for y in (264, 320, 376) for x in (168, 256, 344)) + '</g>'),
+    # a play button in a speech bubble: text read aloud as media
+    "ocp-tts": tile("#26A69A",
+        f'<g {W}><path d="M120 92 H392 Q440 92 440 140 V300 Q440 348 392 348 H232 L150 424 V348 H120 '
+        'Q72 348 72 300 V140 Q72 92 120 92 Z"/></g>',
+        '<path d="M214 150 L334 220 L214 290 Z" fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"/>'),
+    # an ear, the volume going up: auto volume (skill and plugin)
+    "autovolume": tile("#0097A7",
+        f'<g {W} transform="translate(-40 20)">{EAR}</g>',
+        '<g fill="#fff"><rect x="356" y="300" width="28" height="60" rx="10"/>'
+        '<rect x="398" y="240" width="28" height="120" rx="10"/><rect x="440" y="180" width="28" height="180" rx="10"/></g>'),
+    # an ear and a swearing speech bubble: overheard manners
+    "overheard": tile("#E07B39",
+        f'<g {W} transform="translate(60 70)">{EAR}</g>',
+        f'<g {W.replace("26", "22")}><path d="M70 70 H250 Q282 70 282 102 V176 Q282 208 250 208 H140 L96 248 V208 H70 '
+        'Q38 208 38 176 V102 Q38 70 70 70 Z" fill="#E07B39"/></g>',
+        '<text x="160" y="164" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="76" '
+        'fill="#fff" text-anchor="middle">#!@</text>'),
+    # an open book under a rainbow: the fairy-tale providers (story-512.png)
+    "storybook": tile("#2BB39A",
+        f'<g {W}><path d="M120 236 A136 136 0 0 1 392 236 M172 236 A84 84 0 0 1 340 236"/></g>',
+        open_book(240, 440, 26), star(104, 120, 34), star(414, 112, 26), star(432, 214, 16)),
+    # an open book with lines of text: the other reading providers (book-512.png)
+    "book": tile("#4F6D8F", open_book(118, 420, 30),
+        f'<g {W.replace("26", "20")}><path d="M118 204 H214 M118 258 H214 M118 312 H190 '
+        'M298 204 H394 M298 258 H394 M298 312 H370"/></g>'),
+    # a flask and a question mark
+    "science-practice": tile("#27AE60",
+        f'<g {W}><path d="M140 92 H260 M172 92 V200 L92 392 Q84 420 114 420 H286 Q316 420 308 392 L228 200 V92"/>'
+        '<path d="M126 320 H274"/></g>', question(400)),
+    # a light bulb and a question mark
+    "trivia-quiz": tile("#F39C12",
+        f'<g {W}><path d="M154 330 C154 290 96 266 96 200 A114 114 0 0 1 324 200 C324 266 266 290 266 330 Z"/>'
+        '<path d="M164 380 H256 M180 428 H240"/></g>', question(402)),
+
+    # ---- teacher family ----
+    # a MIDI plug: five coloured pins, the notch at the bottom
+    "midi": tile(NAVY,
+        '<circle cx="256" cy="268" r="160" fill="none" stroke="#fff" stroke-width="26"/>'
+        '<path d="M226 396 H286 V428 H226 Z" fill="#fff"/>'
+        + "".join(f'<circle cx="{256 + 92 * c:.0f}" cy="{268 - 92 * s:.0f}" r="24" fill="{col}"/>'
+                  for (c, s), col in zip(((-1, 0), (-0.707, 0.707), (0, 1), (0.707, 0.707), (1, 0)),
+                                         (BLUE, "#f5c518", "#ef5b5b", "#4cd28a", "#b07cf0")))),
+}
+
+
+# ---- example family ----
+# The example skills Emkay Dev and Blocks start from: Emkay Dev's blue tile, a
+# dashed frame ("make it yours") and one white symbol. Meant to be replaced.
+
+def example(*parts):
+    return tile(BLUE, '<rect x="40" y="40" width="432" height="432" rx="64" fill="none" stroke="#fff" '
+                'stroke-opacity="0.55" stroke-width="10" stroke-dasharray="28 22"/>', *parts)
+
+
+def word(text, size=150, y=None):
+    y = y if y is not None else 256 + size * 0.36
+    return (f'<text x="256" y="{y:.0f}" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" '
+            f'font-size="{size}" fill="#fff" text-anchor="middle">{text}</text>')
+
+
+BUBBLE = ('M146 120 H366 Q406 120 406 160 V300 Q406 340 366 340 H236 L168 400 V340 H146 '
+          'Q106 340 106 300 V160 Q106 120 146 120 Z')
+
+EXAMPLES = {
+    "hello-example": example(word("Hi", 190)),
+    "answers-example": example(f'<path d="{BUBBLE}" {W}/>', word("A", 140, 284)),
+    "own-answers-example": example(f'<path d="{BUBBLE}" {W}/>', word("!", 150, 288)),
+    "nice-to-meet-you-example": example(
+        f'<g {W}><path d="M98 132 H262 Q290 132 290 160 V246 Q290 274 262 274 H156 L120 306 V274 H98 Q70 274 70 246 V160 Q70 132 98 132 Z"/>'
+        '<path d="M250 314 H414 Q442 314 442 342 V392 Q442 420 414 420 H250 Q222 420 222 392 V342 Q222 314 250 314 Z"/></g>',
+        '<g fill="#fff"><circle cx="134" cy="203" r="13"/><circle cx="180" cy="203" r="13"/><circle cx="226" cy="203" r="13"/></g>'),
+    "did-you-mean-example": example(f'<path d="{BUBBLE}" {W}/>', word("?", 150, 288)),
+    "quiz-example": example(word("?", 260)),
+    "number-quiz-example": example(word("1+2", 140)),
+    "guess-the-number-example": example(word("7?", 180)),
+    "counter-example": example(word("123", 150)),
+    "dice-example": example(
+        f'<rect x="126" y="126" width="260" height="260" rx="44" {W}/>',
+        '<g fill="#fff">' + "".join(f'<circle cx="{x}" cy="{y}" r="22"/>'
+                                     for x, y in ((186, 186), (256, 256), (326, 326), (326, 186), (186, 326))) + '</g>'),
+    "egg-timer-example": example(
+        f'<g {W}><path d="M156 96 H356 M156 416 H356 M176 96 C176 200 336 200 336 256 C336 312 176 312 176 416 '
+        'M336 96 C336 200 176 200 176 256 C176 312 336 312 336 416"/></g>',
+        '<path d="M206 392 Q256 340 306 392 Z" fill="#fff"/>'),
+    "faces-example": example(
+        f'<g {W}><circle cx="256" cy="256" r="160"/><path d="M190 300 q66 56 132 0"/></g>',
+        '<g fill="#fff"><circle cx="200" cy="216" r="22"/><circle cx="312" cy="216" r="22"/></g>'),
+    "pictures-example": example(
+        f'<g {W}><rect x="86" y="116" width="340" height="280" rx="30"/><path d="M110 362 L210 248 L282 326 L330 280 L404 362"/></g>',
+        '<circle cx="330" cy="190" r="30" fill="#fff"/>'),
+    "good-morning-example": example(
+        f'<g {W}><path d="M76 360 H436 M156 360 A100 100 0 0 1 356 360 M256 150 V196 M126 214 L158 246 M386 214 L354 246"/></g>'),
+    "bedtime-stories-example": example(
+        '<path d="M300 96 A168 168 0 1 0 420 316 A132 132 0 1 1 300 96 Z" fill="#fff"/>',
+        star(404, 150, 30), star(352, 226, 18)),
+    "christmas-countdown-example": example(
+        f'<g {W}><path d="M256 80 L360 230 H310 L400 370 H112 L202 230 H152 Z"/><path d="M256 370 V430"/></g>'),
+    "hints-example": example(
+        f'<g {W}><path d="M196 330 C196 290 138 266 138 200 A118 118 0 0 1 374 200 C374 266 316 290 316 330 Z"/>'
+        '<path d="M206 380 H306 M222 428 H290"/></g>'),
+    "house-example": example(
+        f'<g {W}><path d="M76 250 L256 96 L436 250"/><path d="M120 214 V420 H392 V214"/><path d="M220 420 V320 H292 V420"/></g>'),
+    "music-example": example(
+        f'<g {W}><path d="M200 370 V140 L392 100 V330"/><circle cx="160" cy="370" r="44"/><circle cx="352" cy="330" r="44"/></g>'),
+    "radio-example": example(
+        f'<g {W}><rect x="80" y="180" width="352" height="232" rx="34"/><path d="M150 180 L330 96"/>'
+        '<circle cx="186" cy="296" r="56"/><path d="M290 256 H372 M290 300 H372 M290 344 H372"/></g>'),
+    "own-radio-example": example(
+        f'<g {W}><rect x="80" y="180" width="352" height="232" rx="34"/><path d="M150 180 L330 96"/>'
+        '<path d="M290 256 H372 M290 300 H372 M290 344 H372"/></g>',
+        '<path d="M186 352 C130 312 136 256 168 256 C180 256 186 266 186 274 C186 266 192 256 204 256 '
+        'C236 256 242 312 186 352 Z" fill="#fff"/>'),
+    "water-break-example": example(
+        f'<path d="M256 84 C256 84 140 230 140 306 A116 116 0 0 0 372 306 C372 230 256 84 256 84 Z" {W}/>',
+        '<path d="M206 316 a50 50 0 0 0 50 50" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/>'),
+    "air-quality-example": example(
+        f'<g {W}><path d="M80 196 H316 A56 56 0 1 0 260 140 M80 270 H396 A56 56 0 1 1 340 326 M80 344 H236"/></g>'),
+    "common-reading-example": example(open_book(132, 400, 30)),
+    "quiet-hours-example": example(
+        '<path d="M262 96 A160 160 0 1 0 420 300 A126 126 0 1 1 262 96 Z" fill="#fff"/>',
+        word("z", 110, 214).replace('x="256"', 'x="392"'), word("z", 76, 132).replace('x="256"', 'x="440"')),
+}
+ICONS.update(EXAMPLES)
+
+
+def render(src, dst):
+    """SVG -> 512 px PNG with whatever is installed (rsvg-convert, else ImageMagick)."""
+    if shutil.which("rsvg-convert"):
+        cmd = ["rsvg-convert", "-w", "512", "-h", "512", str(src), "-o", str(dst)]
+    else:
+        cmd = ["magick", "-background", "none", "-density", "300", str(src), "-resize", "512x512", str(dst)]
+    subprocess.run(cmd, check=True)
+
+
+if __name__ == "__main__":
+    out = Path(__file__).resolve().parent.parent / "icons"
+    out.mkdir(exist_ok=True)
+    for name, text in ICONS.items():
+        (out / f"{name}.svg").write_text(text)
+        render(out / f"{name}.svg", out / f"{name}.png")
+        print(name)

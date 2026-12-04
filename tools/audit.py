@@ -1,0 +1,119 @@
+"""Check emkay-voice's skills and plugins against the design guide.
+
+    python tools/audit.py [--dir DIR] [--sheet]
+
+Clones (or pulls) every ovos-* repo of emkay-voice into DIR (default
+/tmp/emkay-voice-repos) with `gh` and `git`, then prints a Markdown table of
+what is missing. --sheet also writes icons/overview.png: every repo's icon.
+Exits 1 when something is missing (so a workflow can open an issue).
+"""
+import argparse, glob, json, os, re, subprocess, sys
+
+ORG = "emkay-voice"
+#: not checked (going elsewhere, or being replaced)
+SKIP = {"ovos-routing-judge", "ovos-skill-house-persona"}
+MADE_BY = "Made by [emkay-voice]"
+
+
+def sh(*cmd, cwd=None):
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=False).stdout
+
+
+def repos():
+    out = sh("gh", "repo", "list", ORG, "--limit", "500", "--json", "name,isArchived,repositoryTopics")
+    for r in json.loads(out):
+        if not r["isArchived"] and r["name"].startswith("ovos-") and r["name"] not in SKIP:
+            yield r["name"], {t["name"] for t in (r.get("repositoryTopics") or [])}
+
+
+def fetch(name, base):
+    path = os.path.join(base, name)
+    if os.path.isdir(path):
+        sh("git", "pull", "-q", "--depth", "1", cwd=path)
+    else:
+        sh("git", "clone", "-q", "--depth", "1", f"https://github.com/{ORG}/{name}.git", path)
+    return path
+
+
+def read(path):
+    try:
+        return open(path, encoding="utf-8").read()
+    except OSError:
+        return ""
+
+
+def check(name, path, topics):
+    example = name.endswith("-example")
+    readme = read(os.path.join(path, "README.md"))
+    first = readme.split("\n", 1)[0]
+    pyproject = read(os.path.join(path, "pyproject.toml"))
+    src = re.search(r"<img[^>]*src='([^']+)'", first)
+    icon = src.group(1) if src else "icon.png"
+    gaps = []
+    if not os.path.exists(os.path.join(path, icon)):
+        gaps.append("icon file")
+    if not src:
+        gaps.append("README icon")
+    if not re.search(r"^## License", readme, re.M):
+        gaps.append("License section")
+    elif not example and MADE_BY not in readme:
+        gaps.append("Made by")
+    if pyproject:
+        if not re.search(r"^\s*Icon\s*=", pyproject, re.M):
+            gaps.append("pyproject Icon")
+        if not example and 'name = "emkay-voice"' not in pyproject:
+            gaps.append("pyproject author")
+    for sj in glob.glob(os.path.join(path, "**", "locale", "*", "skill.json"), recursive=True):
+        data = json.loads(read(sj) or "{}")
+        if not data.get("icon"):
+            gaps.append("skill.json icon")
+            break
+    kind = "ovos-skill" if name.startswith("ovos-skill-") else "ovos-plugin"
+    missing = {"emkay", "openvoiceos", "ovos", kind} - topics
+    if missing:
+        gaps.append("topics: " + ", ".join(sorted(missing)))
+    return gaps, os.path.join(path, icon)
+
+
+def sheet(icons, out):
+    from PIL import Image, ImageDraw
+    cols = 10
+    size, pad = 96, 16
+    rows = (len(icons) + cols - 1) // cols
+    img = Image.new("RGBA", (cols * (size + pad) + pad, rows * (size + pad) + pad), (0, 0, 0, 0))
+    for i, (_, f) in enumerate(icons):
+        try:
+            im = Image.open(f).convert("RGBA").resize((size, size))
+        except OSError:
+            continue
+        img.paste(im, (pad + (i % cols) * (size + pad), pad + (i // cols) * (size + pad)), im)
+    img.save(out)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dir", default="/tmp/emkay-voice-repos")
+    ap.add_argument("--sheet", action="store_true")
+    args = ap.parse_args()
+    os.makedirs(args.dir, exist_ok=True)
+    rows, icons = [], []
+    for name, topics in sorted(repos()):
+        path = fetch(name, args.dir)
+        gaps, icon = check(name, path, topics)
+        if os.path.exists(icon):
+            icons.append((name, icon))
+        if gaps:
+            rows.append(f"| [{name}](https://github.com/{ORG}/{name}) | {', '.join(gaps)} |")
+    if rows:
+        print(f"{len(rows)} repos don't follow [the design guide](https://github.com/{ORG}/design) yet:\n")
+        print("| Repo | Missing |\n|---|---|")
+        print("\n".join(rows))
+    else:
+        print("Every skill and plugin follows the design guide.")
+    if args.sheet:
+        sheet(icons, os.path.join(os.path.dirname(__file__), "..", "icons", "overview.png"))
+    return 1 if rows else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

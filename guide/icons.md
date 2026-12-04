@@ -1,0 +1,66 @@
+# Icons
+
+Every skill and plugin has an icon: a 512 × 512 square with rounded corners
+(`rx 96`), drawn in [tools/make_icons.py](../tools/make_icons.py). What makes
+them look alike is the shape – the same tile, one clear symbol – not that they
+all carry Emkay's face.
+
+## Three families
+
+| Family | Looks | Use it for |
+|---|---|---|
+| **Emkay** | black tile, white strokes (26 px), Emkay's face | things that are about Emkay itself: Guardian, the store, the house, peers, sync, the browser plugins, Hears/Speaks/Thinks |
+| **Tile** | a coloured tile, one white symbol, no face | skills and plugins meant for any OpenVoiceOS: calculator, geography, the calendar, the reading providers … |
+| **Teacher** | dark navy (`#1E2735`), coloured details | the teacher and music skills: exercise coach, dance and music teacher, jam band, karaoke, MIDI |
+| **Example** | Emkay Dev's blue (`#22a7f0`), a dashed frame, one white symbol | the example skills Emkay Dev and Blocks start from – meant to be replaced |
+
+Emkay's face: two eyes – a grey ring (`#555`) with a white arc on top – and a
+smile. Accent colour `#22a7f0`. Use `face()` in the tool, never draw it by hand.
+
+A plugin that does the device part of a skill gets the skill's icon
+(ovos-network-log has Guardian's shield, ovos-PHAL-plugin-home has the house).
+
+## Tile colours
+
+Pick a colour no other tile uses, so two skills never look the same in the
+store. Taken so far:
+
+| Colour | Skill |
+|---|---|
+| `#4085DB` | calculator |
+| `#40DBB0` | convert |
+| `#1F8AC0` | geography, geography practice |
+| `#8E24AA` | geometry, geometry practice |
+| `#DB4062` | math practice |
+| `#DB6140` | NATO alphabet |
+| `#40A0DB` | Morse code |
+| `#2D8A6D` | OPDS books |
+| `#2A6EBB` | Wikidata |
+| `#3A86C8` | documents |
+| `#0097A7` | auto volume |
+| `#2BB39A` | fairy-tale providers (storybook) |
+| `#4F6D8F` | other reading providers (book) |
+| `#8E44AD` | offline wiki |
+| `#C45A28` | intercom |
+| `#E07B39` | overheard manners |
+| `#5C6BC0` | calendar |
+| `#26A69A` | OCP text reading |
+| `#27AE60` | science practice |
+| `#F39C12` | trivia quiz |
+
+## Brand logos
+
+A plugin for a product (IKEA DIRIGERA, Philips Hue, Shelly, Home Assistant,
+Music Assistant) uses the brand's own logo, unchanged, from
+[Home Assistant's brands](https://github.com/home-assistant/brands) – that is
+where people look for "the IKEA one". The README's License section says whose
+trademark it is and that it is shown only to say what the plugin works with.
+Never put Emkay's face on a brand's logo.
+
+## In the repo
+
+- `icon.png` (512 px) in the repo's root – what the store and Klondike find.
+  An `icon.svg` beside it is welcome.
+- The README's first line shows it (see [readme](readme.md)).
+- `pyproject.toml` `[project.urls] Icon` and each `skill.json`'s `icon` point at
+  it as a raw GitHub URL.

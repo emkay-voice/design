@@ -1,0 +1,39 @@
+# Every Monday: check emkay-voice's skills and plugins against the design guide
+# and keep one issue ("Design audit") up to date with what is missing.
+name: Design audit
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python tools/audit.py > report.md || true
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: The issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search '"Design audit" in:title' --json number --jq '.[0].number')
+          if grep -q "follows the design guide" report.md; then
+            [ -n "$n" ] && gh issue close "$n" --comment "Everything follows the guide now."
+          elif [ -n "$n" ]; then
+            gh issue edit "$n" --body-file report.md
+          else
+            gh issue create --title "Design audit" --body-file report.md
+          fi
