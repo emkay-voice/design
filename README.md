@@ -18,6 +18,7 @@ skill can move to OpenVoiceOS without being rebuilt.
 | [languages](guide/languages.md) | Which languages and what gets translated |
 | [control panel](guide/control-panel.md) | `controlpanel.json` or just `settingsmeta.json` |
 | [store](guide/store.md) | What it takes to get into the Emkay store |
+| [docs](guide/docs.md) | How we write READMEs, guides and [the manual](https://github.com/emkay-voice/manual) |
 
 ## Tools
 
