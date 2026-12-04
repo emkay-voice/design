@@ -138,6 +138,15 @@ ICONS = {
         f'<g {W}><rect x="88" y="116" width="336" height="316" rx="40"/><path d="M88 200 H424 M176 80 V146 M336 80 V146"/></g>',
         '<g fill="#fff">' + "".join(f'<circle cx="{x}" cy="{y}" r="16"/>'
                                      for y in (264, 320, 376) for x in (168, 256, 344)) + '</g>'),
+    # a list with ticks: shopping and other lists (ovos-skill-lists)
+    "lists": tile("#7CB342",
+        f'<g {W}><path d="M100 150 l28 28 l48 -52 M100 262 l28 28 l48 -52"/>'
+        '<rect x="100" y="334" width="72" height="72" rx="14"/><path d="M230 154 H412 M230 266 H412 M230 370 H360"/></g>'),
+    # a timetable: schedules (ovos-skill-schedule)
+    "schedule": tile("#8D6E63",
+        f'<g {W}><rect x="76" y="100" width="360" height="312" rx="34"/><path d="M76 180 H436 M196 180 V412 M316 180 V412 M76 296 H436"/></g>',
+        '<g fill="#fff"><rect x="96" y="120" width="80" height="40" rx="10"/><rect x="216" y="120" width="80" height="40" rx="10"/>'
+        '<rect x="336" y="120" width="80" height="40" rx="10"/></g>'),
     # a play button in a speech bubble: text read aloud as media
     "ocp-tts": tile("#26A69A",
         f'<g {W}><path d="M120 92 H392 Q440 92 440 140 V300 Q440 348 392 348 H232 L150 424 V348 H120 '

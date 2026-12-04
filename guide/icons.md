@@ -43,7 +43,9 @@ store. Taken so far:
 | `#8E44AD` | offline wiki |
 | `#C45A28` | intercom |
 | `#E07B39` | overheard manners |
-| `#5C6BC0` | calendar |
+| `#5C6BC0` | calendar (skill and plugins) |
+| `#7CB342` | lists |
+| `#8D6E63` | schedule |
 | `#26A69A` | OCP text reading |
 | `#27AE60` | science practice |
 | `#F39C12` | trivia quiz |
