@@ -14,6 +14,9 @@ all carry Emkay's face.
 | **Teacher** | dark navy (`#1E2735`), coloured details | the teacher and music skills: exercise coach, dance and music teacher, jam band, karaoke, MIDI |
 | **Example** | Emkay Dev's blue (`#22a7f0`), a dashed frame, one white symbol | the example skills Emkay Dev and Blocks start from – meant to be replaced |
 
+Emkay's own logo and menu icons are drawn here too (`emkay`, `settings`, `panel` …);
+emkay-voice/emkay's `tools/make_icons.py` fetches them into its `web/menu/`.
+
 Emkay's face: two eyes – a grey ring (`#555`) with a white arc on top – and a
 smile. Accent colour `#22a7f0`. Use `face()` in the tool, never draw it by hand.
 

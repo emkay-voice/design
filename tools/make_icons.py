@@ -60,6 +60,19 @@ def question(x, y=330):
             f'font-size="200" fill="#fff" text-anchor="middle">?</text>')
 
 
+def gear(cx, cy, r_out, r_in, teeth, tooth=0.42):
+    """A gear's outline: `teeth` flat-topped teeth between radius r_in and r_out."""
+    pts = []
+    step = 2 * math.pi / teeth
+    for i in range(teeth):
+        a = i * step - math.pi / 2
+        half = step * tooth / 2           # half a tooth's width at the top
+        for ang, r in ((a - step / 2 + half * 0.3, r_in), (a - half, r_out),
+                       (a + half, r_out), (a + step / 2 - half * 0.3, r_in)):
+            pts.append(f"{cx + r * math.cos(ang):.1f} {cy + r * math.sin(ang):.1f}")
+    return "M" + " L".join(pts) + " Z"
+
+
 EAR = ('<path d="M150 214 a106 106 0 0 1 212 0 c0 62 -50 84 -62 122 c-12 40 -36 74 -82 74 '
        'c-30 0 -50 -16 -58 -36"/><path d="M206 222 a50 50 0 0 1 100 0 c0 30 -28 40 -40 60"/>')
 
@@ -131,6 +144,54 @@ ICONS = {
         '<rect x="66" y="308" width="140" height="124" rx="26"/><rect x="306" y="308" width="140" height="124" rx="26"/></g>',
         face(256, 120, 26, 14, 156, 20, 12), face(136, 364, 26, 14, 400, 20, 12),
         face(376, 364, 26, 14, 400, 20, 12)),
+
+    # ---- Emkay's own menu (emkay-voice/emkay web/menu/, fetched by its tools/make_icons.py) ----
+    # a gear, the face in it: Emkay's settings
+    "settings": emkay(
+        f'<path d="{gear(256, 256, 196, 160, 8)}" fill="none" stroke="#fff" stroke-width="24" '
+        'stroke-linejoin="round"/>',
+        face(256, 236, 52, 30, 318, 42, 22)),
+    # two sliders, the face between them: OVOS' control panel
+    "panel": emkay(
+        '<g fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round"><path d="M96 112 H416 M96 400 H416"/></g>',
+        '<g fill="#000" stroke="#22a7f0" stroke-width="26"><circle cx="186" cy="112" r="36"/><circle cx="326" cy="400" r="36"/></g>',
+        face(256, 236, 52, 30, 308, 42, 22)),
+    # a phone with the face on its screen and an arrow down onto it: install as an app
+    "install": emkay(
+        f'<g {W}><rect x="150" y="64" width="212" height="384" rx="34"/><path d="M228 404 H284"/></g>',
+        face(256, 200, 40, 24, 268, 34, 18),
+        f'<g fill="none" stroke="{BLUE}" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">'
+        '<path d="M256 300 V358 M226 330 L256 360 L286 330"/></g>'),
+    # code brackets around the face, an arrow down under it: a skill from GitHub
+    "github": emkay(
+        f'<g {W}><path d="M150 120 L70 210 L150 300 M362 120 L442 210 L362 300"/></g>',
+        face(256, 190, 44, 26, 262, 38, 20),
+        f'<g fill="none" stroke="{BLUE}" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">'
+        '<path d="M256 330 V430 M214 390 L256 432 L298 390"/></g>'),
+    # a microphone with the face in its head, sound waves at its sides: microphone and speaker
+    "sound": emkay(
+        f'<g {W}><rect x="176" y="64" width="160" height="244" rx="80"/>'
+        '<path d="M130 250 a126 126 0 0 0 252 0 M256 376 V440 M196 444 H316"/></g>',
+        face(256, 170, 36, 22, 232, 30, 18),
+        f'<g fill="none" stroke="{BLUE}" stroke-width="22" stroke-linecap="round">'
+        '<path d="M96 130 q-34 56 0 112 M416 130 q34 56 0 112"/></g>'),
+    # a magnifying glass with the face in it: what is happening inside Emkay
+    "activity": emkay(
+        f'<g {W}><circle cx="226" cy="226" r="140"/><path d="M326 326 L436 436"/></g>',
+        face(226, 206, 46, 26, 278, 40, 20)),
+    # a light bulb with the face in it, lit: Emkay in the smart home (Home Assistant)
+    "smart-home": emkay(
+        f'<g {W}><path d="M196 352 C196 300 116 268 116 196 A140 140 0 0 1 396 196 C396 268 316 300 316 352 Z"/>'
+        '<path d="M206 404 H306 M222 452 H290"/></g>',
+        face(256, 196, 46, 28, 268, 38, 20),
+        f'<g fill="none" stroke="{BLUE}" stroke-width="22" stroke-linecap="round">'
+        '<path d="M256 22 V44 M64 196 H86 M426 196 H448 M120 64 L136 80 M392 64 L376 80"/></g>'),
+    # two Emkays and arrows: My Emkay (also ovos-PHAL-plugin-sync)
+    "my-emkay": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#000"/><g fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"><rect x="70" y="150" width="150" height="212" rx="30"/><rect x="292" y="150" width="150" height="212" rx="30"/><path d="M160 108Q256 52 352 108"/><path d="M314 74 352 108 306 124"/><path d="M352 404Q256 460 160 404"/><path d="M198 438 160 404 206 388"/></g><g fill="none" stroke-width="14" stroke-linecap="round"><circle cx="122" cy="236" r="16" stroke="#555"/><path d="M106 236a16 16 0 0 1 32 0" stroke="#fff"/><circle cx="168" cy="236" r="16" stroke="#555"/><path d="M152 236a16 16 0 0 1 32 0" stroke="#fff"/><path d="M124 290q21 14 42 0" stroke="#fff"/><circle cx="344" cy="236" r="16" stroke="#555"/><path d="M328 236a16 16 0 0 1 32 0" stroke="#fff"/><circle cx="390" cy="236" r="16" stroke="#555"/><path d="M374 236a16 16 0 0 1 32 0" stroke="#fff"/><path d="M346 290q21 14 42 0" stroke="#fff"/></g></svg>''' + "\n",
+    # a note pair: music
+    "music": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#000"/><g fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"><path d="M200 360V150l190-40v210"/><circle cx="160" cy="360" r="44"/><circle cx="350" cy="320" r="44"/></g></svg>''' + "\n",
+    # waves around a dot: the browser's sensors
+    "sensors": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#000"/><g fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><circle cx="256" cy="256" r="40"/><path d="M176 176a113 113 0 0 0 0 160M336 176a113 113 0 0 1 0 160M120 120a192 192 0 0 0 0 272M392 120a192 192 0 0 1 0 272"/></g></svg>''' + "\n",
 
     # ---- tile family ----
     # a calendar page: the calendar plugins
