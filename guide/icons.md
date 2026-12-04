@@ -66,3 +66,10 @@ Never put Emkay's face on a brand's logo.
 - The README's first line shows it (see [readme](readme.md)).
 - `pyproject.toml` `[project.urls] Icon` and each `skill.json`'s `icon` point at
   it as a raw GitHub URL.
+
+## Skills made in Emkay Blocks
+
+Every skill Emkay Blocks makes starts with a stand-in `icon.svg` – the example
+tile with the skill's first letter – and its README says where to put your own
+icon and text ("Make it yours"). Blocks' examples swap the stand-in for their
+own icon from [icons/](../icons).
