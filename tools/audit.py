@@ -29,7 +29,10 @@ def repos():
 def fetch(name, base):
     path = os.path.join(base, name)
     if os.path.isdir(path):
-        sh("git", "pull", "-q", "--depth", "1", cwd=path)
+        # a cache, never worked in: follow the repo even when its history was rewritten (Blocks' CI)
+        sh("git", "fetch", "-q", "--depth", "1", "origin", cwd=path)
+        sh("git", "reset", "-q", "--hard", "FETCH_HEAD", cwd=path)
+        sh("git", "clean", "-qfd", cwd=path)
     else:
         sh("git", "clone", "-q", "--depth", "1", f"https://github.com/{ORG}/{name}.git", path)
     return path
