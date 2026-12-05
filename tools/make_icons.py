@@ -376,6 +376,10 @@ EXAMPLES = {
     "quiet-hours-example": example(
         '<path d="M262 96 A160 160 0 1 0 420 300 A126 126 0 1 1 262 96 Z" fill="#fff"/>',
         word("z", 110, 214).replace('x="256"', 'x="392"'), word("z", 76, 132).replace('x="256"', 'x="440"')),
+    # a compass needle: the adventure made of blocks (the elves' workshop)
+    "adventure-example": example(
+        '<circle cx="256" cy="256" r="150" fill="none" stroke="#fff" stroke-width="22"/>',
+        '<path d="M256 136 L286 256 L256 376 L226 256 Z" fill="#fff"/>', '<circle cx="256" cy="256" r="16" fill="#22a7f0"/>'),
 }
 ICONS.update(EXAMPLES)
 
