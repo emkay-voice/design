@@ -57,6 +57,9 @@ store. Taken so far:
 | `#00695C` | teach me (fallback-learn) |
 | `#6D4C9F` | adventures (the engine) |
 | `#0E4D64` | the sunken ship (adventure) |
+| `#5B1A3A` | Cloak of Darkness (adventure) |
+| `#4E5D3A` | Colossal Cave (adventure) |
+| `#14213D` | Emkay in space (adventure) |
 
 ## Brand logos
 

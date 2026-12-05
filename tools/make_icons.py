@@ -285,6 +285,22 @@ ICONS = {
         '<circle cx="306" cy="76" r="9"/></g>',
         '<path d="M60 440 Q160 420 256 440 T452 440" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity="0.6"/>'),
 
+    # a velvet cloak on its hook (ovos-adventure-plugin-cloak-of-darkness)
+    "cloak-of-darkness": tile("#5B1A3A",
+        f'<g {W}><path d="M216 92 H296"/><path d="M256 92 V120"/></g>',
+        '<path d="M256 128 C226 128 210 146 210 160 L132 424 Q256 456 380 424 L302 160 C302 146 286 128 256 128 Z" fill="#fff"/>',
+        '<path d="M210 160 Q256 190 302 160" fill="none" stroke="#5B1A3A" stroke-width="14" stroke-linecap="round"/>'),
+    # a lamp in a cave mouth (ovos-adventure-plugin-colossal-cave)
+    "colossal-cave": tile("#4E5D3A",
+        f'<g {W}><path d="M64 430 C96 250 170 120 256 120 C342 120 416 250 448 430"/></g>',
+        '<path d="M232 250 H280 L296 290 V380 H216 V290 Z" fill="#fff"/>',
+        '<circle cx="256" cy="330" r="22" fill="#4E5D3A"/><path d="M240 250 Q256 220 272 250" fill="none" stroke="#fff" stroke-width="14"/>'),
+    # a round porthole with stars, and the ship's red eye (ovos-adventure-plugin-emkay-in-space)
+    "emkay-in-space": tile("#14213D",
+        '<circle cx="230" cy="250" r="150" fill="none" stroke="#fff" stroke-width="26"/>',
+        star(190, 210, 26), star(276, 300, 16), star(250, 170, 10),
+        '<circle cx="410" cy="400" r="58" fill="#fff"/><circle cx="410" cy="400" r="36" fill="#E53935"/>'),
+
     # ---- teacher family ----
     # a MIDI plug: five coloured pins, the notch at the bottom
     "midi": tile(NAVY,
