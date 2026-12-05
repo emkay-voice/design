@@ -15,6 +15,9 @@ SKIP = {"ovos-routing-judge", "ovos-skill-house-persona"}
 MADE_BY = "Made by [emkay-voice]"
 #: OVOS Localize, where skills and plugins with locale files get translated
 LOCALIZE = "https://raw.githubusercontent.com/OpenVoiceOS/ovos-localize/dev"
+#: the languages Emkay supports (guide/languages.md)
+LANGUAGES = json.load(open(os.path.join(os.path.dirname(__file__), "..", "languages.json"),
+                           encoding="utf-8"))["languages"]
 
 
 def sh(*cmd, cwd=None):
@@ -63,6 +66,17 @@ def localize_tracked():
         return None
 
 
+def missing_languages(path):
+    """Emkay languages a repo's locale folders lack: every locale folder that
+    has English must have them all (folder names compared without case)."""
+    missing = set()
+    for loc in glob.glob(os.path.join(path, "**", "locale"), recursive=True):
+        have = {d.lower() for d in os.listdir(loc) if os.path.isdir(os.path.join(loc, d))}
+        if "en-us" in have:
+            missing |= {l for l in LANGUAGES if l.lower() not in have}
+    return sorted(missing)
+
+
 def check(name, path, topics, localized=None):
     example = name.endswith("-example")
     readme = read(os.path.join(path, "README.md"))
@@ -92,6 +106,9 @@ def check(name, path, topics, localized=None):
     if localized is not None and not example and name not in localized and \
             glob.glob(os.path.join(path, "**", "locale"), recursive=True):
         gaps.append("ovos-localize")
+    langs = missing_languages(path)
+    if langs:
+        gaps.append("languages: " + ", ".join(langs))
     kind = "ovos-skill" if name.startswith("ovos-skill-") else "ovos-plugin"
     missing = {"emkay", "openvoiceos", "ovos", kind} - topics
     if missing:

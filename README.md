@@ -16,6 +16,7 @@ skill can move to OpenVoiceOS without being rebuilt.
 | [pyproject](guide/pyproject.md) | The fields we fill in `pyproject.toml` |
 | [repo](guide/repo.md) | Names, topics, license, versions and releases |
 | [languages](guide/languages.md) | Which languages and what gets translated |
+| [glossary](guide/glossary.md) | Emkay's own words in English, Danish, Swedish and Norwegian |
 | [control panel](guide/control-panel.md) | `controlpanel.json` or just `settingsmeta.json` |
 | [store](guide/store.md) | What it takes to get into the Emkay store |
 | [docs](guide/docs.md) | How we write READMEs, guides and [the manual](https://github.com/emkay-voice/manual) |
@@ -24,7 +25,8 @@ skill can move to OpenVoiceOS without being rebuilt.
 
 - `python tools/make_icons.py` – draws every icon in [icons/](icons) (SVG and 512 px PNG).
 - `python tools/audit.py` – checks every emkay-voice skill and plugin against
-  these pages and prints what is missing. It also runs every day as a
+  these pages and prints what is missing – also which of
+  [Emkay's languages](languages.json) a repo's texts lack. It also runs every day as a
   GitHub Action and keeps one issue in this repo up to date.
 
 ## The icons
