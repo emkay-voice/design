@@ -54,6 +54,7 @@ store. Taken so far:
 | `#F39C12` | trivia quiz |
 | `#C2185B` | the house's speakers (media output) |
 | `#7A3E48` | hygge (screensavers) |
+| `#00695C` | teach me (fallback-learn) |
 
 ## Brand logos
 

@@ -261,6 +261,16 @@ ICONS = {
         '<path d="M256 84 C296 132 300 168 256 190 C212 168 216 132 256 84 Z" fill="#fff"/>',
         f'<g {W.replace("26", "18")} opacity="0.6"><path d="M150 150 A130 130 0 0 1 176 100 M362 150 A130 130 0 0 0 336 100"/></g>'),
 
+    # a question bubble and an answer bubble: teach the assistant answers (ovos-skill-fallback-learn)
+    "learn": tile("#00695C",
+        f'<g {W}><path d="M108 70 H300 Q340 70 340 110 V214 Q340 254 300 254 H186 L130 302 V254 H108 '
+        'Q68 254 68 214 V110 Q68 70 108 70 Z"/></g>',
+        question(204, 220).replace('font-size="200"', 'font-size="150"'),
+        '<path d="M232 270 H404 Q444 270 444 310 V396 Q444 436 404 436 H390 V476 L344 436 H232 '
+        'Q192 436 192 396 V310 Q192 270 232 270 Z" fill="#fff"/>',
+        '<text x="318" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" '
+        'font-size="140" fill="#00695C" text-anchor="middle">!</text>'),
+
     # ---- teacher family ----
     # a MIDI plug: five coloured pins, the notch at the bottom
     "midi": tile(NAVY,
