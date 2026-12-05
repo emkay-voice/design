@@ -53,6 +53,7 @@ store. Taken so far:
 | `#27AE60` | science practice |
 | `#F39C12` | trivia quiz |
 | `#C2185B` | the house's speakers (media output) |
+| `#7A3E48` | hygge (screensavers) |
 
 ## Brand logos
 

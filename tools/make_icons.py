@@ -255,6 +255,12 @@ ICONS = {
         f'<g {W}><path d="M154 330 C154 290 96 266 96 200 A114 114 0 0 1 324 200 C324 266 266 290 266 330 Z"/>'
         '<path d="M164 380 H256 M180 428 H240"/></g>', question(402)),
 
+    # a candle with its flame and a little warm light: hygge on the screen (ovos-skill-hygge)
+    "hygge": tile("#7A3E48",
+        f'<g {W}><path d="M206 214 H306 V420 H206 Z"/><path d="M150 420 H362"/></g>',
+        '<path d="M256 84 C296 132 300 168 256 190 C212 168 216 132 256 84 Z" fill="#fff"/>',
+        f'<g {W.replace("26", "18")} opacity="0.6"><path d="M150 150 A130 130 0 0 1 176 100 M362 150 A130 130 0 0 0 336 100"/></g>'),
+
     # ---- teacher family ----
     # a MIDI plug: five coloured pins, the notch at the bottom
     "midi": tile(NAVY,
