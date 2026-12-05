@@ -27,11 +27,15 @@ What gets translated:
 
 ## Machine translations
 
-- **emkay-voice repos** get their Swedish and Norwegian texts in a pull request
-  to the repo itself.
-- **Everything else** (OpenVoiceOS' skills and plugins and other people's) only
-  through [OVOS Localize](https://openvoiceos.github.io/ovos-localize/) – never as
-  pull requests straight to their repos.
+- **Every repo gets a pull request** with its Swedish and Norwegian texts – our
+  own emkay-voice repos and OpenVoiceOS' skills alike. For OpenVoiceOS' skills
+  that is what Jarbas prefers over a batch through OVOS Localize (Dec 2026).
+- **Each such PR adds ovoscope tests** for the new languages:
+  `test/end2end/golden_utterances_<lang>.jsonl`, one line per example utterance
+  with the intent it should hit. They test the translation, and OVOS' intents
+  dataset is built from them, so they help retrain the m2v intent models.
+- Single fixes afterwards can go through [OVOS Localize](https://openvoiceos.github.io/ovos-localize/)
+  as usual.
 - Norwegian is translated from Danish, not from English: it gives more natural
   Bokmål and is easier for a Dane to read through.
 - Every such pull request carries the `machine-translated` label and says so:
