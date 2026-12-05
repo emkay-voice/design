@@ -15,3 +15,16 @@
   trusted publishing. Andreas sets up each PyPI project's trusted publisher.
 - **Tests**: `pytest` in `tests/`, run by the same workflow.
 - **Code that isn't used is removed**, not left behind.
+- **Concept**: a repo that is an idea being tried – built, but not yet used day
+  to day – says so, until it has been:
+  - the topic `concept`,
+  - `#concept` among the README's Tags (the store leaves such repos out),
+  - this note right under the README's first line:
+
+    ```markdown
+    > **Concept** – an idea being tried out: built, but not yet used day to day.
+    > It may change a lot, or be dropped. Not in the Emkay store yet.
+    ```
+
+  Take all three away when it is used for real; that is usually its first
+  non-alpha release.
