@@ -13,6 +13,8 @@ ORG = "emkay-voice"
 #: not checked (going elsewhere, or being replaced)
 SKIP = {"ovos-routing-judge", "ovos-skill-house-persona"}
 MADE_BY = "Made by [emkay-voice]"
+#: OVOS Localize, where skills and plugins with locale files get translated
+LOCALIZE = "https://raw.githubusercontent.com/OpenVoiceOS/ovos-localize/dev"
 
 
 def sh(*cmd, cwd=None):
@@ -45,7 +47,23 @@ def read(path):
         return ""
 
 
-def check(name, path, topics):
+def localize_tracked():
+    """The emkay-voice repos OVOS Localize tracks – None until emkay-voice is
+    one of its orgs (config/app_orgs.txt), so nothing is reported before."""
+    import urllib.request
+    def get(f):
+        with urllib.request.urlopen(f"{LOCALIZE}/{f}", timeout=30) as r:
+            return r.read().decode()
+    try:
+        if ORG not in get("config/app_orgs.txt").split():
+            return None
+        return {l.split("/", 1)[1].strip() for l in get("skills.txt").splitlines()
+                if l.startswith(ORG + "/")}
+    except Exception:
+        return None
+
+
+def check(name, path, topics, localized=None):
     example = name.endswith("-example")
     readme = read(os.path.join(path, "README.md"))
     first = readme.split("\n", 1)[0]
@@ -71,6 +89,9 @@ def check(name, path, topics):
         if not data.get("icon"):
             gaps.append("skill.json icon")
             break
+    if localized is not None and not example and name not in localized and \
+            glob.glob(os.path.join(path, "**", "locale"), recursive=True):
+        gaps.append("ovos-localize")
     kind = "ovos-skill" if name.startswith("ovos-skill-") else "ovos-plugin"
     missing = {"emkay", "openvoiceos", "ovos", kind} - topics
     if missing:
@@ -100,9 +121,10 @@ def main():
     args = ap.parse_args()
     os.makedirs(args.dir, exist_ok=True)
     rows, icons = [], []
+    localized = localize_tracked()
     for name, topics in sorted(repos()):
         path = fetch(name, args.dir)
-        gaps, icon = check(name, path, topics)
+        gaps, icon = check(name, path, topics, localized)
         if os.path.exists(icon):
             icons.append((name, icon))
         if gaps:

@@ -14,6 +14,13 @@
   `main`; pushing a tag `vX.Y.Z` (matching the version) publishes to PyPI with
   trusted publishing. Andreas sets up each PyPI project's trusted publisher.
 - **Tests**: `pytest` in `tests/`, run by the same workflow.
+- **Translations**: a skill or plugin with locale files is added to
+  [OVOS Localize](https://openvoiceos.github.io/ovos-localize/) ("Submit a
+  skill"), so translators find it with the rest of OpenVoiceOS. The OVOS
+  Localize app must also have access to the repo (emkay-voice's settings →
+  GitHub Apps → ovos-localize → Configure) – gh can't do that part. Example
+  skills are left out: Blocks' CI regenerates them. The audit reports a repo
+  that is missing.
 - **Default skills and plugins** (those that come with every Emkay or Emkay
   Home) have a non-alpha release (`0.1.0` or later), green tests on `main`
   and example utterances the routing judge checks. New things may be in the
