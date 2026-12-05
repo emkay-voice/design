@@ -55,6 +55,8 @@ store. Taken so far:
 | `#C2185B` | the house's speakers (media output) |
 | `#7A3E48` | hygge (screensavers) |
 | `#00695C` | teach me (fallback-learn) |
+| `#6D4C9F` | adventures (the engine) |
+| `#0E4D64` | the sunken ship (adventure) |
 
 ## Brand logos
 

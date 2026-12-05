@@ -271,6 +271,20 @@ ICONS = {
         '<text x="318" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" '
         'font-size="140" fill="#00695C" text-anchor="middle">!</text>'),
 
+    # a compass rose: voice adventures, explore and find the way (ovos-skill-adventure)
+    "adventure": tile("#6D4C9F",
+        '<circle cx="256" cy="256" r="176" fill="none" stroke="#fff" stroke-width="26"/>',
+        '<path d="M256 112 L292 256 L256 400 L220 256 Z" fill="#fff"/>',
+        '<path d="M112 256 L256 230 L400 256 L256 282 Z" fill="#fff" opacity="0.55"/>',
+        '<circle cx="256" cy="256" r="18" fill="#6D4C9F"/>'),
+    # a sunken ship on the sea floor, bubbles rising (ovos-adventure-plugin-sunken-ship)
+    "sunken-ship": tile("#0E4D64",
+        f'<g {W} transform="rotate(-12 256 330)"><path d="M86 300 H426 L380 400 H132 Z"/>'
+        '<path d="M190 300 V210 H300 V300 M300 230 H350"/></g>',
+        f'<g {W.replace("26", "16")}><circle cx="330" cy="150" r="18"/><circle cx="370" cy="96" r="12"/>'
+        '<circle cx="306" cy="76" r="9"/></g>',
+        '<path d="M60 440 Q160 420 256 440 T452 440" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity="0.6"/>'),
+
     # ---- teacher family ----
     # a MIDI plug: five coloured pins, the notch at the bottom
     "midi": tile(NAVY,
