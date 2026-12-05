@@ -396,6 +396,10 @@ EXAMPLES = {
     "adventure-example": example(
         '<circle cx="256" cy="256" r="150" fill="none" stroke="#fff" stroke-width="22"/>',
         '<path d="M256 136 L286 256 L256 376 L226 256 Z" fill="#fff"/>', '<circle cx="256" cy="256" r="16" fill="#22a7f0"/>'),
+    # a cloak on its hook: Cloak of Darkness made of blocks
+    "cloak-of-darkness-example": example(
+        f'<path d="M216 112 H296 M256 112 V136" {W}/>',
+        '<path d="M256 142 C230 142 216 158 216 170 L150 400 Q256 428 362 400 L296 170 C296 158 282 142 256 142 Z" fill="#fff"/>'),
 }
 ICONS.update(EXAMPLES)
 
