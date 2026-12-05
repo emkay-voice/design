@@ -14,6 +14,10 @@
   `main`; pushing a tag `vX.Y.Z` (matching the version) publishes to PyPI with
   trusted publishing. Andreas sets up each PyPI project's trusted publisher.
 - **Tests**: `pytest` in `tests/`, run by the same workflow.
+- **Default skills and plugins** (those that come with every Emkay or Emkay
+  Home) have a non-alpha release (`0.1.0` or later), green tests on `main`
+  and example utterances the routing judge checks. New things may be in the
+  store as alpha; they become defaults once they meet this (emkay#212).
 - **Code that isn't used is removed**, not left behind.
 - **Concept**: a repo that is an idea being tried – built, but not yet used day
   to day – says so, until it has been:
