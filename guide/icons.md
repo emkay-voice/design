@@ -9,7 +9,7 @@ all carry Emkay's face.
 
 | Family | Looks | Use it for |
 |---|---|---|
-| **Emkay** | black tile, white strokes (26 px), Emkay's face | things that are about Emkay itself: Guardian, the store, the house, peers, sync, the browser plugins, Hears/Speaks/Thinks |
+| **Emkay** | black tile, white strokes (26 px), Emkay's face | things that are about Emkay itself: Guardian, the store, the house, peers, the house's music (lender and peer provider), sync, the browser plugins, Hears/Speaks/Thinks |
 | **Tile** | a coloured tile, one white symbol, no face | skills and plugins meant for any OpenVoiceOS: calculator, geography, the calendar, the reading providers … |
 | **Teacher** | dark navy (`#1E2735`), coloured details | the teacher and music skills: exercise coach, dance and music teacher, jam band, karaoke, MIDI |
 | **Example** | Emkay Dev's blue (`#22a7f0`), a dashed frame, one white symbol | the example skills Emkay Dev and Blocks start from – meant to be replaced |
@@ -52,11 +52,12 @@ store. Taken so far:
 | `#26A69A` | OCP text reading |
 | `#27AE60` | science practice |
 | `#F39C12` | trivia quiz |
+| `#C2185B` | the house's speakers (media output) |
 
 ## Brand logos
 
 A plugin for a product (IKEA DIRIGERA, Philips Hue, Shelly, Home Assistant,
-Music Assistant) uses the brand's own logo, unchanged, from
+Music Assistant, Google Cast, Snapcast) uses the brand's own logo, unchanged, from
 [Home Assistant's brands](https://github.com/home-assistant/brands) – that is
 where people look for "the IKEA one". The README's License section says whose
 trademark it is and that it is shown only to say what the plugin works with.

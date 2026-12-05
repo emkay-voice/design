@@ -136,6 +136,13 @@ ICONS = {
         'C100 356 150 392 196 376 C210 410 248 420 256 404 C264 420 302 410 316 376 C362 392 412 356 404 306 '
         'C446 290 448 226 412 202 C430 162 400 118 354 122 C344 72 280 70 256 98 Z"/><path d="M256 98 V170"/></g>',
         face(256, 240, 58, 30, 318, 46, 22)),
+    # the house, the face in it and a note beside: the house's music, lent to its
+    # Emkays (ovos-PHAL-plugin-media-lender in the house, ovos-media-provider-peer
+    # on the Emkay)
+    "house-music": emkay(HOUSE, face(208, 290, 36, 22, 350, 30, 18),
+        f'<g fill="none" stroke="{BLUE}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M334 366 V250 L372 264"/></g>',
+        f'<ellipse cx="312" cy="368" rx="26" ry="20" fill="{BLUE}"/>'),
     # three Emkays, linked: peers
     "peers": emkay(
         f'<g fill="none" stroke="{BLUE}" stroke-width="18" stroke-linecap="round">'
@@ -199,6 +206,12 @@ ICONS = {
         f'<g {W}><rect x="88" y="116" width="336" height="316" rx="40"/><path d="M88 200 H424 M176 80 V146 M336 80 V146"/></g>',
         '<g fill="#fff">' + "".join(f'<circle cx="{x}" cy="{y}" r="16"/>'
                                      for y in (264, 320, 376) for x in (168, 256, 344)) + '</g>'),
+    # a loudspeaker, sound going out: the speakers of a house, room by room
+    # (ovos-PHAL-plugin-media-output)
+    "speakers": tile("#C2185B",
+        f'<g {W}><rect x="112" y="72" width="216" height="368" rx="34"/><circle cx="220" cy="320" r="68"/>'
+        '<circle cx="220" cy="160" r="26"/></g>',
+        f'<g {W.replace("26", "22")}><path d="M380 196 q30 60 0 120 M424 156 q52 100 0 200"/></g>'),
     # a list with ticks: shopping and other lists (ovos-skill-lists)
     "lists": tile("#7CB342",
         f'<g {W}><path d="M100 150 l28 28 l48 -52 M100 262 l28 28 l48 -52"/>'
