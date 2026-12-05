@@ -61,6 +61,7 @@ store. Taken so far:
 | `#4E5D3A` | Colossal Cave (adventure) |
 | `#14213D` | Emkay in space (adventure) |
 | `#B9770E` | The Hatchery (adventure) |
+| `#8E244D` | The Great Egg Hunt (adventure) |
 
 ## Brand logos
 
