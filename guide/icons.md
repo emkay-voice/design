@@ -63,6 +63,7 @@ store. Taken so far:
 | `#B9770E` | The Hatchery (adventure) |
 | `#8E244D` | The Great Egg Hunt (adventure) |
 | `#7F1D1D` | The Dragon's Egg (adventure) |
+| `#4527A0` | Emkay's Quest (adventure) |
 
 ## Brand logos
 
