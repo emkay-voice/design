@@ -65,6 +65,7 @@ store. Taken so far:
 | `#7F1D1D` | The Dragon's Egg (adventure) |
 | `#4527A0` | Emkay's Quest (adventure) |
 | `#283A7A` | The Night Watch (adventure) |
+| `#2E1065` | Pixman (game) |
 
 ## Brand logos
 
