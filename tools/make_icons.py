@@ -201,6 +201,14 @@ ICONS = {
     "sensors": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#000"/><g fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><circle cx="256" cy="256" r="40"/><path d="M176 176a113 113 0 0 0 0 160M336 176a113 113 0 0 1 0 160M120 120a192 192 0 0 0 0 272M392 120a192 192 0 0 1 0 272"/></g></svg>''' + "\n",
 
     # ---- tile family ----
+    # a radar: the rings, the sweep and the devices it found - the network
+    # scanner (skill and plugin)
+    "network-scanner": tile("#2F6F4F",
+        f'<g {W.replace("26", "20")}><circle cx="256" cy="256" r="176"/><circle cx="256" cy="256" r="112"/></g>',
+        f'<g {W}><path d="M256 256 L380 132"/></g>',
+        '<path d="M256 256 L380 132 A176 176 0 0 1 432 256 Z" fill="#fff" opacity="0.28"/>',
+        '<g fill="#fff"><circle cx="256" cy="256" r="22"/><circle cx="394" cy="208" r="20"/>'
+        '<circle cx="130" cy="328" r="18"/><circle cx="282" cy="316" r="15"/><circle cx="173" cy="137" r="13"/></g>'),
     # a calendar page: the calendar plugins
     "calendar": tile("#5C6BC0",
         f'<g {W}><rect x="88" y="116" width="336" height="316" rx="40"/><path d="M88 200 H424 M176 80 V146 M336 80 V146"/></g>',

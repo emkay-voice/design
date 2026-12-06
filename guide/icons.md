@@ -68,6 +68,7 @@ store. Taken so far:
 | `#2E1065` | Pixman (game) |
 | `#1E3A8A` | Star Patrol (game) |
 | `#D35400` | draw and guess (game) |
+| `#2F6F4F` | network scanner (skill and plugin) |
 
 ## Brand logos
 
