@@ -66,6 +66,7 @@ store. Taken so far:
 | `#4527A0` | Emkay's Quest (adventure) |
 | `#283A7A` | The Night Watch (adventure) |
 | `#2E1065` | Pixman (game) |
+| `#1E3A8A` | Star Patrol (game) |
 
 ## Brand logos
 
