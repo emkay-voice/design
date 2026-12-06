@@ -64,6 +64,7 @@ store. Taken so far:
 | `#8E244D` | The Great Egg Hunt (adventure) |
 | `#7F1D1D` | The Dragon's Egg (adventure) |
 | `#4527A0` | Emkay's Quest (adventure) |
+| `#283A7A` | The Night Watch (adventure) |
 
 ## Brand logos
 
