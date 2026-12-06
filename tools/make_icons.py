@@ -255,6 +255,14 @@ ICONS = {
         f'<g {W}><path d="M154 330 C154 290 96 266 96 200 A114 114 0 0 1 324 200 C324 266 266 290 266 330 Z"/>'
         '<path d="M164 380 H256 M180 428 H240"/></g>', question(402)),
 
+    # a pencil drawing a squiggly line, and a question mark: draw and guess (ovos-skill-drawing)
+    "drawing": tile("#D35400",
+        f'<g {W}><path d="M70 430 C110 360 150 460 178 342"/></g>',
+        '<g transform="rotate(45 300 220)"><path d="M262 60 H338 V320 L300 392 L262 320 Z" fill="#fff"/>'
+        '<path d="M262 118 H338" stroke="#D35400" stroke-width="16"/>'
+        '<path d="M287 367 L300 392 L313 367 Z" fill="#D35400"/></g>',
+        question(150, 270).replace('font-size="200"', 'font-size="180"')),
+
     # a candle with its flame and a little warm light: hygge on the screen (ovos-skill-hygge)
     "hygge": tile("#7A3E48",
         f'<g {W}><path d="M206 214 H306 V420 H206 Z"/><path d="M150 420 H362"/></g>',

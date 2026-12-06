@@ -67,6 +67,7 @@ store. Taken so far:
 | `#283A7A` | The Night Watch (adventure) |
 | `#2E1065` | Pixman (game) |
 | `#1E3A8A` | Star Patrol (game) |
+| `#D35400` | draw and guess (game) |
 
 ## Brand logos
 
