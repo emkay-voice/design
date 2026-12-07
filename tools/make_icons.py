@@ -325,6 +325,20 @@ ICONS = {
         + "".join(f'<circle cx="{256 + 92 * c:.0f}" cy="{268 - 92 * s:.0f}" r="24" fill="{col}"/>'
                   for (c, s), col in zip(((-1, 0), (-0.707, 0.707), (0, 1), (0.707, 0.707), (1, 0)),
                                          (BLUE, "#f5c518", "#ef5b5b", "#4cd28a", "#b07cf0")))),
+    # a mortarboard with a blue tassel: ovos-teacher-core, the library behind the teachers
+    "teacher-core": tile(NAVY,
+        '<path d="M256 120 L456 210 L256 300 L56 210 Z" fill="#fff"/>'
+        '<path d="M146 252 V340 Q256 400 366 340 V252" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/>'
+        '<path d="M256 210 L400 266 V360" fill="none" stroke="' + BLUE + '" stroke-width="16" stroke-linecap="round"/>'
+        '<circle cx="400" cy="376" r="22" fill="' + BLUE + '"/>'),
+    # plus, minus, times and divide in four colours: the maths teacher
+    "math-teacher": tile(NAVY,
+        '<g fill="none" stroke-width="30" stroke-linecap="round">'
+        '<path d="M166 108 V224 M108 166 H224" stroke="' + BLUE + '"/>'
+        '<path d="M288 166 H404" stroke="#f5c518"/>'
+        '<path d="M124 304 L208 388 M208 304 L124 388" stroke="#ef5b5b"/>'
+        '<path d="M288 346 H404" stroke="#4cd28a"/></g>'
+        '<circle cx="346" cy="300" r="17" fill="#4cd28a"/><circle cx="346" cy="392" r="17" fill="#4cd28a"/>'),
 }
 
 
