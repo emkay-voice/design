@@ -69,6 +69,7 @@ store. Taken so far:
 | `#1E3A8A` | Star Patrol (game) |
 | `#D35400` | draw and guess (game) |
 | `#2F6F4F` | network scanner (skill and plugin) |
+| `#546E7A` | patient listening (the library) |
 
 ## Brand logos
 
