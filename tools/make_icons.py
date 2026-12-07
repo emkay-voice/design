@@ -317,6 +317,12 @@ ICONS = {
         star(190, 210, 26), star(276, 300, 16), star(250, 170, 10),
         '<circle cx="410" cy="400" r="58" fill="#fff"/><circle cx="410" cy="400" r="36" fill="#E53935"/>'),
 
+    # an ear and a little clock: ovos-patient-listening, waiting for an answer without the wake word
+    "patient-listening": tile("#546E7A",
+        f'<g {W} transform="translate(-44 -8)">{EAR}</g>',
+        '<circle cx="372" cy="364" r="76" fill="#546E7A" stroke="#fff" stroke-width="22"/>',
+        '<path d="M372 318 V364 L404 384" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>'),
+
     # ---- teacher family ----
     # a MIDI plug: five coloured pins, the notch at the bottom
     "midi": tile(NAVY,
