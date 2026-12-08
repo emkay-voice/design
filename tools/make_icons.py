@@ -377,6 +377,15 @@ ICONS = {
         '<path d="M140 356 H300" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'
         '<path d="M216 160 H360" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'
         '<circle cx="372" cy="358" r="22" fill="#4cd28a"/>'),
+    # an open hand, a coloured fingertip for each grown-up you feel safe with: the rights teacher
+    "rights-teacher": tile(NAVY,
+        '<path d="M372 352 L424 286" stroke="#fff" stroke-width="52" stroke-linecap="round"/>'
+        + "".join(f'<rect x="{x}" y="{y}" width="50" height="{300 - y}" rx="25" fill="#fff"/>'
+                  for x, y in ((146, 196), (202, 140), (258, 124), (314, 150)))
+        + '<rect x="146" y="250" width="234" height="178" rx="76" fill="#fff"/>'
+        + "".join(f'<circle cx="{cx}" cy="{cy}" r="17" fill="{col}"/>'
+                  for cx, cy, col in ((171, 222, "#b07cf0"), (227, 166, "#4cd28a"), (283, 150, "#ef5b5b"),
+                                      (339, 176, "#f5c518"), (424, 286, BLUE)))),
 }
 
 
