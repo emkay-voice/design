@@ -386,6 +386,15 @@ ICONS = {
         + "".join(f'<circle cx="{cx}" cy="{cy}" r="17" fill="{col}"/>'
                   for cx, cy, col in ((171, 222, "#b07cf0"), (227, 166, "#4cd28a"), (283, 150, "#ef5b5b"),
                                       (339, 176, "#f5c518"), (424, 286, BLUE)))),
+    # a grown-up and a child hand in hand, a small heart above: the body teacher
+    # (the body, boundaries and families – plain figures, as in a school book)
+    "body-teacher": tile(NAVY,
+        '<circle cx="190" cy="140" r="46" fill="#fff"/>'
+        '<path d="M122 420 Q122 214 190 214 Q258 214 258 420 Z" fill="' + BLUE + '"/>'
+        '<circle cx="342" cy="230" r="34" fill="#fff"/>'
+        '<path d="M294 420 Q294 284 342 284 Q390 284 390 420 Z" fill="#4cd28a"/>'
+        '<path d="M244 318 Q272 336 304 330" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>'
+        '<path d="M342 124 C322 104 300 122 316 140 L342 164 L368 140 C384 122 362 104 342 124 Z" fill="#ef5b5b"/>'),
 }
 
 
