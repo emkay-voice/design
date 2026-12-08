@@ -368,6 +368,15 @@ ICONS = {
         'stroke="#8fa3bf" stroke-width="10" stroke-linecap="round"/>'
         '<circle cx="164" cy="186" r="26" fill="' + BLUE + '"/><circle cx="276" cy="164" r="26" fill="#f5c518"/>'
         '<circle cx="218" cy="280" r="26" fill="#4cd28a"/><circle cx="130" cy="252" r="20" fill="#ef5b5b"/>'),
+    # a little program of blocks – a loop holding a line, indented as code is: the code teacher
+    "code-teacher": tile(NAVY,
+        '<path d="M96 104 H176 Q184 124 200 124 Q216 124 224 104 H416 V196 H224 Q216 216 200 216 Q184 216 176 196 '
+        'H168 V300 H96 Z" fill="' + BLUE + '"/>'
+        '<path d="M168 224 H208 Q216 244 232 244 Q248 244 256 224 H408 V292 H168 Z" fill="#f5c518"/>'
+        '<path d="M96 308 H416 V408 H96 Z" fill="' + BLUE + '"/>'
+        '<path d="M140 356 H300" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'
+        '<path d="M216 160 H360" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'
+        '<circle cx="372" cy="358" r="22" fill="#4cd28a"/>'),
 }
 
 
