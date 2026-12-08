@@ -359,6 +359,15 @@ ICONS = {
         '<rect x="200" y="236" width="236" height="156" rx="44" fill="#4cd28a"/>'
         '<path d="M388 384 L400 440 L336 388 Z" fill="#4cd28a"/>'
         '<path d="M252 292 H384 M252 340 H344" stroke="' + NAVY + '" stroke-width="24" stroke-linecap="round"/>'),
+    # a magnifying glass looking into a small network of coloured nodes: the AI teacher
+    # (how the assistant hears, guesses and answers – looked at from the inside)
+    "ai-teacher": tile(NAVY,
+        '<path d="M318 318 L424 424" stroke="#fff" stroke-width="44" stroke-linecap="round"/>'
+        '<circle cx="222" cy="222" r="142" fill="' + NAVY + '" stroke="#fff" stroke-width="26"/>'
+        '<path d="M164 186 L276 164 M164 186 L218 280 M276 164 L218 280 M164 186 L130 252 M218 280 L130 252" '
+        'stroke="#8fa3bf" stroke-width="10" stroke-linecap="round"/>'
+        '<circle cx="164" cy="186" r="26" fill="' + BLUE + '"/><circle cx="276" cy="164" r="26" fill="#f5c518"/>'
+        '<circle cx="218" cy="280" r="26" fill="#4cd28a"/><circle cx="130" cy="252" r="20" fill="#ef5b5b"/>'),
 }
 
 
