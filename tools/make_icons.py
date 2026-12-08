@@ -220,6 +220,12 @@ ICONS = {
         f'<g {W}><rect x="112" y="72" width="216" height="368" rx="34"/><circle cx="220" cy="320" r="68"/>'
         '<circle cx="220" cy="160" r="26"/></g>',
         f'<g {W.replace("26", "22")}><path d="M380 196 q30 60 0 120 M424 156 q52 100 0 200"/></g>'),
+    # a cooking pot, steam rising: recipes, read a step at a time (ovos-skill-recipe-helper)
+    "recipe": tile("#D4483B",
+        f'<g {W}><path d="M108 236 H404 V356 Q404 424 336 424 H176 Q108 424 108 356 Z"/>'
+        '<path d="M108 270 H64 M404 270 H448 M96 236 H416"/></g>',
+        f'<g {W.replace("26", "22")}><path d="M184 186 q-24 -30 0 -60 q24 -30 0 -60 M256 186 q-24 -30 0 -60 '
+        'q24 -30 0 -60 M328 186 q-24 -30 0 -60 q24 -30 0 -60"/></g>'),
     # a list with ticks: shopping and other lists (ovos-skill-lists)
     "lists": tile("#7CB342",
         f'<g {W}><path d="M100 150 l28 28 l48 -52 M100 262 l28 28 l48 -52"/>'

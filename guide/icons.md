@@ -48,6 +48,7 @@ store. Taken so far:
 | `#E07B39` | overheard manners |
 | `#5C6BC0` | calendar (skill and plugins) |
 | `#7CB342` | lists |
+| `#D4483B` | recipe helper |
 | `#8D6E63` | schedule |
 | `#E6B422` | day plan |
 | `#26A69A` | OCP text reading |
