@@ -339,6 +339,14 @@ ICONS = {
         '<path d="M124 304 L208 388 M208 304 L124 388" stroke="#ef5b5b"/>'
         '<path d="M288 346 H404" stroke="#4cd28a"/></g>'
         '<circle cx="346" cy="300" r="17" fill="#4cd28a"/><circle cx="346" cy="392" r="17" fill="#4cd28a"/>'),
+    # two speech bubbles, one language each: the language teacher
+    "language-teacher": tile(NAVY,
+        '<rect x="76" y="100" width="236" height="156" rx="44" fill="' + BLUE + '"/>'
+        '<path d="M124 248 L112 316 L184 252 Z" fill="' + BLUE + '"/>'
+        '<path d="M128 156 H260 M128 204 H220" stroke="#fff" stroke-width="24" stroke-linecap="round"/>'
+        '<rect x="200" y="236" width="236" height="156" rx="44" fill="#4cd28a"/>'
+        '<path d="M388 384 L400 440 L336 388 Z" fill="#4cd28a"/>'
+        '<path d="M252 292 H384 M252 340 H344" stroke="' + NAVY + '" stroke-width="24" stroke-linecap="round"/>'),
 }
 
 
