@@ -395,6 +395,13 @@ ICONS = {
         '<path d="M294 420 Q294 284 342 284 Q390 284 390 420 Z" fill="#4cd28a"/>'
         '<path d="M244 318 Q272 336 304 330" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>'
         '<path d="M342 124 C322 104 300 122 316 140 L342 164 L368 140 C384 122 362 104 342 124 Z" fill="#ef5b5b"/>'),
+    # two circles that overlap, the overlap white: the religion teacher – religions and
+    # worldviews side by side, what is in common and what is different (no religion's own sign)
+    "religion-teacher": tile(NAVY,
+        '<circle cx="196" cy="256" r="136" fill="' + BLUE + '"/>'
+        '<circle cx="316" cy="256" r="136" fill="#4cd28a"/>'
+        '<clipPath id="religion-left"><circle cx="196" cy="256" r="136"/></clipPath>'
+        '<circle cx="316" cy="256" r="136" fill="#fff" clip-path="url(#religion-left)"/>'),
 }
 
 
