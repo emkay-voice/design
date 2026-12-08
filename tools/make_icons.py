@@ -337,6 +337,12 @@ ICONS = {
         '<path d="M146 252 V340 Q256 400 366 340 V252" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/>'
         '<path d="M256 210 L400 266 V360" fill="none" stroke="' + BLUE + '" stroke-width="16" stroke-linecap="round"/>'
         '<circle cx="400" cy="376" r="22" fill="' + BLUE + '"/>'),
+    # three letter blocks, a b c, stacked like a child's: the reading teacher
+    "reading-teacher": tile(NAVY, *(
+        f'<rect x="{x}" y="{y}" width="160" height="160" rx="28" fill="{c}"/>'
+        f'<text x="{x + 80}" y="{y + 124}" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" '
+        f'font-size="132" fill="' + NAVY + f'" text-anchor="middle">{t}</text>'
+        for x, y, c, t in ((176, 92, "#f5c518", "b"), (88, 264, BLUE, "a"), (264, 264, "#4cd28a", "c")))),
     # plus, minus, times and divide in four colours: the maths teacher
     "math-teacher": tile(NAVY,
         '<g fill="none" stroke-width="30" stroke-linecap="round">'
