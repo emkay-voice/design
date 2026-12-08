@@ -11,7 +11,7 @@ all carry Emkay's face.
 |---|---|---|
 | **Emkay** | black tile, white strokes (26 px), Emkay's face | things that are about Emkay itself: Guardian, the store, the house, peers, the house's music (lender and peer provider), sync, the browser plugins, Hears/Speaks/Thinks |
 | **Tile** | a coloured tile, one white symbol, no face | skills and plugins meant for any OpenVoiceOS: calculator, geography, the calendar, the reading providers … |
-| **Teacher** | dark navy (`#1E2735`), coloured details | the teacher and music skills: exercise coach, dance, music, maths, reading, language, AI, code and rights teacher, ovos-teacher-core, jam band, karaoke, MIDI |
+| **Teacher** | dark navy (`#1E2735`), coloured details | the teacher and music skills: exercise coach, dance, music, maths, reading, language, AI, code, rights and body teacher, ovos-teacher-core, jam band, karaoke, MIDI |
 | **Example** | Emkay Dev's blue (`#22a7f0`), a dashed frame, one white symbol | the example skills Emkay Dev and Blocks start from – meant to be replaced |
 
 Emkay's own logo and menu icons are drawn here too (`emkay`, `settings`, `panel` …);
