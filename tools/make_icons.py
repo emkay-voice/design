@@ -229,6 +229,14 @@ ICONS = {
         f'<g {W}><rect x="76" y="100" width="360" height="312" rx="34"/><path d="M76 180 H436 M196 180 V412 M316 180 V412 M76 296 H436"/></g>',
         '<g fill="#fff"><rect x="96" y="120" width="80" height="40" rx="10"/><rect x="216" y="120" width="80" height="40" rx="10"/>'
         '<rect x="336" y="120" width="80" height="40" rx="10"/></g>'),
+    # steps down a line, the first one ticked off: the day's routines (ovos-skill-day-plan)
+    "day-plan": tile("#E6B422",
+        f'<g {W}><path d="M148 136 V376"/><path d="M236 136 H412 M236 256 H384 M236 376 H344"/></g>',
+        '<circle cx="148" cy="136" r="44" fill="#fff"/>'
+        '<path d="M127 137 l15 16 l28 -32" fill="none" stroke="#E6B422" stroke-width="18" '
+        'stroke-linecap="round" stroke-linejoin="round"/>',
+        f'<g {W.replace("26", "22")}><circle cx="148" cy="256" r="30" fill="#E6B422"/>'
+        '<circle cx="148" cy="376" r="30" fill="#E6B422"/></g>'),
     # a play button in a speech bubble: text read aloud as media
     "ocp-tts": tile("#26A69A",
         f'<g {W}><path d="M120 92 H392 Q440 92 440 140 V300 Q440 348 392 348 H232 L150 424 V348 H120 '

@@ -49,6 +49,7 @@ store. Taken so far:
 | `#5C6BC0` | calendar (skill and plugins) |
 | `#7CB342` | lists |
 | `#8D6E63` | schedule |
+| `#E6B422` | day plan |
 | `#26A69A` | OCP text reading |
 | `#27AE60` | science practice |
 | `#F39C12` | trivia quiz |
