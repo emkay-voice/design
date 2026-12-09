@@ -48,5 +48,12 @@
     > It may change a lot, or be dropped. Not in the Emkay store yet.
     ```
 
-  Take both away when it is used for real; that is usually its first
-  non-alpha release.
+  Take both away when it is used for real – or as soon as it is released as
+  an alpha, since work that is out should be seen in the store. Instead the
+  README says it is an alpha under its first line, and a skill whose texts
+  still need reading through by people who know the field (children's
+  rights, the brain, religion, the body, kitchen safety) says *not reviewed*
+  everywhere an adult meets it: the README and so PyPI, the control panel in
+  every language, and the store's *not reviewed yet* label
+  (emkay-voice/store `data/categories.json` "notes", with its reason in every
+  language). Its workflow refuses a final release until it is reviewed.
