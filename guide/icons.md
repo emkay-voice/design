@@ -56,6 +56,7 @@ store. Taken so far:
 | `#F39C12` | trivia quiz |
 | `#C2185B` | the house's speakers (media output) |
 | `#7A3E48` | hygge (screensavers) |
+| `#E05C8A` | photo frame |
 | `#00695C` | teach me (fallback-learn) |
 | `#6D4C9F` | adventures (the engine) |
 | `#0E4D64` | the sunken ship (adventure) |

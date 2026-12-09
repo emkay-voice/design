@@ -291,6 +291,13 @@ ICONS = {
         '<path d="M256 84 C296 132 300 168 256 190 C212 168 216 132 256 84 Z" fill="#fff"/>',
         f'<g {W.replace("26", "18")} opacity="0.6"><path d="M150 150 A130 130 0 0 1 176 100 M362 150 A130 130 0 0 0 336 100"/></g>'),
 
+    # a picture in a frame - hills and a sun behind a passe-partout: your own pictures (ovos-skill-photo-frame)
+    "photo-frame": tile("#E05C8A",
+        f'<g {W}><rect x="80" y="100" width="352" height="312" rx="22"/>'
+        '<path d="M144 356 L222 268 L270 316 L314 270 L368 356"/></g>',
+        f'<g {W.replace("26", "12")}><rect x="128" y="148" width="256" height="216" rx="6"/></g>',
+        '<circle cx="320" cy="212" r="26" fill="#fff"/>'),
+
     # a question bubble and an answer bubble: teach the assistant answers (ovos-skill-fallback-learn)
     "learn": tile("#00695C",
         f'<g {W}><path d="M108 70 H300 Q340 70 340 110 V214 Q340 254 300 254 H186 L130 302 V254 H108 '
