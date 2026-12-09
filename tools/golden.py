@@ -141,8 +141,9 @@ def rows_for(sid, lang, folders, routed):
         rows += [{"utterance": s, "lang": lang, "skill_id": sid, "intent_label": name,
                   "machine_generated": True} for s in picked[:ROWS_PER_INTENT]]
     if not intents:
-        rows += [{"utterance": e.strip().rstrip("."), "lang": lang, "skill_id": sid,
-                  "machine_generated": True} for e in examples]
+        said = [e.strip().rstrip(".").strip() for e in examples]
+        rows += [{"utterance": e, "lang": lang, "skill_id": sid, "machine_generated": True}
+                 for e in said if e and "{" not in e]
     return rows
 
 
