@@ -43,6 +43,15 @@ def fetch(name, base):
     return path
 
 
+def relative_addresses(readme):
+    """Pictures and links in the README given relative to the repo. PyPI shows
+    the README without the repo around it, so they come out broken there."""
+    text = re.sub(r"```.*?```", "", readme, flags=re.S)
+    found = re.findall(r"\]\(([^)\s]+)", text)
+    found += re.findall(r"""<(?:img|a|source)\b[^>]*?\b(?:src|href)\s*=\s*['"]([^'"]+)""", text, re.I)
+    return [f for f in found if not re.match(r"(https?:|data:|mailto:|#|//)", f, re.I)]
+
+
 def read(path):
     try:
         return open(path, encoding="utf-8").read()
@@ -106,11 +115,15 @@ def check(name, path, topics, localized=None):
     pyproject = read(os.path.join(path, "pyproject.toml"))
     src = re.search(r"<img[^>]*src='([^']+)'", first)
     icon = src.group(1) if src else "icon.png"
+    # the header points at the repo's own file on its default branch
+    icon = re.sub(rf"^https://raw\.githubusercontent\.com/{ORG}/{re.escape(name)}/[^/]+/", "", icon)
     gaps = []
     if not os.path.exists(os.path.join(path, icon)):
         gaps.append("icon file")
     if not src:
         gaps.append("README icon")
+    if relative_addresses(readme):
+        gaps.append("README full addresses")
     if not re.search(r"^## License", readme, re.M):
         gaps.append("License section")
     elif not example and MADE_BY not in readme:
