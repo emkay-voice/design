@@ -78,14 +78,21 @@ def missing_languages(path):
 
 
 def missing_golden(name, path):
-    """Languages a skill speaks (its locale folders with a skill.json) that have
-    no test/end2end/golden_utterances_<lang>.jsonl (guide/repo.md). Only
-    skills: an adventure's rows are in ovos-skill-adventure."""
+    """Languages a skill speaks that have no test/end2end/golden_utterances_<lang>.jsonl
+    (guide/repo.md). It speaks a language when that locale folder (xx-YY) has
+    .intent files or skill.json examples – a skill.json there only for the
+    store's description (a German tale collection in English) doesn't count.
+    Only skills: an adventure's rows are in ovos-skill-adventure."""
     if not name.startswith("ovos-skill-"):
         return []
-    speaks = {os.path.basename(os.path.dirname(sj)).lower()
-              for sj in glob.glob(os.path.join(path, "**", "locale", "*", "skill.json"), recursive=True)
-              if os.sep + "tests" + os.sep not in sj}
+    speaks = set()
+    for d in glob.glob(os.path.join(path, "**", "locale", "*"), recursive=True):
+        lang = os.path.basename(d)
+        if os.sep + "tests" + os.sep in d or not re.fullmatch(r"[a-z]{2,3}-[a-z]{2}", lang, re.I):
+            continue
+        examples = (json.loads(read(os.path.join(d, "skill.json")) or "{}") or {}).get("examples")
+        if examples or glob.glob(os.path.join(d, "**", "*.intent"), recursive=True):
+            speaks.add(lang.lower())
     have = {os.path.basename(f)[len("golden_utterances_"):-len(".jsonl")].lower()
             for f in glob.glob(os.path.join(path, "test", "end2end", "golden_utterances_*.jsonl"))}
     missing = sorted(l for l in speaks - have)
