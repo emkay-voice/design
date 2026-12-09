@@ -14,6 +14,16 @@
   `main`; pushing a tag `vX.Y.Z` (matching the version) publishes to PyPI with
   trusted publishing. Andreas sets up each PyPI project's trusted publisher.
 - **Tests**: `pytest` in `tests/`, run by the same workflow.
+- **Golden utterances**: every skill has
+  `test/end2end/golden_utterances_<lang>.jsonl` for every language it speaks –
+  the sentences it must get when everything else is installed too, one row
+  per line (`utterance`, `lang`, `skill_id`, `intent_label`). They are what
+  Emkay's nightly routing test, Klondike, Emkay Blocks and Emkay Code check
+  the skill with. Only sentences that start something are rows, not what the
+  skill hears while it is busy (a move in a game). `tools/golden.py` drafts
+  them from the skill's own `.intent` files and `skill.json` examples; read
+  the draft through. An adventure's sentences go to ovos-skill-adventure, so
+  its rows are there. The audit reports a skill without them.
 - **Translations**: a skill or plugin with locale files is added to
   [OVOS Localize](https://openvoiceos.github.io/ovos-localize/) ("Submit a
   skill"), so translators find it with the rest of OpenVoiceOS. The OVOS
@@ -23,7 +33,8 @@
   that is missing.
 - **Default skills and plugins** (those that come with every Emkay or Emkay
   Home) have a non-alpha release (`0.1.0` or later), green tests on `main`
-  and example utterances the routing judge checks. New things may be in the
+  and golden utterances that reach them in Emkay's nightly routing test
+  (emkay's `routing.yml`, with every default loaded together). New things may be in the
   store as alpha; they become defaults once they meet this (emkay#212).
 - **Code that isn't used is removed**, not left behind.
 - **Concept**: a repo that is an idea being tried – built, but not yet used day

@@ -77,6 +77,21 @@ def missing_languages(path):
     return sorted(missing)
 
 
+def missing_golden(name, path):
+    """Languages a skill speaks (its locale folders with a skill.json) that have
+    no test/end2end/golden_utterances_<lang>.jsonl (guide/repo.md). Only
+    skills: an adventure's rows are in ovos-skill-adventure."""
+    if not name.startswith("ovos-skill-"):
+        return []
+    speaks = {os.path.basename(os.path.dirname(sj)).lower()
+              for sj in glob.glob(os.path.join(path, "**", "locale", "*", "skill.json"), recursive=True)
+              if os.sep + "tests" + os.sep not in sj}
+    have = {os.path.basename(f)[len("golden_utterances_"):-len(".jsonl")].lower()
+            for f in glob.glob(os.path.join(path, "test", "end2end", "golden_utterances_*.jsonl"))}
+    missing = sorted(l for l in speaks - have)
+    return ["all"] if missing and not have else missing
+
+
 def check(name, path, topics, localized=None):
     example = name.endswith("-example")
     readme = read(os.path.join(path, "README.md"))
@@ -109,6 +124,9 @@ def check(name, path, topics, localized=None):
     langs = missing_languages(path)
     if langs:
         gaps.append("languages: " + ", ".join(langs))
+    golden = missing_golden(name, path)
+    if golden:
+        gaps.append("golden utterances: " + ", ".join(golden))
     kind = "ovos-skill" if name.startswith("ovos-skill-") else "ovos-plugin"
     missing = {"emkay", "openvoiceos", "ovos", kind} - topics
     if missing:
