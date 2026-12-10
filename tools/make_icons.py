@@ -434,6 +434,19 @@ ICONS = {
         + "".join(f'<rect x="{x}" y="132" width="9" height="80" rx="4" fill="#4cd28a"/>' for x in (348, 360, 372))
         + '</g>'
         + star(120, 130, 44).replace('fill="#fff"', 'fill="#f5c518"')),
+    # a plaster with soap bubbles around it: the health teacher – hygiene, the hand
+    # washing buddy, and illness and medicine
+    "health-teacher": tile(NAVY,
+        '<g transform="rotate(-35 256 290)"><rect x="96" y="232" width="320" height="116" rx="58" fill="#fff"/><rect x="200" y="244" width="112" height="92" rx="18" fill="#1E2735"/><circle cx="232" cy="272" r="13" fill="#b07cf0"/><circle cx="280" cy="272" r="13" fill="#4cd28a"/><circle cx="232" cy="308" r="13" fill="#ef5b5b"/><circle cx="280" cy="308" r="13" fill="#f5c518"/></g><circle cx="372" cy="128" r="44" fill="none" stroke="#22a7f0" stroke-width="16"/><circle cx="430" cy="196" r="22" fill="none" stroke="#22a7f0" stroke-width="12"/><circle cx="318" cy="70" r="16" fill="none" stroke="#fff" stroke-width="10"/>'),
+    # a flask with blue liquid and bubbles, and a yellow lightning bolt: the science teacher
+    # (experiments at home, and electricity – Ohm's law was its first topic)
+    "science-teacher": tile(NAVY,
+        '<path d="M150 300 L118 382 Q108 416 142 416 H318 Q352 416 342 382 L310 300 Z" fill="' + BLUE + '"/>'
+        '<path d="M196 96 H264 M206 96 V214 L118 382 Q108 416 142 416 H318 Q352 416 342 382 L254 214 V96" '
+        'fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>'
+        '<circle cx="204" cy="356" r="20" fill="#4cd28a"/><circle cx="262" cy="330" r="14" fill="#f5c518"/>'
+        '<circle cx="236" cy="384" r="11" fill="#fff"/>'
+        '<path d="M386 96 L332 212 H376 L344 320 L432 180 H384 L418 96 Z" fill="#f5c518"/>'),
 }
 
 
