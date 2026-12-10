@@ -423,6 +423,17 @@ ICONS = {
         '<circle cx="316" cy="256" r="136" fill="#4cd28a"/>'
         '<clipPath id="religion-left"><circle cx="196" cy="256" r="136"/></clipPath>'
         '<circle cx="316" cy="256" r="136" fill="#fff" clip-path="url(#religion-left)"/>'),
+    # a white back tooth, a toothbrush beside it and a sparkle: the tooth teacher
+    # (the same tooth as on the brushing buddy's screen)
+    "tooth-teacher": tile(NAVY,
+        '<path transform="translate(212 262) scale(2.35)" d="M-52,-10 Q-54,-46 -30,-50 Q-16,-36 0,-48 '
+        'Q16,-36 30,-50 Q54,-46 52,-10 L40,28 Q34,70 18,74 L8,34 L-8,34 L-18,74 Q-34,70 -40,28 Z" fill="#fff"/>'
+        '<g transform="rotate(28 390 300)">'
+        '<rect x="374" y="230" width="32" height="200" rx="16" fill="' + BLUE + '"/>'
+        '<rect x="366" y="120" width="48" height="104" rx="14" fill="#fff"/>'
+        + "".join(f'<rect x="{x}" y="132" width="9" height="80" rx="4" fill="#4cd28a"/>' for x in (348, 360, 372))
+        + '</g>'
+        + star(120, 130, 44).replace('fill="#fff"', 'fill="#f5c518"')),
 }
 
 
