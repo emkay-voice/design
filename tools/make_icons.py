@@ -447,6 +447,16 @@ ICONS = {
         '<circle cx="204" cy="356" r="20" fill="#4cd28a"/><circle cx="262" cy="330" r="14" fill="#f5c518"/>'
         '<circle cx="236" cy="384" r="11" fill="#fff"/>'
         '<path d="M386 96 L332 212 H376 L344 320 L432 180 H384 L418 96 Z" fill="#f5c518"/>'),
+    # a blue planet with a white ring, a yellow crescent moon and a star: the space
+    # teacher – the sky where you are tonight, the planets and the universe
+    "space-teacher": tile(NAVY,
+        '<g transform="rotate(-20 232 290)">'
+        '<ellipse cx="232" cy="290" rx="196" ry="56" fill="none" stroke="#fff" stroke-width="22"/>'
+        '<circle cx="232" cy="290" r="112" fill="' + BLUE + '"/>'
+        '<path d="M36 290 A196 56 0 0 0 428 290" fill="none" stroke="#fff" stroke-width="22"/></g>'
+        '<circle cx="384" cy="116" r="54" fill="#f5c518"/><circle cx="408" cy="96" r="48" fill="' + NAVY + '"/>'
+        '<circle cx="200" cy="262" r="18" fill="#4cd28a"/>'
+        + star(104, 112, 34) + star(420, 410, 22)),
 }
 
 
