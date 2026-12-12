@@ -97,6 +97,11 @@ ICONS = {
         '<path d="M256 64 L416 118 V244 Q416 384 256 452 Q96 384 96 244 V118 Z" fill="none" '
         'stroke="#fff" stroke-width="26" stroke-linejoin="round"/>',
         face(256, 226, 58, 34, 318, 48, 22)),
+    # a terminal window with the face and a prompt in it: Emkay Terminal
+    "terminal": emkay(
+        f'<g {W}><rect x="72" y="92" width="368" height="328" rx="30"/><path d="M72 156 H440"/>'
+        '<path d="M124 330 L164 356 L124 382 M196 382 H256"/></g>',
+        face(256, 226, 58, 28, 282, 40, 22)),
     # a shopping bag with the face on it: the store
     "store": emkay(
         f'<g {W}><path d="M116 186 H396 L374 436 Q372 452 356 452 H156 Q140 452 138 436 Z"/>'
