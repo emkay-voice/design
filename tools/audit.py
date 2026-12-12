@@ -25,10 +25,12 @@ def sh(*cmd, cwd=None):
 
 
 def repos():
-    out = sh("gh", "repo", "list", ORG, "--limit", "500", "--json", "name,isArchived,repositoryTopics")
+    out = sh("gh", "repo", "list", ORG, "--limit", "500", "--json",
+             "name,isArchived,repositoryTopics,defaultBranchRef")
     for r in json.loads(out):
         if not r["isArchived"] and r["name"].startswith("ovos-") and r["name"] not in SKIP:
-            yield r["name"], {t["name"] for t in (r.get("repositoryTopics") or [])}
+            yield (r["name"], {t["name"] for t in (r.get("repositoryTopics") or [])},
+                   (r.get("defaultBranchRef") or {}).get("name"))
 
 
 def fetch(name, base):
@@ -108,7 +110,7 @@ def missing_golden(name, path):
     return ["all"] if missing and not have else missing
 
 
-def check(name, path, topics, localized=None):
+def check(name, path, topics, localized=None, branch="main"):
     example = name.endswith("-example")
     readme = read(os.path.join(path, "README.md"))
     first = readme.split("\n", 1)[0]
@@ -147,6 +149,8 @@ def check(name, path, topics, localized=None):
     golden = missing_golden(name, path)
     if golden:
         gaps.append("golden utterances: " + ", ".join(golden))
+    if branch and branch != "main":
+        gaps.append(f"default branch main (is {branch})")
     kind = "ovos-skill" if name.startswith("ovos-skill-") else "ovos-plugin"
     missing = {"emkay", "openvoiceos", "ovos", kind} - topics
     if missing:
@@ -177,9 +181,9 @@ def main():
     os.makedirs(args.dir, exist_ok=True)
     rows, icons = [], []
     localized = localize_tracked()
-    for name, topics in sorted(repos()):
+    for name, topics, branch in sorted(repos()):
         path = fetch(name, args.dir)
-        gaps, icon = check(name, path, topics, localized)
+        gaps, icon = check(name, path, topics, localized, branch)
         if os.path.exists(icon):
             icons.append((name, icon))
         if gaps:

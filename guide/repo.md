@@ -10,6 +10,8 @@
 - **Discussions**: only in [emkay-voice/emkay](https://github.com/emkay-voice/emkay/discussions), not in each repo.
 - **Versions**: `0.1.0a1`, `0.1.0a2` … while it is alpha; the first non-alpha
   release is `0.1.0`. The version lives in `pyproject.toml` only.
+- **Default branch**: `main`, in every repo – no `dev` or other long-lived
+  branches; work goes in a branch and a PR to `main`.
 - **Releases**: `.github/workflows/publish.yml` builds and tests every push to
   `main`; pushing a tag `vX.Y.Z` (matching the version) publishes to PyPI with
   trusted publishing. Andreas sets up each PyPI project's trusted publisher.
