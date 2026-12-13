@@ -180,6 +180,17 @@ ICONS = {
         face(256, 190, 44, 26, 262, 38, 20),
         f'<g fill="none" stroke="{BLUE}" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">'
         '<path d="M256 330 V430 M214 390 L256 432 L298 390"/></g>'),
+    # a box with the face on its front and an arrow going in: Backup & share (emkay#339)
+    "backup": emkay(
+        f'<g {W}><rect x="86" y="176" width="340" height="258" rx="32"/><path d="M86 244 H426"/></g>',
+        face(256, 318, 50, 28, 386, 42, 20),
+        f'<g fill="none" stroke="{BLUE}" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">'
+        '<path d="M256 56 V178 M212 134 L256 178 L300 134"/></g>'),
+    # code brackets with the face between them and a blue slash: Emkay Dev (emkay#339)
+    "emkay-dev": emkay(
+        f'<g {W}><path d="M146 136 L60 256 L146 376 M366 136 L452 256 L366 376"/></g>',
+        face(256, 226, 48, 28, 300, 40, 20),
+        f'<path d="M222 420 L290 340" fill="none" stroke="{BLUE}" stroke-width="26" stroke-linecap="round"/>'),
     # a microphone with the face in its head, sound waves at its sides: microphone and speaker
     "sound": emkay(
         f'<g {W}><rect x="176" y="64" width="160" height="244" rx="80"/>'
