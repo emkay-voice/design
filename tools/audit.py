@@ -130,6 +130,8 @@ def check(name, path, topics, localized=None, branch="main"):
         gaps.append("License section")
     elif not example and MADE_BY not in readme:
         gaps.append("Made by")
+    if not example and "github.com/orgs/emkay-voice/discussions" not in readme:
+        gaps.append("Questions and ideas")
     if pyproject:
         if not re.search(r"^\s*Icon\s*=", pyproject, re.M):
             gaps.append("pyproject Icon")

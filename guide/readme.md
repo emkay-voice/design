@@ -17,6 +17,10 @@ One or two sentences: what it does. Made for [Emkay](https://emkay.ai), works on
 **Entertainment**
 ## Tags
 #stories #fairytales
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Store & Skills](https://github.com/orgs/emkay-voice/discussions/categories/store-skills) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-skill-grimm-tales/issues).
+
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
@@ -31,10 +35,15 @@ Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by
   They work the same on GitHub. The audit checks it.
 - **Say "made for Emkay"** near the top where it is, and that it works on any
   OpenVoiceOS when it does.
+- **Questions and ideas** comes right before License: the discussion category
+  that fits the repo for questions, ideas and show and tell, the repo's own
+  issues for what doesn't work. `python tools/questions.py <repo>` writes it
+  (and `python tools/questions.py <repo> README.md` puts it in). The audit checks it.
 - **License is the last section**, always with the "Made by" line. Credits for
   borrowed texts, data or brand logos go under it.
 - **Category and Tags** follow OpenVoiceOS' skill README convention (the store and Klondike read them).
 - Badges and pictures are welcome; one good picture beats many.
 
 Example skills (`*-example`) are templates for newcomers: no "Made by" line, since
-it would follow into their own skills. Their License section just says `Apache-2.0`.
+it would follow into their own skills. Their License section just says `Apache-2.0`,
+and they have no Questions and ideas section, for the same reason.
