@@ -314,6 +314,21 @@ ICONS = {
         f'<g {W.replace("26", "12")}><rect x="128" y="148" width="256" height="216" rx="6"/></g>',
         '<circle cx="320" cy="212" r="26" fill="#fff"/>'),
 
+    # a door with its knocker, and the sound of a knock: knock knock and other jokes (ovos-skill-knockknock)
+    "knockknock": tile("#F25C54",
+        f'<g {W}><path d="M118 440 V128 Q118 84 162 84 H290 Q334 84 334 128 V440"/><path d="M84 440 H368"/>'
+        '<path d="M386 186 Q412 216 386 246 M424 160 Q470 216 424 272"/></g>',
+        '<circle cx="226" cy="214" r="34" fill="none" stroke="#fff" stroke-width="18"/>'
+        '<circle cx="226" cy="182" r="12" fill="#fff"/><circle cx="296" cy="290" r="16" fill="#fff"/>'),
+
+    # a boat with a notch cut in its side, and the church bell sunk below it: the Molbo stories (ovos-skill-molbo)
+    "molbo": tile("#B5651D",
+        f'<g {W}><path d="M96 196 H416 L370 270 H142 Z"/><path d="M256 196 V92 L336 150 H256"/>'
+        '<path d="M64 316 q32 -26 64 0 t64 0 t64 0 t64 0 t64 0 t64 0"/></g>',
+        '<path d="M300 214 L322 248 L344 214" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>',
+        '<path d="M256 352 C224 352 212 374 212 398 L198 444 H314 L300 398 C300 374 288 352 256 352 Z" fill="#fff"/>'
+        '<circle cx="256" cy="456" r="13" fill="#fff"/>'),
+
     # a question bubble and an answer bubble: teach the assistant answers (ovos-skill-fallback-learn)
     "learn": tile("#00695C",
         f'<g {W}><path d="M108 70 H300 Q340 70 340 110 V214 Q340 254 300 254 H186 L130 302 V254 H108 '

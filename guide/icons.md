@@ -75,6 +75,8 @@ store. Taken so far:
 | `#1A7F3C` | The Worm (game) |
 | `#2F6F4F` | network scanner (skill and plugin) |
 | `#546E7A` | patient listening (the library) |
+| `#F25C54` | knock knock (jokes) |
+| `#B5651D` | the Molbo stories |
 
 ## Brand logos
 
