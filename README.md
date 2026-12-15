@@ -24,6 +24,8 @@ skill can move to OpenVoiceOS without being rebuilt.
 ## Tools
 
 - `python tools/make_icons.py` – draws every icon in [icons/](icons) (SVG and 512 px PNG).
+- `python tools/make_expressions.py` – draws the emkay face in every expression, as one sheet
+  ([faces/](faces)).
 - `python tools/audit.py` – checks every emkay-voice skill and plugin against
   these pages and prints what is missing – also which of
   [Emkay's languages](languages.json) a repo's texts lack. It also runs every day as a
@@ -40,3 +42,6 @@ Ask, share an idea or show what you made in [Emkay Dev](https://github.com/orgs/
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+Jaxie helped with the design of the face's expressions: the open mouth when it speaks, and the crazy
+and evil faces.
