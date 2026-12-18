@@ -73,6 +73,25 @@ def gear(cx, cy, r_out, r_in, teeth, tooth=0.42):
     return "M" + " L".join(pts) + " Z"
 
 
+def pixel_face(x0, y0, cell):
+    """Emkay's face as square pixels, the way a terminal draws it with half blocks: two rings, white on top
+    and grey below, and the smile, on a 26 x 18 grid of `cell` px squares from (x0, y0)."""
+    out = []
+    for row in range(18):
+        for col in range(26):
+            x, y = col + 0.5, row + 0.5
+            colour = None
+            for ex in (7.0, 19.0):
+                if abs(math.hypot(x - ex, y - 6.5) - 3.7) < 0.95:
+                    colour = "#fff" if y < 6.5 else "#555"
+            dx = x - 13
+            if abs(dx) < 5.2 and abs(y - (14.2 - 0.09 * dx * dx)) < 0.75:
+                colour = "#fff"
+            if colour:
+                out.append(f'<rect x="{x0 + col * cell}" y="{y0 + row * cell}" width="{cell}" height="{cell}" fill="{colour}"/>')
+    return "".join(out)
+
+
 EAR = ('<path d="M150 214 a106 106 0 0 1 212 0 c0 62 -50 84 -62 122 c-12 40 -36 74 -82 74 '
        'c-30 0 -50 -16 -58 -36"/><path d="M206 222 a50 50 0 0 1 100 0 c0 30 -28 40 -40 60"/>')
 
@@ -102,6 +121,10 @@ ICONS = {
         f'<g {W}><rect x="72" y="92" width="368" height="328" rx="30"/><path d="M72 156 H440"/>'
         '<path d="M124 330 L164 356 L124 382 M196 382 H256"/></g>',
         face(256, 226, 58, 28, 282, 40, 22)),
+    # a terminal window with the face drawn in square pixels: ovos-gui-tui, the screen in a terminal
+    "gui-tui": emkay(
+        f'<g {W}><rect x="64" y="84" width="384" height="344" rx="34"/><path d="M64 156 H448"/></g>',
+        pixel_face(100, 180, 12)),
     # a shopping bag with the face on it: the store
     "store": emkay(
         f'<g {W}><path d="M116 186 H396 L374 436 Q372 452 356 452 H156 Q140 452 138 436 Z"/>'
