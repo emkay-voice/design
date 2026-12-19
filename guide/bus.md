@@ -38,6 +38,7 @@ listens:                        # what this repo hears and answers
 | `data` | both | `{key: meaning}`, or one line (`"{id, name}"`) |
 | `reply` | `listens` | what `<message>.response` carries |
 | `example` | both | one message as JSON |
+| `group` | `listens` | `read`, `control` or `admin` – what [peers](https://github.com/emkay-voice/ovos-PHAL-plugin-peers) may lend it as |
 | `owner` | both | `emkay` for an Emkay message under a prefix OpenVoiceOS also uses (`ovos.phal.…`, `ovos.alerts.…`), so the manual doesn't show it as OVOS' own |
 
 - **Everything the repo sends and hears**, OpenVoiceOS' own messages too
