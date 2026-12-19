@@ -38,6 +38,10 @@
   and golden utterances that reach them in Emkay's nightly routing test
   (emkay's `routing.yml`, with every default loaded together). New things may be in the
   store as alpha; they become defaults once they meet this (emkay#212).
+- **Bus messages**: a repo that sends or hears bus messages describes them in
+  `docs/bus.yaml` ([bus.md](bus.md)), read by the
+  [technical manual](https://emkay.ai/technical-manual/). The audit reports a
+  repo that uses the bus without one.
 - **Code that isn't used is removed**, not left behind.
 - **Concept**: a repo that is an idea being tried – built, but not yet used day
   to day – says so, until it has been:

@@ -110,6 +110,21 @@ def missing_golden(name, path):
     return ["all"] if missing and not have else missing
 
 
+#: the code uses the bus: it sends or hears messages
+USES_BUS = re.compile(r"\b(add_event|bus\.on|bus\.once|bus\.emit|wait_for_response|wait_for_message)\(|\bMessage\(")
+
+
+def uses_bus(path):
+    """Python outside tests that sends or hears bus messages (guide/bus.md)."""
+    for f in glob.glob(os.path.join(path, "**", "*.py"), recursive=True):
+        rel = os.path.relpath(f, path).split(os.sep)
+        if {"test", "tests"} & set(rel) or rel[-1].startswith("test_"):
+            continue
+        if USES_BUS.search(read(f)):
+            return True
+    return False
+
+
 def check(name, path, topics, localized=None, branch="main"):
     example = name.endswith("-example")
     readme = read(os.path.join(path, "README.md"))
@@ -151,6 +166,8 @@ def check(name, path, topics, localized=None, branch="main"):
     golden = missing_golden(name, path)
     if golden:
         gaps.append("golden utterances: " + ", ".join(golden))
+    if uses_bus(path) and not os.path.exists(os.path.join(path, "docs", "bus.yaml")):
+        gaps.append("docs/bus.yaml")
     if branch and branch != "main":
         gaps.append(f"default branch main (is {branch})")
     kind = "ovos-skill" if name.startswith("ovos-skill-") else "ovos-plugin"
