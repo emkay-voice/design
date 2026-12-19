@@ -116,6 +116,16 @@ ICONS = {
         '<path d="M256 64 L416 118 V244 Q416 384 256 452 Q96 384 96 244 V118 Z" fill="none" '
         'stroke="#fff" stroke-width="26" stroke-linejoin="round"/>',
         face(256, 226, 58, 34, 318, 48, 22)),
+    # a globe of meridians with a route of messages across it: OVOS Atlas (emkay-voice/atlas)
+    "atlas": tile(
+        NAVY,
+        '<g fill="none" stroke="#22a7f0" stroke-width="19" stroke-linecap="round">'
+        '<circle cx="256" cy="256" r="160"/><ellipse cx="256" cy="256" rx="72" ry="160"/>'
+        '<path d="M100 208h312M100 304h312M256 96v320"/></g>',
+        '<path d="M184 208 328 304M328 304 328 160" fill="none" stroke="#3ecf8e" stroke-width="13" '
+        'stroke-dasharray="16 19"/>',
+        '<g fill="#3ecf8e"><circle cx="184" cy="208" r="26"/><circle cx="328" cy="304" r="26"/>'
+        '<circle cx="328" cy="160" r="19"/></g>'),
     # a terminal window with the face and a prompt in it: Emkay Terminal
     "terminal": emkay(
         f'<g {W}><rect x="72" y="92" width="368" height="328" rx="30"/><path d="M72 156 H440"/>'
