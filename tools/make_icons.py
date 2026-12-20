@@ -126,6 +126,13 @@ ICONS = {
         'stroke-dasharray="16 19"/>',
         '<g fill="#3ecf8e"><circle cx="184" cy="208" r="26"/><circle cx="328" cy="304" r="26"/>'
         '<circle cx="328" cy="160" r="19"/></g>'),
+    # a pickaxe and a gold nugget: OVOS Klondike Mercantile (emkay-voice/klondike), digging GitHub for OVOS
+    "klondike": tile(
+        NAVY,
+        '<path d="M150 392 L326 178" fill="none" stroke="#c7d0dc" stroke-width="28" stroke-linecap="round"/>',
+        '<path d="M206 128 Q318 104 404 214" fill="none" stroke="#22a7f0" stroke-width="34" stroke-linecap="round"/>',
+        '<path d="M318 354 L360 318 L414 330 L436 374 L406 414 L348 418 L314 390 Z" fill="#ffb347"/>',
+        '<path d="M370 342 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" fill="#fff"/>'),
     # a terminal window with the face and a prompt in it: Emkay Terminal
     "terminal": emkay(
         f'<g {W}><rect x="72" y="92" width="368" height="328" rx="30"/><path d="M72 156 H440"/>'

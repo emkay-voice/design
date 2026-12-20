@@ -22,7 +22,7 @@ CATEGORIES = [
     (r"^emkay-home", "emkay-home-help", "Emkay Home Help"),
     (r"stt-plugin|tts-plugin|audio-plugin|audio-transformer|wakeword|stt-models", "plugins-voices", "Plugins & Voices"),
     (r"^(dev|blocks|code|terminal|design|ovos-routing-judge|technical-manual|atlas)$", "emkay-dev", "Emkay Dev"),
-    (r"^ovos-skill-|^ovos-adventure-plugin-", "store-skills", "Store & Skills"),
+    (r"^ovos-skill-|^ovos-adventure-plugin-|^klondike$", "store-skills", "Store & Skills"),
     (r"^(emkay|my|store|manual|emkay-kiosk)$", "emkay-help", "Emkay Help"),
 ]
 
