@@ -133,6 +133,18 @@ ICONS = {
         '<path d="M206 128 Q318 104 404 214" fill="none" stroke="#22a7f0" stroke-width="34" stroke-linecap="round"/>',
         '<path d="M318 354 L360 318 L414 330 L436 374 L406 414 L348 418 L314 390 Z" fill="#ffb347"/>',
         '<path d="M370 342 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" fill="#fff"/>'),
+    # a gold pan with nuggets in it, under the atlas' map of points and lines: ovos-prospector, Klondike's
+    # gold and the atlas' map as answers
+    "prospector": tile(
+        NAVY,
+        '<g fill="none" stroke="#22a7f0" stroke-width="14" stroke-linecap="round"><path d="M150 188 L256 130 L362 188 L300 244"/></g>',
+        '<g fill="#22a7f0"><circle cx="150" cy="188" r="24"/><circle cx="256" cy="130" r="24"/>'
+        '<circle cx="362" cy="188" r="24"/><circle cx="300" cy="244" r="20"/></g>',
+        '<path d="M88 300 Q256 262 424 300 L392 376 Q256 418 120 376 Z" fill="#c7d0dc"/>',
+        '<path d="M120 310 Q256 286 392 310" fill="none" stroke="#8b97a8" stroke-width="12" stroke-linecap="round"/>',
+        '<path d="M212 330 L238 312 L270 320 L278 346 L254 362 L222 358 Z" fill="#ffb347"/>',
+        '<path d="M300 336 L318 326 L338 334 L336 354 L314 360 Z" fill="#ffb347"/>',
+        '<path d="M246 324 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#fff"/>'),
     # a terminal window with the face and a prompt in it: Emkay Terminal
     "terminal": emkay(
         f'<g {W}><rect x="72" y="92" width="368" height="328" rx="30"/><path d="M72 156 H440"/>'
