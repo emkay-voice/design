@@ -17,7 +17,7 @@ MARK = f"github.com/orgs/{ORG}/discussions"
 # (pattern on the repo name, category slug, the category's name) – first match wins
 CATEGORIES = [
     (r"teacher|patient-listening", "teachers", "Teachers"),
-    (r"^ovos-home-plugin-|PHAL-plugin-home$|^ovos-skill-home$|media-output|calendar|network-scanner",
+    (r"^ovos-home-plugin-|PHAL-plugin-home$|^ovos-skill-home(-panel)?$|media-output|calendar|network-scanner",
      "smart-home", "Smart home"),
     (r"^emkay-home", "emkay-home-help", "Emkay Home Help"),
     (r"stt-plugin|tts-plugin|audio-plugin|audio-transformer|wakeword|stt-models", "plugins-voices", "Plugins & Voices"),

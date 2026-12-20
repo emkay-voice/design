@@ -181,6 +181,13 @@ ICONS = {
         'C100 356 150 392 196 376 C210 410 248 420 256 404 C264 420 302 410 316 376 C362 392 412 356 404 306 '
         'C446 290 448 226 412 202 C430 162 400 118 354 122 C344 72 280 70 256 98 Z"/><path d="M256 98 V170"/></g>',
         face(256, 240, 58, 30, 318, 46, 22)),
+    # the house with four buttons in it, one lit: the home's buttons on the screen (ovos-skill-home-panel)
+    "home-panel": emkay(HOUSE,
+        '<g fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round">'
+        '<rect x="274" y="244" width="62" height="54" rx="14"/><rect x="176" y="328" width="62" height="54" rx="14"/>'
+        '<rect x="274" y="328" width="62" height="54" rx="14"/></g>',
+        f'<rect x="176" y="244" width="62" height="54" rx="14" fill="{BLUE}" stroke="{BLUE}" stroke-width="20" '
+        'stroke-linejoin="round"/>'),
     # the house, the face in it and a note beside: the house's music, lent to its
     # Emkays (ovos-PHAL-plugin-media-lender in the house, ovos-media-provider-peer
     # on the Emkay)
