@@ -328,6 +328,10 @@ ICONS = {
         f'<g {W} transform="translate(-40 20)">{EAR}</g>',
         '<g fill="#fff"><rect x="356" y="300" width="28" height="60" rx="10"/>'
         '<rect x="398" y="240" width="28" height="120" rx="10"/><rect x="440" y="180" width="28" height="180" rx="10"/></g>'),
+    # two arrows, one each way: a bus message's old name and its ovos.* name (ovos-bus-names)
+    "bus-names": tile("#A23B72",
+        f'<g {W}><path d="M112 196 H384 M320 132 L384 196 L320 260"/>'
+        '<path d="M400 316 H128 M192 252 L128 316 L192 380"/></g>'),
     # an ear and a swearing speech bubble: overheard manners
     "overheard": tile("#E07B39",
         f'<g {W} transform="translate(60 70)">{EAR}</g>',

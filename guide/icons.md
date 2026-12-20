@@ -77,6 +77,7 @@ store. Taken so far:
 | `#546E7A` | patient listening (the library) |
 | `#F25C54` | knock knock (jokes) |
 | `#B5651D` | the Molbo stories |
+| `#A23B72` | bus names (ovos-bus-names) |
 
 ## Brand logos
 
