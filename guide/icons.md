@@ -21,7 +21,7 @@ Emkay's face: two eyes – a grey ring (`#555`) with a white arc on top – and 
 smile. Accent colour `#22a7f0`. Use `face()` in the tool, never draw it by hand.
 
 A plugin that does the device part of a skill gets the skill's icon
-(ovos-network-log has Guardian's shield, ovos-PHAL-plugin-home has the house).
+(ovos-network-log has Guardian's shield, ovos-PHAL-plugin-home has the house, ovos-xray has What happened?'s magnifying glass, `activity`).
 
 ## Tile colours
 
