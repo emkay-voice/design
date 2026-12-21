@@ -384,6 +384,25 @@ ICONS = {
         '<circle cx="226" cy="214" r="34" fill="none" stroke="#fff" stroke-width="18"/>'
         '<circle cx="226" cy="182" r="12" fill="#fff"/><circle cx="296" cy="290" r="16" fill="#fff"/>'),
 
+    # a building brick with four studs, seen from above at an angle – no maker's name on it (ovos-skill-bricks, ovos-build-buddy-plugin-lego)
+    "bricks": tile("#FFB300",
+        '<g transform="translate(0 34)">'
+        f'<g {W}><path d="M256 96 L416 176 V306 L256 386 L96 306 V176 Z"/><path d="M96 176 L256 256 L416 176 M256 256 V386"/></g>'
+        '<path d="M222 136 V114 A34 17 0 0 1 290 114 V136 A34 17 0 0 1 222 136 Z" fill="#fff"/>'
+        '<ellipse cx="256" cy="114" rx="34" ry="17" fill="none" stroke="#FFB300" stroke-width="8"/>'
+        '<path d="M142 176 V154 A34 17 0 0 1 210 154 V176 A34 17 0 0 1 142 176 Z" fill="#fff"/>'
+        '<ellipse cx="176" cy="154" rx="34" ry="17" fill="none" stroke="#FFB300" stroke-width="8"/>'
+        '<path d="M302 176 V154 A34 17 0 0 1 370 154 V176 A34 17 0 0 1 302 176 Z" fill="#fff"/>'
+        '<ellipse cx="336" cy="154" rx="34" ry="17" fill="none" stroke="#FFB300" stroke-width="8"/>'
+        '<path d="M222 216 V194 A34 17 0 0 1 290 194 V216 A34 17 0 0 1 222 216 Z" fill="#fff"/>'
+        '<ellipse cx="256" cy="194" rx="34" ry="17" fill="none" stroke="#FFB300" stroke-width="8"/>'
+        '</g>'),
+
+    # a nut above an open instruction booklet: the build buddy that turns the pages (ovos-skill-build-buddy)
+    "build-buddy": tile("#9E9D24",
+        open_book(300, 446),
+        f'<g {W}><path d="M348 168 302 248 210 248 164 168 210 88 302 88 Z"/><circle cx="256" cy="168" r="36"/></g>'),
+
     # a boat with a notch cut in its side, and the church bell sunk below it: the Molbo stories (ovos-skill-molbo)
     "molbo": tile("#B5651D",
         f'<g {W}><path d="M96 196 H416 L370 270 H142 Z"/><path d="M256 196 V92 L336 150 H256"/>'

@@ -78,6 +78,8 @@ store. Taken so far:
 | `#F25C54` | knock knock (jokes) |
 | `#B5651D` | the Molbo stories |
 | `#A23B72` | bus names (ovos-bus-names) |
+| `#FFB300` | bricks (skill and the LEGO® build buddy plugin) |
+| `#9E9D24` | build buddy |
 
 ## Brand logos
 
