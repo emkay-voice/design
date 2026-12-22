@@ -411,6 +411,14 @@ ICONS = {
         '<path d="M256 352 C224 352 212 374 212 398 L198 444 H314 L300 398 C300 374 288 352 256 352 Z" fill="#fff"/>'
         '<circle cx="256" cy="456" r="13" fill="#fff"/>'),
 
+    # a radio with its aerial and a heart on the speaker: "play the radio" plays yours (ovos-media-provider-my-radio)
+    "my-radio": tile("#5D8233",
+        f'<g {W}><rect x="76" y="186" width="360" height="236" rx="40"/><path d="M150 186 L340 92"/>'
+        '<path d="M318 270 H372 M318 330 H372"/></g>',
+        '<circle cx="340" cy="92" r="16" fill="#fff"/>',
+        '<path d="M196 368 C130 326 134 262 170 262 C184 262 196 274 196 286 C196 274 208 262 222 262 '
+        'C258 262 262 326 196 368 Z" fill="#fff"/>'),
+
     # a question bubble and an answer bubble: teach the assistant answers (ovos-skill-fallback-learn)
     "learn": tile("#00695C",
         f'<g {W}><path d="M108 70 H300 Q340 70 340 110 V214 Q340 254 300 254 H186 L130 302 V254 H108 '
