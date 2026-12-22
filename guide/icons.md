@@ -80,6 +80,7 @@ store. Taken so far:
 | `#A23B72` | bus names (ovos-bus-names) |
 | `#FFB300` | bricks (skill and the LEGO® build buddy plugin) |
 | `#9E9D24` | build buddy |
+| `#5D8233` | my radio |
 
 ## Brand logos
 
