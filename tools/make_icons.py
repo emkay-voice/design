@@ -328,6 +328,12 @@ ICONS = {
         f'<g {W} transform="translate(-40 20)">{EAR}</g>',
         '<g fill="#fff"><rect x="356" y="300" width="28" height="60" rx="10"/>'
         '<rect x="398" y="240" width="28" height="120" rx="10"/><rect x="440" y="180" width="28" height="180" rx="10"/></g>'),
+    # a noise meter with its needle low, and three marks for louder and louder:
+    # inside voice (ovos-skill-inside-voice and the noise-level plugin)
+    "inside-voice": tile("#3949AB",
+        f'<g {W}><path d="M84 344 A172 172 0 0 1 428 344"/><path d="M256 344 L166 282"/>'
+        '<path d="M256 172 V216 M378 222 L346 254"/></g>',
+        '<circle cx="256" cy="344" r="34" fill="#fff"/>'),
     # two arrows, one each way: a bus message's old name and its ovos.* name (ovos-bus-names)
     "bus-names": tile("#A23B72",
         f'<g {W}><path d="M112 196 H384 M320 132 L384 196 L320 260"/>'

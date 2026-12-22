@@ -81,6 +81,7 @@ store. Taken so far:
 | `#FFB300` | bricks (skill and the LEGO® build buddy plugin) |
 | `#9E9D24` | build buddy |
 | `#5D8233` | my radio |
+| `#3949AB` | inside voice (skill and noise-level plugin) |
 
 ## Brand logos
 
