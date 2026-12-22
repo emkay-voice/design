@@ -18,6 +18,7 @@ skill can move to OpenVoiceOS without being rebuilt.
 | [languages](guide/languages.md) | Which languages and what gets translated |
 | [glossary](guide/glossary.md) | Emkay's own words in English, Danish, Swedish and Norwegian |
 | [control panel](guide/control-panel.md) | `controlpanel.json` or just `settingsmeta.json` |
+| [one look](guide/one-look.md) | Settings, menus and corners alike in Emkay, Emkay Home and on a device |
 | [bus](guide/bus.md) | `docs/bus.yaml`: the bus messages a repo sends and hears |
 | [store](guide/store.md) | What it takes to get into the Emkay store |
 | [docs](guide/docs.md) | How we write READMEs, guides and [the manual](https://github.com/emkay-voice/manual) |
