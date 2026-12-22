@@ -2,10 +2,11 @@
 
     python tools/make_icons.py          writes icons/<name>.svg and icons/<name>.png (512 px)
 
-Three families (guide/icons.md says which to use when):
+Four families (guide/icons.md says which to use when):
   * emkay   - black, white strokes, Emkay's face: things about Emkay itself
   * tile    - a coloured square, one white symbol, no face: for any OpenVoiceOS
   * teacher - dark navy, coloured details: the teacher and music skills
+  * data    - one grey tile and drum for all, a sign for what is inside: data packages
 
 Every icon is a 512 x 512 square with rounded corners (rx 96). A new icon is a
 new entry in ICONS; copy icons/<name>.png into the repo as icon.png.
@@ -100,6 +101,14 @@ HOUSE = ('<path d="M76 246 L256 92 L436 246" fill="none" stroke="#fff" stroke-wi
          '<path d="M342 164 V108 H384 V198" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
+DATA = "#37474F"     # every data package's tile
+
+
+def data(*parts):
+    """A data package: the same grey tile and drum for all of them, with a sign on it for what is inside."""
+    return tile(DATA, f'<g {W}><ellipse cx="256" cy="126" rx="140" ry="46"/><path d="M116 126V386C116 442 396 442 396 386V126"/></g>', *parts)
+
+
 # ---- the icons -----------------------------------------------------------------
 
 ICONS = {
@@ -109,6 +118,22 @@ ICONS = {
                    '<circle cx="166" cy="210" r="56" stroke="#555"/><path d="M110 210a56 56 0 0 1 112 0" stroke="#fff"/>'
                    '<circle cx="346" cy="210" r="56" stroke="#555"/><path d="M290 210a56 56 0 0 1 112 0" stroke="#fff"/>'
                    '<path d="M186 352q70 50 140 0" stroke="#fff"/></g>'),
+    # Emkay built of bricks: the face on one, two studs on top (emkay-brick)
+    "emkay-brick": emkay(
+        f'<g {W}><rect x="86" y="176" width="340" height="236" rx="18"/><path d="M130 176V122H218V176M294 176V122H382V176"/></g>',
+        face(256, 272, 60, 34, 346, 44, 24)),
+    # a screen with a play button, and the smile under it: Emkay's films and songs (media)
+    "media": emkay(
+        f'<g {W}><rect x="76" y="112" width="360" height="236" rx="28"/><path d="M196 412q60 40 120 0"/></g>',
+        f'<path d="M222 174L312 230L222 286z" fill="{BLUE}" stroke="{BLUE}" stroke-width="16" stroke-linejoin="round"/>'),
+    # the face, called from both sides: the wake word (hey-emkay-wakeword)
+    "wakeword": emkay(
+        face(256, 232, 66, 40, 326, 52),
+        f'<path d="M104 176q-44 80 0 160M408 176q44 80 0 160" fill="none" stroke="{BLUE}" stroke-width="26" stroke-linecap="round"/>'),
+    # sound that becomes lines of text (stt-models)
+    "stt-models": emkay(
+        f'<path d="M84 226V286M132 176V336M180 126V386M228 206V306" fill="none" stroke="{BLUE}" stroke-width="26" stroke-linecap="round"/>',
+        f'<path d="M288 186H428M288 256H428M288 326H374" {W}/>'),
     # Emkay Home: the house with its chimney, the face in it (also ovos-skill-home, ovos-PHAL-plugin-home)
     "emkay-home": emkay(HOUSE, face(256, 290, 50, 32, 362, 40, 22)),
     # a shield, the face on it: Guardian (also ovos-network-log)
@@ -403,6 +428,27 @@ ICONS = {
         '<path d="M222 216 V194 A34 17 0 0 1 290 194 V216 A34 17 0 0 1 222 216 Z" fill="#fff"/>'
         '<ellipse cx="256" cy="194" rx="34" ry="17" fill="none" stroke="#FFB300" stroke-width="8"/>'
         '</g>'),
+
+    # a pair of scales: who should have had the sentence? (ovos-routing-judge)
+    "routing-judge": tile("#7B5E2B",
+        f'<g {W}><path d="M256 104V404M176 404H336M116 156H396"/><path d="M116 156L64 290H168zM396 156L344 290H448z"/>'
+        '<path d="M64 290q52 56 104 0M344 290q52 56 104 0"/></g>'),
+
+    # ---- data packages: the same drum, and a sign for what is in it ----
+    # a brick with two studs (bricks-data)
+    "data-bricks": data('<path d="M176 258h18v-30h44v30h36v-30h44v30h18v92H176z" fill="#fff"/>'),
+    # an apple: what is in the food (ovos-teacher-data-food-<country>)
+    "data-food": data(
+        '<path d="M256 258C222 232 186 258 196 306C204 346 232 370 256 354C280 370 308 346 316 306C326 258 290 232 256 258z" fill="#fff"/>',
+        '<path d="M256 250Q260 218 288 208" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>'),
+    # hills and a sun (ovos-teacher-data-pictures)
+    "data-pictures": data('<path d="M170 356L228 262L268 318L292 286L342 356z" fill="#fff"/><circle cx="306" cy="240" r="20" fill="#fff"/>'),
+    # a speech bubble with two lines: sentences (ovos-teacher-data-tatoeba)
+    "data-sentences": data(
+        '<path d="M176 224H336V322H250L212 364V322H176z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>',
+        f'<path d="M204 256H308M204 290H276" stroke="{DATA}" stroke-width="16" stroke-linecap="round"/>'),
+    # A and a: words (ovos-teacher-data-wiktionary)
+    "data-words": data(f'<g {W}><path d="M172 356L214 226L256 356M187 312H241"/><circle cx="310" cy="320" r="32"/><path d="M342 284V356"/></g>'),
 
     # a nut above an open instruction booklet: the build buddy that turns the pages (ovos-skill-build-buddy)
     "build-buddy": tile("#9E9D24",

@@ -5,13 +5,14 @@ Every skill and plugin has an icon: a 512 × 512 square with rounded corners
 them look alike is the shape – the same tile, one clear symbol – not that they
 all carry Emkay's face.
 
-## Three families
+## Four families
 
 | Family | Looks | Use it for |
 |---|---|---|
-| **Emkay** | black tile, white strokes (26 px), Emkay's face | things that are about Emkay itself: Guardian, the store, the house, the house’s buttons (ovos-skill-home-panel), peers, the house’s music (lender and peer provider), sync, the browser plugins, Hears/Speaks/Thinks, the terminal, the screen in a terminal (ovos-gui-tui) |
+| **Emkay** | black tile, white strokes (26 px), Emkay's face | things that are about Emkay itself: Guardian, the store, the house, the house’s buttons (ovos-skill-home-panel), peers, the house’s music (lender and peer provider), sync, the browser plugins, Hears/Speaks/Thinks, the terminal, the screen in a terminal (ovos-gui-tui), Emkay Brick, the media, the wake word, the speech models |
 | **Tile** | a coloured tile, one white symbol, no face | skills and plugins meant for any OpenVoiceOS: calculator, geography, the calendar, the reading providers … |
 | **Teacher** | dark navy (`#1E2735`), coloured details | the teacher and music skills: exercise coach, dance, music, maths, reading, language, AI, code, rights, body, religion, tooth, health, science and space teacher, ovos-teacher-core, jam band, karaoke, MIDI |
+| **Data** | one grey tile (`#37474F`) and one drum for all, a white sign on it for what is inside | data packages – things to fetch, not skills: food, words, sentences, pictures, bricks. A new one needs only a new sign (`data()` in the tool) |
 | **Example** | Emkay Dev's blue (`#22a7f0`), a dashed frame, one white symbol | the example skills Emkay Dev and Blocks start from – meant to be replaced |
 
 Emkay's own logo and menu icons are drawn here too (`emkay`, `settings`, `panel` …);
@@ -82,6 +83,8 @@ store. Taken so far:
 | `#9E9D24` | build buddy |
 | `#5D8233` | my radio |
 | `#3949AB` | inside voice (skill and noise-level plugin) |
+| `#7B5E2B` | routing judge |
+| `#37474F` | every data package (kept for them) |
 
 ## Brand logos
 
@@ -96,7 +99,8 @@ Never put Emkay's face on a brand's logo.
 
 - `icon.png` (512 px) in the repo's root – what the store and Klondike find.
   An `icon.svg` beside it is welcome.
-- The README's first line shows it (see [readme](readme.md)).
+- The README's first line shows it (see [readme](readme.md)). A repo that is no package – a site, data, a model – points at
+  the picture here in `icons/` instead of keeping a copy.
 - `pyproject.toml` `[project.urls] Icon` and each `skill.json`'s `icon` point at
   it as a raw GitHub URL.
 
