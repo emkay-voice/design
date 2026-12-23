@@ -82,6 +82,7 @@ store. Taken so far:
 | `#FFB300` | bricks (skill and the LEGO® build buddy plugin) |
 | `#9E9D24` | build buddy |
 | `#5D8233` | my radio |
+| `#AD1457` | my music |
 | `#3949AB` | inside voice (skill and noise-level plugin) |
 | `#7B5E2B` | routing judge |
 | `#37474F` | every data package (kept for them) |
