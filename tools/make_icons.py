@@ -343,6 +343,11 @@ ICONS = {
         'stroke-linecap="round" stroke-linejoin="round"/>',
         f'<g {W.replace("26", "22")}><circle cx="148" cy="256" r="30" fill="#E6B422"/>'
         '<circle cx="148" cy="376" r="30" fill="#E6B422"/></g>'),
+    # a clock, and a spark for "when something happens": anything said now, done later (ovos-skill-when)
+    "when": tile("#355C7D",
+        f'<g {W}><circle cx="220" cy="292" r="148"/><path d="M220 210 V292 L280 330"/></g>',
+        '<path d="M376 36 L300 188 H362 L326 300 L456 140 H392 L436 36 Z" fill="#fff" stroke="#355C7D" '
+        'stroke-width="20" stroke-linejoin="round"/>'),
     # a play button in a speech bubble: text read aloud as media
     "ocp-tts": tile("#26A69A",
         f'<g {W}><path d="M120 92 H392 Q440 92 440 140 V300 Q440 348 392 348 H232 L150 424 V348 H120 '
