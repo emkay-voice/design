@@ -22,7 +22,9 @@ What gets translated:
   files, `skill.json`'s name, description and examples, control-panel texts.
 - Use the same words as Emkay does for the same thing, so it reads as one product
   – see the [glossary](glossary.md).
-- Tests check that every language has every text, with the same `{fields}`.
+- Tests check that each of Emkay's languages has every text, with the same `{fields}`.
+  They go through Emkay's languages by name, not every folder in `locale/`: other
+  languages come from OVOS Localize one file at a time and may be partial.
 - READMEs and code comments are in English.
 
 ## Machine translations
@@ -44,3 +46,17 @@ What gets translated:
   > translated and have only been loosely read through by a native Danish
   > speaker – not by a native Swedish or Norwegian speaker. Corrections from
   > native speakers are very welcome, here or via OVOS Localize.
+
+## Translations from OVOS Localize
+
+OVOS Localize opens one pull request per translated file. Every third hour
+`tools/localize.py` merges those that
+
+- the ovos-localize app opened itself,
+- only add new `.dialog`, `.voc`, `.intent` or `.entity` files in a language's folder,
+- have the same `{fields}` as the English file, and
+- have a green build.
+
+The rest – a change to a text we already have, a `.json` file, a red build – is
+listed in one issue in this repo, "Translations to look at". Whether a
+translation is good is not checked: there we trust the translator.

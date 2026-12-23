@@ -32,6 +32,9 @@ skill can move to OpenVoiceOS without being rebuilt.
   these pages and prints what is missing – also which of
   [Emkay's languages](languages.json) a repo's texts lack. It also runs every day as a
   GitHub Action and keeps one issue in this repo up to date.
+- `python tools/localize.py --dry-run` – says which of OVOS Localize's translations would be
+  merged ([the rules](guide/languages.md#translations-from-ovos-localize)). A GitHub Action
+  merges them every third hour.
 
 ## The icons
 
