@@ -415,6 +415,11 @@ ICONS = {
         '<circle cx="226" cy="214" r="34" fill="none" stroke="#fff" stroke-width="18"/>'
         '<circle cx="226" cy="182" r="12" fill="#fff"/><circle cx="296" cy="290" r="16" fill="#fff"/>'),
 
+    # two notes, one of them a heart: "play some music" plays what you like (ovos-skill-my-music)
+    "my-music": tile("#AD1457",
+        f'<g {W}><path d="M200 364 V146 L396 104 V300"/><circle cx="158" cy="364" r="42"/></g>',
+        '<path d="M352 402 C262 338 276 262 320 262 C338 262 352 276 352 292 C352 276 366 262 384 262 C428 262 442 338 352 402 Z" fill="#fff"/>'),
+
     # a building brick with four studs, seen from above at an angle – no maker's name on it (ovos-skill-bricks, ovos-build-buddy-plugin-lego)
     "bricks": tile("#FFB300",
         '<g transform="translate(0 34)">'
