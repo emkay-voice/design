@@ -1,0 +1,74 @@
+# Every third hour: merge the translations OVOS Localize has sent to
+# emkay-voice's repos (guide/languages.md has the rules), and keep one issue
+# ("Translations to look at") with those a person must decide on.
+#
+# LOCALIZE_TOKEN: a fine-grained token for emkay-voice's repos with write access
+# to contents and pull requests. Without it nothing is merged, only reported.
+name: Translations from OVOS Localize
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  pull_request:
+    paths: ["tools/localize.py", "tests/test_localize.py", ".github/workflows/localize.yml"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only say what would happen
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: localize-${{ github.event_name == 'pull_request' && github.ref || 'merge' }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q pytest
+          pytest -q tests/test_localize.py
+
+  merge:
+    needs: tests
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge
+        env:
+          TOKEN: ${{ secrets.LOCALIZE_TOKEN }}
+          GH_TOKEN: ${{ secrets.LOCALIZE_TOKEN || github.token }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -o pipefail
+          dry=""
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::LOCALIZE_TOKEN is not set – nothing is merged"
+            dry="--dry-run"
+          fi
+          if [ "$DRY" = "true" ]; then dry="--dry-run"; fi
+          python3 tools/localize.py $dry --report left.md | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: The issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Translations to look at"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ ! -s left.md ]; then
+            if [ -n "$n" ]; then gh issue close "$n" --comment "Nothing is waiting any more."; fi
+          elif [ -n "$n" ]; then
+            gh issue edit "$n" --body-file left.md
+          else
+            gh issue create --title "$title" --body-file left.md
+          fi

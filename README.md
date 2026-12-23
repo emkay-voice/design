@@ -18,16 +18,23 @@ skill can move to OpenVoiceOS without being rebuilt.
 | [languages](guide/languages.md) | Which languages and what gets translated |
 | [glossary](guide/glossary.md) | Emkay's own words in English, Danish, Swedish and Norwegian |
 | [control panel](guide/control-panel.md) | `controlpanel.json` or just `settingsmeta.json` |
+| [one look](guide/one-look.md) | Settings, menus and corners alike in Emkay, Emkay Home and on a device |
+| [bus](guide/bus.md) | `docs/bus.yaml`: the bus messages a repo sends and hears |
 | [store](guide/store.md) | What it takes to get into the Emkay store |
 | [docs](guide/docs.md) | How we write READMEs, guides and [the manual](https://github.com/emkay-voice/manual) |
 
 ## Tools
 
 - `python tools/make_icons.py` – draws every icon in [icons/](icons) (SVG and 512 px PNG).
+- `python tools/make_expressions.py` – draws the emkay face in every expression, as one sheet
+  ([faces/](faces)).
 - `python tools/audit.py` – checks every emkay-voice skill and plugin against
   these pages and prints what is missing – also which of
   [Emkay's languages](languages.json) a repo's texts lack. It also runs every day as a
   GitHub Action and keeps one issue in this repo up to date.
+- `python tools/localize.py --dry-run` – says which of OVOS Localize's translations would be
+  merged ([the rules](guide/languages.md#translations-from-ovos-localize)). A GitHub Action
+  merges them every third hour.
 
 ## The icons
 
@@ -40,3 +47,6 @@ Ask, share an idea or show what you made in [Emkay Dev](https://github.com/orgs/
 ## License
 
 Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
+
+Jaxie helped with the design of the face's expressions: the open mouth when it speaks, and the crazy
+and evil faces.

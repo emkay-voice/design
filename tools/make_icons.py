@@ -2,10 +2,11 @@
 
     python tools/make_icons.py          writes icons/<name>.svg and icons/<name>.png (512 px)
 
-Three families (guide/icons.md says which to use when):
+Four families (guide/icons.md says which to use when):
   * emkay   - black, white strokes, Emkay's face: things about Emkay itself
   * tile    - a coloured square, one white symbol, no face: for any OpenVoiceOS
   * teacher - dark navy, coloured details: the teacher and music skills
+  * data    - one grey tile and drum for all, a sign for what is inside: data packages
 
 Every icon is a 512 x 512 square with rounded corners (rx 96). A new icon is a
 new entry in ICONS; copy icons/<name>.png into the repo as icon.png.
@@ -73,12 +74,39 @@ def gear(cx, cy, r_out, r_in, teeth, tooth=0.42):
     return "M" + " L".join(pts) + " Z"
 
 
+def pixel_face(x0, y0, cell):
+    """Emkay's face as square pixels, the way a terminal draws it with half blocks: two rings, white on top
+    and grey below, and the smile, on a 26 x 18 grid of `cell` px squares from (x0, y0)."""
+    out = []
+    for row in range(18):
+        for col in range(26):
+            x, y = col + 0.5, row + 0.5
+            colour = None
+            for ex in (7.0, 19.0):
+                if abs(math.hypot(x - ex, y - 6.5) - 3.7) < 0.95:
+                    colour = "#fff" if y < 6.5 else "#555"
+            dx = x - 13
+            if abs(dx) < 5.2 and abs(y - (14.2 - 0.09 * dx * dx)) < 0.75:
+                colour = "#fff"
+            if colour:
+                out.append(f'<rect x="{x0 + col * cell}" y="{y0 + row * cell}" width="{cell}" height="{cell}" fill="{colour}"/>')
+    return "".join(out)
+
+
 EAR = ('<path d="M150 214 a106 106 0 0 1 212 0 c0 62 -50 84 -62 122 c-12 40 -36 74 -82 74 '
        'c-30 0 -50 -16 -58 -36"/><path d="M206 222 a50 50 0 0 1 100 0 c0 30 -28 40 -40 60"/>')
 
 HOUSE = ('<path d="M76 246 L256 92 L436 246" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>'
          '<path d="M118 214 V418 H394 V214" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>'
          '<path d="M342 164 V108 H384 V198" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+DATA = "#37474F"     # every data package's tile
+
+
+def data(*parts):
+    """A data package: the same grey tile and drum for all of them, with a sign on it for what is inside."""
+    return tile(DATA, f'<g {W}><ellipse cx="256" cy="126" rx="140" ry="46"/><path d="M116 126V386C116 442 396 442 396 386V126"/></g>', *parts)
 
 
 # ---- the icons -----------------------------------------------------------------
@@ -90,6 +118,22 @@ ICONS = {
                    '<circle cx="166" cy="210" r="56" stroke="#555"/><path d="M110 210a56 56 0 0 1 112 0" stroke="#fff"/>'
                    '<circle cx="346" cy="210" r="56" stroke="#555"/><path d="M290 210a56 56 0 0 1 112 0" stroke="#fff"/>'
                    '<path d="M186 352q70 50 140 0" stroke="#fff"/></g>'),
+    # Emkay built of bricks: the face on one, two studs on top (emkay-brick)
+    "emkay-brick": emkay(
+        f'<g {W}><rect x="86" y="176" width="340" height="236" rx="18"/><path d="M130 176V122H218V176M294 176V122H382V176"/></g>',
+        face(256, 272, 60, 34, 346, 44, 24)),
+    # a screen with a play button, and the smile under it: Emkay's films and songs (media)
+    "media": emkay(
+        f'<g {W}><rect x="76" y="112" width="360" height="236" rx="28"/><path d="M196 412q60 40 120 0"/></g>',
+        f'<path d="M222 174L312 230L222 286z" fill="{BLUE}" stroke="{BLUE}" stroke-width="16" stroke-linejoin="round"/>'),
+    # the face, called from both sides: the wake word (hey-emkay-wakeword)
+    "wakeword": emkay(
+        face(256, 232, 66, 40, 326, 52),
+        f'<path d="M104 176q-44 80 0 160M408 176q44 80 0 160" fill="none" stroke="{BLUE}" stroke-width="26" stroke-linecap="round"/>'),
+    # sound that becomes lines of text (stt-models)
+    "stt-models": emkay(
+        f'<path d="M84 226V286M132 176V336M180 126V386M228 206V306" fill="none" stroke="{BLUE}" stroke-width="26" stroke-linecap="round"/>',
+        f'<path d="M288 186H428M288 256H428M288 326H374" {W}/>'),
     # Emkay Home: the house with its chimney, the face in it (also ovos-skill-home, ovos-PHAL-plugin-home)
     "emkay-home": emkay(HOUSE, face(256, 290, 50, 32, 362, 40, 22)),
     # a shield, the face on it: Guardian (also ovos-network-log)
@@ -97,11 +141,44 @@ ICONS = {
         '<path d="M256 64 L416 118 V244 Q416 384 256 452 Q96 384 96 244 V118 Z" fill="none" '
         'stroke="#fff" stroke-width="26" stroke-linejoin="round"/>',
         face(256, 226, 58, 34, 318, 48, 22)),
+    # a globe of meridians with a route of messages across it: OVOS Atlas (emkay-voice/atlas)
+    "atlas": tile(
+        NAVY,
+        '<g fill="none" stroke="#22a7f0" stroke-width="19" stroke-linecap="round">'
+        '<circle cx="256" cy="256" r="160"/><ellipse cx="256" cy="256" rx="72" ry="160"/>'
+        '<path d="M100 208h312M100 304h312M256 96v320"/></g>',
+        '<path d="M184 208 328 304M328 304 328 160" fill="none" stroke="#3ecf8e" stroke-width="13" '
+        'stroke-dasharray="16 19"/>',
+        '<g fill="#3ecf8e"><circle cx="184" cy="208" r="26"/><circle cx="328" cy="304" r="26"/>'
+        '<circle cx="328" cy="160" r="19"/></g>'),
+    # a pickaxe and a gold nugget: OVOS Klondike Mercantile (emkay-voice/klondike), digging GitHub for OVOS
+    "klondike": tile(
+        NAVY,
+        '<path d="M150 392 L326 178" fill="none" stroke="#c7d0dc" stroke-width="28" stroke-linecap="round"/>',
+        '<path d="M206 128 Q318 104 404 214" fill="none" stroke="#22a7f0" stroke-width="34" stroke-linecap="round"/>',
+        '<path d="M318 354 L360 318 L414 330 L436 374 L406 414 L348 418 L314 390 Z" fill="#ffb347"/>',
+        '<path d="M370 342 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" fill="#fff"/>'),
+    # a gold pan with nuggets in it, under the atlas' map of points and lines: ovos-prospector, Klondike's
+    # gold and the atlas' map as answers
+    "prospector": tile(
+        NAVY,
+        '<g fill="none" stroke="#22a7f0" stroke-width="14" stroke-linecap="round"><path d="M150 188 L256 130 L362 188 L300 244"/></g>',
+        '<g fill="#22a7f0"><circle cx="150" cy="188" r="24"/><circle cx="256" cy="130" r="24"/>'
+        '<circle cx="362" cy="188" r="24"/><circle cx="300" cy="244" r="20"/></g>',
+        '<path d="M88 300 Q256 262 424 300 L392 376 Q256 418 120 376 Z" fill="#c7d0dc"/>',
+        '<path d="M120 310 Q256 286 392 310" fill="none" stroke="#8b97a8" stroke-width="12" stroke-linecap="round"/>',
+        '<path d="M212 330 L238 312 L270 320 L278 346 L254 362 L222 358 Z" fill="#ffb347"/>',
+        '<path d="M300 336 L318 326 L338 334 L336 354 L314 360 Z" fill="#ffb347"/>',
+        '<path d="M246 324 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5 z" fill="#fff"/>'),
     # a terminal window with the face and a prompt in it: Emkay Terminal
     "terminal": emkay(
         f'<g {W}><rect x="72" y="92" width="368" height="328" rx="30"/><path d="M72 156 H440"/>'
         '<path d="M124 330 L164 356 L124 382 M196 382 H256"/></g>',
         face(256, 226, 58, 28, 282, 40, 22)),
+    # a terminal window with the face drawn in square pixels: ovos-gui-tui, the screen in a terminal
+    "gui-tui": emkay(
+        f'<g {W}><rect x="64" y="84" width="384" height="344" rx="34"/><path d="M64 156 H448"/></g>',
+        pixel_face(100, 180, 12)),
     # a shopping bag with the face on it: the store
     "store": emkay(
         f'<g {W}><path d="M116 186 H396 L374 436 Q372 452 356 452 H156 Q140 452 138 436 Z"/>'
@@ -141,6 +218,13 @@ ICONS = {
         'C100 356 150 392 196 376 C210 410 248 420 256 404 C264 420 302 410 316 376 C362 392 412 356 404 306 '
         'C446 290 448 226 412 202 C430 162 400 118 354 122 C344 72 280 70 256 98 Z"/><path d="M256 98 V170"/></g>',
         face(256, 240, 58, 30, 318, 46, 22)),
+    # the house with four buttons in it, one lit: the home's buttons on the screen (ovos-skill-home-panel)
+    "home-panel": emkay(HOUSE,
+        '<g fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round">'
+        '<rect x="274" y="244" width="62" height="54" rx="14"/><rect x="176" y="328" width="62" height="54" rx="14"/>'
+        '<rect x="274" y="328" width="62" height="54" rx="14"/></g>',
+        f'<rect x="176" y="244" width="62" height="54" rx="14" fill="{BLUE}" stroke="{BLUE}" stroke-width="20" '
+        'stroke-linejoin="round"/>'),
     # the house, the face in it and a note beside: the house's music, lent to its
     # Emkays (ovos-PHAL-plugin-media-lender in the house, ovos-media-provider-peer
     # on the Emkay)
@@ -274,6 +358,16 @@ ICONS = {
         f'<g {W} transform="translate(-40 20)">{EAR}</g>',
         '<g fill="#fff"><rect x="356" y="300" width="28" height="60" rx="10"/>'
         '<rect x="398" y="240" width="28" height="120" rx="10"/><rect x="440" y="180" width="28" height="180" rx="10"/></g>'),
+    # a noise meter with its needle low, and three marks for louder and louder:
+    # inside voice (ovos-skill-inside-voice and the noise-level plugin)
+    "inside-voice": tile("#3949AB",
+        f'<g {W}><path d="M84 344 A172 172 0 0 1 428 344"/><path d="M256 344 L166 282"/>'
+        '<path d="M256 172 V216 M378 222 L346 254"/></g>',
+        '<circle cx="256" cy="344" r="34" fill="#fff"/>'),
+    # two arrows, one each way: a bus message's old name and its ovos.* name (ovos-bus-names)
+    "bus-names": tile("#A23B72",
+        f'<g {W}><path d="M112 196 H384 M320 132 L384 196 L320 260"/>'
+        '<path d="M400 316 H128 M192 252 L128 316 L192 380"/></g>'),
     # an ear and a swearing speech bubble: overheard manners
     "overheard": tile("#E07B39",
         f'<g {W} transform="translate(60 70)">{EAR}</g>',
@@ -326,6 +420,51 @@ ICONS = {
         '<circle cx="226" cy="214" r="34" fill="none" stroke="#fff" stroke-width="18"/>'
         '<circle cx="226" cy="182" r="12" fill="#fff"/><circle cx="296" cy="290" r="16" fill="#fff"/>'),
 
+    # two notes, one of them a heart: "play some music" plays what you like (ovos-skill-my-music)
+    "my-music": tile("#AD1457",
+        f'<g {W}><path d="M200 364 V146 L396 104 V300"/><circle cx="158" cy="364" r="42"/></g>',
+        '<path d="M352 402 C262 338 276 262 320 262 C338 262 352 276 352 292 C352 276 366 262 384 262 C428 262 442 338 352 402 Z" fill="#fff"/>'),
+
+    # a building brick with four studs, seen from above at an angle – no maker's name on it (ovos-skill-bricks, ovos-build-buddy-plugin-lego)
+    "bricks": tile("#FFB300",
+        '<g transform="translate(0 34)">'
+        f'<g {W}><path d="M256 96 L416 176 V306 L256 386 L96 306 V176 Z"/><path d="M96 176 L256 256 L416 176 M256 256 V386"/></g>'
+        '<path d="M222 136 V114 A34 17 0 0 1 290 114 V136 A34 17 0 0 1 222 136 Z" fill="#fff"/>'
+        '<ellipse cx="256" cy="114" rx="34" ry="17" fill="none" stroke="#FFB300" stroke-width="8"/>'
+        '<path d="M142 176 V154 A34 17 0 0 1 210 154 V176 A34 17 0 0 1 142 176 Z" fill="#fff"/>'
+        '<ellipse cx="176" cy="154" rx="34" ry="17" fill="none" stroke="#FFB300" stroke-width="8"/>'
+        '<path d="M302 176 V154 A34 17 0 0 1 370 154 V176 A34 17 0 0 1 302 176 Z" fill="#fff"/>'
+        '<ellipse cx="336" cy="154" rx="34" ry="17" fill="none" stroke="#FFB300" stroke-width="8"/>'
+        '<path d="M222 216 V194 A34 17 0 0 1 290 194 V216 A34 17 0 0 1 222 216 Z" fill="#fff"/>'
+        '<ellipse cx="256" cy="194" rx="34" ry="17" fill="none" stroke="#FFB300" stroke-width="8"/>'
+        '</g>'),
+
+    # a pair of scales: who should have had the sentence? (ovos-routing-judge)
+    "routing-judge": tile("#7B5E2B",
+        f'<g {W}><path d="M256 104V404M176 404H336M116 156H396"/><path d="M116 156L64 290H168zM396 156L344 290H448z"/>'
+        '<path d="M64 290q52 56 104 0M344 290q52 56 104 0"/></g>'),
+
+    # ---- data packages: the same drum, and a sign for what is in it ----
+    # a brick with two studs (bricks-data)
+    "data-bricks": data('<path d="M176 258h18v-30h44v30h36v-30h44v30h18v92H176z" fill="#fff"/>'),
+    # an apple: what is in the food (ovos-teacher-data-food-<country>)
+    "data-food": data(
+        '<path d="M256 258C222 232 186 258 196 306C204 346 232 370 256 354C280 370 308 346 316 306C326 258 290 232 256 258z" fill="#fff"/>',
+        '<path d="M256 250Q260 218 288 208" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>'),
+    # hills and a sun (ovos-teacher-data-pictures)
+    "data-pictures": data('<path d="M170 356L228 262L268 318L292 286L342 356z" fill="#fff"/><circle cx="306" cy="240" r="20" fill="#fff"/>'),
+    # a speech bubble with two lines: sentences (ovos-teacher-data-tatoeba)
+    "data-sentences": data(
+        '<path d="M176 224H336V322H250L212 364V322H176z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>',
+        f'<path d="M204 256H308M204 290H276" stroke="{DATA}" stroke-width="16" stroke-linecap="round"/>'),
+    # A and a: words (ovos-teacher-data-wiktionary)
+    "data-words": data(f'<g {W}><path d="M172 356L214 226L256 356M187 312H241"/><circle cx="310" cy="320" r="32"/><path d="M342 284V356"/></g>'),
+
+    # a nut above an open instruction booklet: the build buddy that turns the pages (ovos-skill-build-buddy)
+    "build-buddy": tile("#9E9D24",
+        open_book(300, 446),
+        f'<g {W}><path d="M348 168 302 248 210 248 164 168 210 88 302 88 Z"/><circle cx="256" cy="168" r="36"/></g>'),
+
     # a boat with a notch cut in its side, and the church bell sunk below it: the Molbo stories (ovos-skill-molbo)
     "molbo": tile("#B5651D",
         f'<g {W}><path d="M96 196 H416 L370 270 H142 Z"/><path d="M256 196 V92 L336 150 H256"/>'
@@ -333,6 +472,14 @@ ICONS = {
         '<path d="M300 214 L322 248 L344 214" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>',
         '<path d="M256 352 C224 352 212 374 212 398 L198 444 H314 L300 398 C300 374 288 352 256 352 Z" fill="#fff"/>'
         '<circle cx="256" cy="456" r="13" fill="#fff"/>'),
+
+    # a radio with its aerial and a heart on the speaker: "play the radio" plays yours (ovos-media-provider-my-radio)
+    "my-radio": tile("#5D8233",
+        f'<g {W}><rect x="76" y="186" width="360" height="236" rx="40"/><path d="M150 186 L340 92"/>'
+        '<path d="M318 270 H372 M318 330 H372"/></g>',
+        '<circle cx="340" cy="92" r="16" fill="#fff"/>',
+        '<path d="M196 368 C130 326 134 262 170 262 C184 262 196 274 196 286 C196 274 208 262 222 262 '
+        'C258 262 262 326 196 368 Z" fill="#fff"/>'),
 
     # a question bubble and an answer bubble: teach the assistant answers (ovos-skill-fallback-learn)
     "learn": tile("#00695C",
