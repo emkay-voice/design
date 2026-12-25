@@ -301,6 +301,11 @@ ICONS = {
     "sensors": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#000"/><g fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><circle cx="256" cy="256" r="40"/><path d="M176 176a113 113 0 0 0 0 160M336 176a113 113 0 0 1 0 160M120 120a192 192 0 0 0 0 272M392 120a192 192 0 0 1 0 272"/></g></svg>''' + "\n",
 
     # ---- tile family ----
+    # a sentence, and the same one in its pieces: ovos-sentence (take a sentence apart)
+    "sentence": tile("#A8551C",
+        '<g fill="#fff"><rect x="96" y="120" width="320" height="76" rx="38"/><rect x="78" y="330" width="104" height="76" rx="38" transform="rotate(-9 130 368)"/>'
+        '<rect x="208" y="322" width="76" height="76" rx="38"/><rect x="306" y="332" width="128" height="76" rx="38" transform="rotate(8 370 370)"/></g>',
+        '<path d="M160 236 L140 286 M248 236 V278 M344 236 L364 288" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-dasharray="1 26"/>'),
     # a radar: the rings, the sweep and the devices it found - the network
     # scanner (skill and plugin)
     "network-scanner": tile("#2F6F4F",

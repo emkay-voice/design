@@ -87,6 +87,7 @@ store. Taken so far:
 | `#3949AB` | inside voice (skill and noise-level plugin) |
 | `#7B5E2B` | routing judge |
 | `#37474F` | every data package (kept for them) |
+| `#A8551C` | taking sentences apart (ovos-sentence) |
 
 ## Brand logos
 
