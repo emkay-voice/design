@@ -87,6 +87,7 @@ store. Taken so far:
 | `#B71C1C` | Archive TV (a TV provider) |
 | `#1565C0` | TV |
 | `#006978` | UN & EU (a TV provider) |
+| `#5E35B1` | YouTube on TV (a TV provider) |
 | `#3949AB` | inside voice (skill and noise-level plugin) |
 | `#7B5E2B` | routing judge |
 | `#37474F` | every data package (kept for them) |
