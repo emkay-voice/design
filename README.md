@@ -19,6 +19,7 @@ skill can move to OpenVoiceOS without being rebuilt.
 | [glossary](guide/glossary.md) | Emkay's own words in English, Danish, Swedish and Norwegian |
 | [control panel](guide/control-panel.md) | `controlpanel.json` or just `settingsmeta.json` |
 | [one look](guide/one-look.md) | Settings, menus and corners alike in Emkay, Emkay Home and on a device |
+| [issues](guide/issues.md) | The labels, and the one overview of all issues |
 | [bus](guide/bus.md) | `docs/bus.yaml`: the bus messages a repo sends and hears |
 | [store](guide/store.md) | What it takes to get into the Emkay store |
 | [docs](guide/docs.md) | How we write READMEs, guides and [the manual](https://github.com/emkay-voice/manual) |
@@ -35,6 +36,8 @@ skill can move to OpenVoiceOS without being rebuilt.
 - `python tools/localize.py --dry-run` – says which of OVOS Localize's translations would be
   merged ([the rules](guide/languages.md#translations-from-ovos-localize)). A GitHub Action
   merges them every third hour.
+- `python tools/triage.py --dry-run` – says which issues would go into the project *Emkay overview*,
+  and which labels would follow it ([issues](guide/issues.md)). A GitHub Action does it every hour.
 
 ## The icons
 

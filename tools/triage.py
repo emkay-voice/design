@@ -1,0 +1,166 @@
+"""Keep the project "Emkay overview" and the labels of emkay-voice's issues together.
+
+    python tools/triage.py [--dry-run]
+
+- An open issue that isn't in the project is added: under New, or where its
+  label says (now, next, later) when it already has one.
+- The project decides: an issue's Status becomes its label, and the old one goes.
+- An issue that is open again after Done goes back to New.
+
+Needs `gh` with a token that may write the organisation's projects and the
+repos' issues (GH_TOKEN). It prints only numbers and never a repo or a title:
+the log is public, and some of the repos aren't.
+"""
+import argparse, collections, json, subprocess, time
+
+ORG = "emkay-voice"
+PROJECT = 1
+#: their issues are ideas for articles, not work
+SKIP = {"news", "nugget"}
+PRIORITY = {"Now": "now", "Next": "next", "Later": "later"}
+#: name: (colour, description) – guide/issues.md
+LABELS = {
+    "now": ("b60205", "Being worked on, or first in line"),
+    "next": ("fbca04", "Important, after what is marked now"),
+    "later": ("cfd3d7", "Good, but no hurry"),
+    "waiting": ("f9d0c4", "Waiting for an answer, a person or hardware"),
+}
+
+
+def first_status(labels):
+    """Where an issue that isn't in the project yet goes."""
+    if "waiting" in labels and "later" not in labels:
+        return "Waiting"
+    return next((s for s, l in PRIORITY.items() if l in labels), "New")
+
+
+def label_changes(status, labels):
+    """(to add, to remove) so the labels say what the Status says."""
+    labels = set(labels)
+    if status in PRIORITY:
+        want = PRIORITY[status]
+        drop = set(PRIORITY.values()) - {want}
+        if status != "Later":  # something for later may well wait for somebody too
+            drop.add("waiting")
+        return {want} - labels, drop & labels
+    if status == "Waiting":
+        return {"waiting"} - labels, {"now", "later"} & labels
+    return set(), set()
+
+
+def gh(*args, body=None, ok=()):
+    for attempt in range(4):
+        r = subprocess.run(["gh", "api", *args], capture_output=True, text=True, check=False,
+                           input=json.dumps(body) if body is not None else None)
+        out = r.stdout + r.stderr
+        if r.returncode == 0:
+            return json.loads(r.stdout) if r.stdout.strip() else None
+        if any(o in out for o in ok):
+            return None
+        if "rate limit" not in out.lower() and "HTTP 5" not in out:
+            break
+        time.sleep(30 * (attempt + 1))
+    # not the answer itself: it can name a repo that isn't public
+    raise SystemExit("GitHub said no" + (" (is the token allowed to do this?)" if "HTTP 40" in out
+                                         or "FORBIDDEN" in out or "NOT_FOUND" in out else ""))
+
+
+def gql(query, **variables):
+    data = gh("graphql", "--input", "-", body={"query": query, "variables": variables})
+    return data["data"]
+
+
+def pages(query, path, **variables):
+    after = None
+    while True:
+        part = gql(query, after=after, **variables)
+        for key in path:
+            part = part[key]
+        yield from part["nodes"]
+        if not part["pageInfo"]["hasNextPage"]:
+            return
+        after = part["pageInfo"]["endCursor"]
+
+
+ISSUE = "id number state repository{name isArchived} labels(first:50){nodes{name}}"
+
+
+def project():
+    p = gql("""query($o:String!,$n:Int!){organization(login:$o){projectV2(number:$n){id
+      field(name:"Status"){... on ProjectV2SingleSelectField{id options{id name}}}}}}""",
+            o=ORG, n=PROJECT)["organization"]["projectV2"]
+    items = pages("""query($o:String!,$n:Int!,$after:String){organization(login:$o){projectV2(number:$n){
+      items(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{id
+        fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}}
+        content{... on Issue{%s}}}}}}}""" % ISSUE, ("organization", "projectV2", "items"), o=ORG, n=PROJECT)
+    return p, [i for i in items if (i["content"] or {}).get("id")]
+
+
+def open_issues():
+    found = pages("""query($q:String!,$after:String){search(query:$q,type:ISSUE,first:100,after:$after){
+      pageInfo{hasNextPage endCursor} nodes{... on Issue{%s}}}}""" % ISSUE, ("search",),
+                  q=f"org:{ORG} is:issue is:open archived:false")
+    return [i for i in found if i.get("id") and i["repository"]["name"] not in SKIP]
+
+
+def names(issue):
+    return {l["name"] for l in issue["labels"]["nodes"]}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    dry = ap.parse_args().dry_run
+    count = collections.Counter()
+    p, items = project()
+    field, option = p["field"]["id"], {o["name"]: o["id"] for o in p["field"]["options"]}
+
+    def set_status(item, status):
+        if not dry:
+            gql("""mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{
+              projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}""",
+                p=p["id"], i=item, f=field, o=option[status])
+
+    work = []
+    for i in items:
+        issue, status = i["content"], (i["fieldValueByName"] or {}).get("name")
+        if issue["state"] != "OPEN" or issue["repository"]["isArchived"]:
+            continue
+        if status in (None, "Done"):
+            status = "New"
+            set_status(i["id"], status)
+            count["back to New"] += 1
+        work.append((issue, status))
+    known = {i["content"]["id"] for i in items}
+    for issue in open_issues():
+        if issue["id"] in known:
+            continue
+        status = first_status(names(issue))
+        if not dry:
+            item = gql("""mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){
+              item{id}}}""", p=p["id"], c=issue["id"])["addProjectV2ItemById"]["item"]["id"]
+            set_status(item, status)
+        count[f"added under {status}"] += 1
+        work.append((issue, status))
+    made = set()
+    for issue, status in work:
+        repo = f"repos/{ORG}/{issue['repository']['name']}"
+        add, drop = label_changes(status, names(issue))
+        count["labels changed"] += bool(add or drop)
+        if dry:
+            continue
+        for l in add:
+            if (repo, l) not in made:
+                gh(f"{repo}/labels", "--input", "-", ok=("already_exists",),
+                   body={"name": l, "color": LABELS[l][0], "description": LABELS[l][1]})
+                made.add((repo, l))
+            gh(f"{repo}/issues/{issue['number']}/labels", "--input", "-", body={"labels": [l]})
+        for l in drop:
+            gh("-X", "DELETE", f"{repo}/issues/{issue['number']}/labels/{l}", ok=("HTTP 404",))
+    waiting = sum(s == "New" for _, s in work)
+    print(("Would do: " if dry else "") + (", ".join(f"{v} {k}" for k, v in count.items() if v) or "nothing to do"))
+    print(f"{len(work)} open issues, {waiting} under New")
+
+
+if __name__ == "__main__":
+    main()

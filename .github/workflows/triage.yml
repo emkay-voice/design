@@ -1,0 +1,48 @@
+# Every hour: new issues in emkay-voice's repos go into the project "Emkay
+# overview" under New, and the labels follow what the project says
+# (guide/issues.md).
+#
+# TRIAGE_TOKEN: a fine-grained token for emkay-voice with write access to the
+# organisation's projects and to issues in all its repos. Without it nothing is done.
+name: Issues into the overview
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  pull_request:
+    paths: ["tools/triage.py", "tests/test_triage.py", ".github/workflows/triage.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: triage-${{ github.event_name == 'pull_request' && github.ref || 'run' }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q pytest
+          pytest -q tests/test_triage.py
+
+  triage:
+    needs: tests
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ secrets.TRIAGE_TOKEN }}
+        run: |
+          set -o pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::TRIAGE_TOKEN is not set – nothing is done"
+            exit 0
+          fi
+          python3 tools/triage.py | tee -a "$GITHUB_STEP_SUMMARY"
