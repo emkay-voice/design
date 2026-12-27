@@ -485,6 +485,24 @@ ICONS = {
         f'<rect x="126" y="218" width="198" height="152" rx="26" {W.replace('26', '18', 1)}/>',
         '<path d="M202 256 L262 294 L202 332 Z" fill="#fff"/>',
         '<circle cx="376" cy="246" r="18" fill="#fff"/><circle cx="376" cy="308" r="18" fill="#fff"/>'),
+    # the same television, with the listings on its screen: channels from providers, and what is on (ovos-skill-tv)
+    "tv": tile("#1565C0",
+        f'<rect x="84" y="176" width="344" height="236" rx="40" {W}/>',
+        f'<path d="M176 84 L256 172 L336 84" {W}/>',
+        '<path d="M138 240 H172 M210 240 H374 M138 294 H172 M210 294 H338 M138 348 H172 M210 348 H374" fill="none" stroke="#fff" '
+        'stroke-width="24" stroke-linecap="round"/>'),
+    # ... with the globe on it: the United Nations' and the European Union's own television (ovos-tv-provider-public)
+    "tv-public": tile("#006978",
+        f'<rect x="84" y="176" width="344" height="236" rx="40" {W}/>',
+        f'<path d="M176 84 L256 172 L336 84" {W}/>',
+        '<g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"><circle cx="256" cy="294" r="78"/>'
+        '<ellipse cx="256" cy="294" rx="32" ry="78"/><path d="M178 294 H334"/></g>'),
+    # ... playing one video after the other: channels one follows on YouTube (ovos-tv-provider-youtube). Not YouTube's logo
+    "tv-follow": tile("#5E35B1",
+        f'<rect x="84" y="176" width="344" height="236" rx="40" {W}/>',
+        f'<path d="M176 84 L256 172 L336 84" {W}/>',
+        '<path d="M140 238 L236 294 L140 350 Z" fill="#fff"/>'
+        '<path d="M274 246 H376 M274 294 H376 M274 342 H340" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'),
     # a radio with its aerial and a heart on the speaker: "play the radio" plays yours (ovos-media-provider-my-radio)
     "my-radio": tile("#5D8233",
         f'<g {W}><rect x="76" y="186" width="360" height="236" rx="40"/><path d="M150 186 L340 92"/>'
