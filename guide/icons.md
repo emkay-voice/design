@@ -83,11 +83,14 @@ store. Taken so far:
 | `#FFB300` | bricks (skill and the LEGO® build buddy plugin) |
 | `#9E9D24` | build buddy |
 | `#5D8233` | my radio |
+| `#1B5E20` | radio (the guide) |
+| `#880E4F` | DR and the other radio providers |
 | `#AD1457` | my music |
 | `#B71C1C` | Archive TV (a TV provider) |
 | `#1565C0` | TV |
 | `#006978` | UN & EU (a TV provider) |
 | `#5E35B1` | YouTube on TV (a TV provider) |
+| `#827717` | DR and other broadcasters (TV providers) |
 | `#3949AB` | inside voice (skill and noise-level plugin) |
 | `#7B5E2B` | routing judge |
 | `#37474F` | every data package (kept for them) |
