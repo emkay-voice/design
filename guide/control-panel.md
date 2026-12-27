@@ -4,6 +4,8 @@
   gets a `controlpanel.json` (it can also write a plugin's own place in `mycroft.conf`),
   with its texts in every language.
 - The rest just get a `settingsmeta.json`, which the control panel shows as a settings form.
+- Everything the control panel can change can also be changed in a file, and the README says how:
+  [Without the control panel](readme.md#without-the-control-panel).
 - Everything you can change by voice or in Emkay's menus can also be changed in the control panel.
 - The page's menu icon, `controlpanel.svg`, is an outline of the skill's icon, not the app icon
   itself: 24×24, a 2px stroke in one colour (`stroke="#000"`), `fill="none"` and no background.
