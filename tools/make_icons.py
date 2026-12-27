@@ -478,6 +478,13 @@ ICONS = {
         '<path d="M256 352 C224 352 212 374 212 398 L198 444 H314 L300 398 C300 374 288 352 256 352 Z" fill="#fff"/>'
         '<circle cx="256" cy="456" r="13" fill="#fff"/>'),
 
+    # an old television with its aerial and two knobs, a film playing: channels of old films (ovos-skill-archive-tv)
+    "archive-tv": tile("#B71C1C",
+        f'<rect x="84" y="176" width="344" height="236" rx="40" {W}/>',
+        f'<path d="M176 84 L256 172 L336 84" {W}/>',
+        f'<rect x="126" y="218" width="198" height="152" rx="26" {W.replace('26', '18', 1)}/>',
+        '<path d="M202 256 L262 294 L202 332 Z" fill="#fff"/>',
+        '<circle cx="376" cy="246" r="18" fill="#fff"/><circle cx="376" cy="308" r="18" fill="#fff"/>'),
     # a radio with its aerial and a heart on the speaker: "play the radio" plays yours (ovos-media-provider-my-radio)
     "my-radio": tile("#5D8233",
         f'<g {W}><rect x="76" y="186" width="360" height="236" rx="40"/><path d="M150 186 L340 92"/>'
