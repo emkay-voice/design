@@ -503,6 +503,13 @@ ICONS = {
         f'<path d="M176 84 L256 172 L336 84" {W}/>',
         '<path d="M140 238 L236 294 L140 350 Z" fill="#fff"/>'
         '<path d="M274 246 H376 M274 294 H376 M274 342 H340" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'),
+    # ... sending: the few channels of one broadcaster (ovos-tv-provider-dr). Not a broadcaster's logo
+    "tv-provider": tile("#827717",
+        f'<rect x="84" y="196" width="344" height="216" rx="40" {W}/>',
+        f'<path d="M256 196 V150" {W}/>',
+        '<path d="M196 138 A84 84 0 0 1 196 54 M316 54 A84 84 0 0 1 316 138" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>'
+        '<circle cx="256" cy="96" r="24" fill="#fff"/>'
+        '<circle cx="166" cy="304" r="26" fill="#fff"/><circle cx="256" cy="304" r="26" fill="#fff"/><circle cx="346" cy="304" r="26" fill="#fff"/>'),
     # a radio with its aerial and a heart on the speaker: "play the radio" plays yours (ovos-media-provider-my-radio)
     "my-radio": tile("#5D8233",
         f'<g {W}><rect x="76" y="186" width="360" height="236" rx="40"/><path d="M150 186 L340 92"/>'

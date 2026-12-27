@@ -90,6 +90,7 @@ store. Taken so far:
 | `#1565C0` | TV |
 | `#006978` | UN & EU (a TV provider) |
 | `#5E35B1` | YouTube on TV (a TV provider) |
+| `#827717` | DR and other broadcasters (TV providers) |
 | `#3949AB` | inside voice (skill and noise-level plugin) |
 | `#7B5E2B` | routing judge |
 | `#37474F` | every data package (kept for them) |
