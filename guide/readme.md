@@ -109,8 +109,8 @@ afterwards.
   `listener` → `audio_transformers` …
 - **Every setting is in the table**, also those the control panel doesn't show, and those from a
   library the skill builds on that somebody would want to change (`answer_seconds` is
-  ovos-patient-listening's). What the skill only remembers for itself goes in one line under the
-  table, so nobody changes it: "The skill keeps `recent` here too; leave it be."
+  ovos-patient-listening's). What the skill only remembers for itself goes in one line after the
+  example, so nobody changes it: "The skill keeps `recent` here too; leave it be."
 - **Default** is written as in the file: `true`, `20`, `"auto"`, `[]`.
 - **The example is whole, valid JSON** with one or two settings somebody would want to change, not
   all of them, and not set to their defaults. No real tokens or addresses: `"YOUR-TOKEN"`.
@@ -124,6 +124,9 @@ afterwards.
   stand right above the example that turns it on, with the words "Turning it on means you have read
   and accept them". Never put it in an example about something else.
 - **No settings, no section.**
+- `python tools/settings.py <repo>` compares the section with the code, and the daily audit does it
+  for every repo. It sees what the code reads from its own settings, a DEFAULTS table and the
+  control panel's forms, not everything there could be.
 
 Example skills (`*-example`) are templates for newcomers: no "Made by" line, since
 it would follow into their own skills. Their License section just says `Apache-2.0`,
