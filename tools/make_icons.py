@@ -511,6 +511,19 @@ ICONS = {
         '<path d="M196 368 C130 326 134 262 170 262 C184 262 196 274 196 286 C196 274 208 262 222 262 '
         'C258 262 262 326 196 368 Z" fill="#fff"/>'),
 
+    # the radio with its programmes beside it, by the clock (ovos-skill-radio)
+    "radio-guide": tile("#1B5E20",
+        f'<g {W}><rect x="76" y="186" width="360" height="236" rx="40"/><path d="M150 186 L340 92"/>'
+        '<circle cx="186" cy="304" r="58"/><path d="M186 270 V304 L208 320" stroke-width="18"/>'
+        '<path d="M292 258 H376 M292 304 H376 M292 350 H346"/></g>',
+        '<circle cx="340" cy="92" r="16" fill="#fff"/>'),
+    # ... sending: the stations of one country or broadcaster (ovos-radio-provider-*). Not a broadcaster's logo
+    "radio-provider": tile("#880E4F",
+        f'<g {W}><rect x="76" y="206" width="360" height="216" rx="40"/><path d="M256 206 V150"/>'
+        '<path d="M196 138 A84 84 0 0 1 196 54 M316 54 A84 84 0 0 1 316 138" stroke-width="22"/>'
+        '<path d="M140 276 H252 M140 314 H252 M140 352 H252"/><circle cx="348" cy="314" r="44"/></g>',
+        '<circle cx="256" cy="96" r="24" fill="#fff"/>'),
+
     # a question bubble and an answer bubble: teach the assistant answers (ovos-skill-fallback-learn)
     "learn": tile("#00695C",
         f'<g {W}><path d="M108 70 H300 Q340 70 340 110 V214 Q340 254 300 254 H186 L130 302 V254 H108 '

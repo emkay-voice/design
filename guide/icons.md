@@ -83,6 +83,8 @@ store. Taken so far:
 | `#FFB300` | bricks (skill and the LEGO® build buddy plugin) |
 | `#9E9D24` | build buddy |
 | `#5D8233` | my radio |
+| `#1B5E20` | radio (the guide) |
+| `#880E4F` | DR and the other radio providers |
 | `#AD1457` | my music |
 | `#B71C1C` | Archive TV (a TV provider) |
 | `#1565C0` | TV |
