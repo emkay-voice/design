@@ -12,7 +12,7 @@ Finds the settings a skill or plugin reads and compares them with its README's
 * a skill's section with another settings.json than its own,
 * a television or radio provider with terms that the README doesn't put by the example that turns it on.
 
-A provider's settings are in the television or radio skill's file, under `providers` and its name.
+A provider's settings are in the file of ovos-media-provider-tv or -radio, under `providers` and its name.
 
 A setting is found where the code reads it from its own settings: `self.settings`
 and `self.config`, a DEFAULTS table, and the form fields in `settingsmeta.json` and
@@ -128,9 +128,9 @@ def skill_id(path):
 
 
 def provider(path):
-    """(the skill that loads it, its name there) for a television or radio provider."""
+    """(the file its settings are in, its name there) for a television or radio provider."""
     m = re.search(r'^\[project\.entry-points\."ovos\.(tv|radio)\.provider"\]\n"?([^"\s=]+)"?\s*=', _read(os.path.join(path, "pyproject.toml")), re.M)
-    return (f"ovos-skill-{m[1]}.emkay-voice", m[2]) if m else None
+    return (f"media_providers/{m[1]}.json", m[2]) if m else None
 
 
 def unaccepted(section, name):
@@ -165,20 +165,21 @@ def problems(path, name=None):
     missing = sorted(code - rows - told)
     if missing:
         out.append("not in the README: " + ", ".join(missing))
-    sid = of[0] if of else skill_id(path)
-    if sid and f"skills/{sid}/settings.json" not in section:
-        out.append(f"should name skills/{sid}/settings.json")
+    sid = skill_id(path) if code or rows else None       # a skill may have none, and say where they are instead
+    file = of[0] if of else f"skills/{sid}/settings.json" if sid else ""
+    if file not in section:
+        out.append(f"should name {file}")
     under = re.search(r"mycroft\.conf`, under ((?:`[^`]+`(?: → )?)+)", section)
     parts = ["providers", of[1]] if of else re.findall(r"`([^`]+)`", under[1]) if under else []
     if terms:
         out += unaccepted(section, of[1])
     examples = re.findall(r"^```json\n(.*?)^```", section, re.S | re.M)
-    if not examples:
+    if not examples and (code or rows or of):
         out.append("no example")
     for text in examples:
         try:
             example = json.loads(text)
-            if of and set(example) == {"accepted"}:
+            if of and set(example) == {"accepted"} or set(example) == {"media_providers"}:      # turns it on, or all of it off
                 continue
             for part in parts:
                 example = example[part]
