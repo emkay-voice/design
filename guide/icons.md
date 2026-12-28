@@ -50,6 +50,7 @@ store. Taken so far:
 | `#5C6BC0` | calendar (skill and plugins) |
 | `#7CB342` | lists |
 | `#D4483B` | recipe helper |
+| `#C77700` | kitchen basics, cooking practice |
 | `#8D6E63` | schedule |
 | `#E6B422` | day plan |
 | `#26A69A` | OCP text reading |
