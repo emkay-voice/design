@@ -9,7 +9,10 @@ Finds the settings a skill or plugin reads and compares them with its README's
 * a setting the control panel shows that it doesn't have,
 * a missing section, or no example,
 * an example that isn't JSON, or sets something the table doesn't have,
-* a skill's section with another settings.json than its own.
+* a skill's section with another settings.json than its own,
+* a television or radio provider with terms that the README doesn't put by the example that turns it on.
+
+A provider's settings are in the television or radio skill's file, under `providers` and its name.
 
 A setting is found where the code reads it from its own settings: `self.settings`
 and `self.config`, a DEFAULTS table, and the form fields in `settingsmeta.json` and
@@ -43,6 +46,7 @@ NOT_SETTINGS = {
 OWN = re.compile(r"(self|skill)\.(_?settings|_?config)(\(\))?")
 TABLES = {"DEFAULTS", "DEFAULT_SETTINGS", "SETTINGS", "NOW_DEFAULTS"}
 GETTERS = {"_setting", "setting", "_flag", "_number", "_pl_setting"}
+ACCEPT = "Turning it on means you have read and accept them"
 LEFT_OUT = re.compile(r"(^|/)(tests?|tools|docs|data|examples?|build|\.[^/]+)/|(^|/)(setup|conftest)\.py$")
 
 
@@ -123,13 +127,36 @@ def skill_id(path):
     return m[1] if m else None
 
 
+def provider(path):
+    """(the skill that loads it, its name there) for a television or radio provider."""
+    m = re.search(r'^\[project\.entry-points\."ovos\.(tv|radio)\.provider"\]\n"?([^"\s=]+)"?\s*=', _read(os.path.join(path, "pyproject.toml")), re.M)
+    return (f"ovos-skill-{m[1]}.emkay-voice", m[2]) if m else None
+
+
+def unaccepted(section, name):
+    """What is wrong with how the README turns on a provider with terms."""
+    turns = [m for m in re.finditer(r"^```json\n(.*?)^```", section, re.S | re.M) if '"accepted"' in m[1]]
+    if not turns:
+        return [f"has terms, but no example with {name} in accepted"]
+    out = []
+    for m in turns:
+        above = section[:m.start()].strip().rpartition("\n\n")[2]
+        if "](" not in above or ACCEPT not in " ".join(above.split()):
+            out.append(f"the terms, and \"{ACCEPT}\", should stand right above the example that turns it on")
+        if name not in m[1] or '"providers"' in m[1]:
+            out.append(f"the example that turns it on should only have {name} in accepted")
+    return out
+
+
 def problems(path, name=None):
     """What is wrong with a repo's section: a list of sentences, empty when it is fine."""
     name = name or os.path.basename(os.path.abspath(path))
     code = in_code(path) - set(NOT_SETTINGS.get(name, ()))
     m = re.search(rf"^{HEADING}\n(.*?)(?=^## |\Z)", _read(os.path.join(path, "README.md")), re.S | re.M)
+    of = provider(path)
+    terms = of and os.path.exists(os.path.join(path, "terms.json"))
     if not m:
-        return ["no section, but settings: " + ", ".join(sorted(code))] if code else []
+        return (["no section, but settings: " + ", ".join(sorted(code))] if code else []) + (["no section, but terms"] if terms else [])
     section, out = m[1], []
     rows = set(re.findall(r"^\| `([^`]+)` \|", section, re.M))
     # after the example comes how to use it, and then what else there is to say: other parts' settings,
@@ -138,17 +165,21 @@ def problems(path, name=None):
     missing = sorted(code - rows - told)
     if missing:
         out.append("not in the README: " + ", ".join(missing))
-    sid = skill_id(path)
+    sid = of[0] if of else skill_id(path)
     if sid and f"skills/{sid}/settings.json" not in section:
         out.append(f"should name skills/{sid}/settings.json")
     under = re.search(r"mycroft\.conf`, under ((?:`[^`]+`(?: → )?)+)", section)
-    parts = re.findall(r"`([^`]+)`", under[1]) if under else []
+    parts = ["providers", of[1]] if of else re.findall(r"`([^`]+)`", under[1]) if under else []
+    if terms:
+        out += unaccepted(section, of[1])
     examples = re.findall(r"^```json\n(.*?)^```", section, re.S | re.M)
     if not examples:
         out.append("no example")
     for text in examples:
         try:
             example = json.loads(text)
+            if of and set(example) == {"accepted"}:
+                continue
             for part in parts:
                 example = example[part]
         except ValueError:

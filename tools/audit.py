@@ -16,8 +16,6 @@ ORG = "emkay-voice"
 #: not checked (going elsewhere, or being replaced)
 SKIP = {"ovos-routing-judge", "ovos-skill-house-persona"}
 MADE_BY = "Made by [emkay-voice]"
-#: their README's "Without the control panel" isn't checked yet: they are being built (Dec 2026)
-NOT_YET = re.compile(r"ovos-(skill-(tv|radio)|(tv|radio)-provider-.*)")
 #: OVOS Localize, where skills and plugins with locale files get translated
 LOCALIZE = "https://raw.githubusercontent.com/OpenVoiceOS/ovos-localize/dev"
 #: the languages Emkay supports (guide/languages.md)
@@ -171,7 +169,7 @@ def check(name, path, topics, localized=None, branch="main"):
     golden = missing_golden(name, path)
     if golden:
         gaps.append("golden utterances: " + ", ".join(golden))
-    if not example and not NOT_YET.fullmatch(name):
+    if not example:
         gaps += [f"without the control panel: {p}" for p in settings.problems(path, name)]
     if uses_bus(path) and not os.path.exists(os.path.join(path, "docs", "bus.yaml")):
         gaps.append("docs/bus.yaml")

@@ -111,3 +111,70 @@ def test_a_plugins_part_of_mycroft_conf(repo):
     assert change(repo, "`~/.config/mycroft/skills/ovos-skill-x.emkay-voice/settings.json`", where) == [
         "the example doesn't go in under PHAL → ovos-PHAL-plugin-x"]
     assert change(repo, '"music": false', '"PHAL": {"ovos-PHAL-plugin-x": {"music": false}}') == []
+
+
+PROVIDER = """# Provider
+
+## Without the control panel
+
+It is turned on in `~/.config/mycroft/skills/ovos-skill-tv.emkay-voice/settings.json`.
+
+First read [the terms](https://example.org/terms). Turning it on
+means you have read and accept them:
+
+```json
+{
+  "accepted": ["x"]
+}
+```
+
+Its settings are there too, under `providers` → `x`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `short` | `false` | Short ones too |
+
+For example:
+
+```json
+{
+  "providers": {
+    "x": {
+      "short": true
+    }
+  }
+}
+```
+
+Restart.
+
+## License
+"""
+
+
+@pytest.fixture
+def tv(tmp_path):
+    (tmp_path / "pyproject.toml").write_text('[project.entry-points."ovos.tv.provider"]\nx = "a:X"\n')
+    (tmp_path / "__init__.py").write_text('class X:\n    def a(self):\n        return self.settings.get("short")\n')
+    (tmp_path / "terms.json").write_text("{}")
+    (tmp_path / "README.md").write_text(PROVIDER)
+    return tmp_path
+
+
+def test_a_provider_in_its_skills_file(tv):
+    assert settings.problems(tv) == []
+    (tv / "README.md").write_text(PROVIDER.replace('"x": {', '"y": {'))
+    assert settings.problems(tv) == ["the example doesn't go in under providers → x"]
+
+
+def test_a_providers_terms_stand_by_the_example(tv):
+    for old, new in (("means you have read and accept them", "is easy"), ("[the terms](https://example.org/terms)", "the terms")):
+        (tv / "README.md").write_text(PROVIDER.replace(old, new))
+        assert "right above the example" in settings.problems(tv)[0]
+    (tv / "README.md").write_text(PROVIDER.replace('"accepted": ["x"]', '"accepted": ["x"], "off": []'))
+    assert settings.problems(tv) != []
+
+
+def test_a_provider_with_terms_and_no_section(tv):
+    (tv / "README.md").write_text("# Provider\n")
+    assert settings.problems(tv) == ["no section, but settings: short", "no section, but terms"]

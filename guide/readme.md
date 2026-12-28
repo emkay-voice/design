@@ -119,7 +119,8 @@ afterwards.
 - **Say it once.** What is in the table isn't repeated in Settings, which is about the control
   panel, the voice and the menus.
 - **Providers and sources**: the skill's README says how to turn one on and off in the file, and
-  links to each one's README for its own settings.
+  links to each one's README for its own settings. A television or radio provider's settings are in
+  the skill's file, under `providers` and the provider's name.
 - **Terms**: when a setting turns on something with terms to accept, the terms, or a link to them,
   stand right above the example that turns it on, with the words "Turning it on means you have read
   and accept them". Never put it in an example about something else.
