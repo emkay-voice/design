@@ -212,6 +212,11 @@ ICONS = {
         f'<g {W}><rect x="128" y="56" width="256" height="400" rx="34"/><circle cx="256" cy="330" r="70"/></g>',
         f'<circle cx="256" cy="330" r="20" fill="{BLUE}"/>',
         face(256, 146, 44, 24, 204, 34, 18)),
+    # a screen with the face on it and a play sign: video shown in the browser
+    "video": emkay(
+        f'<g {W}><rect x="56" y="76" width="400" height="296" rx="34"/><path d="M186 436 H326"/></g>',
+        face(256, 158, 62, 32, 212, 46, 20),
+        f'<path d="M238 326 L238 278 L282 302 Z" fill="{BLUE}" stroke="{BLUE}" stroke-width="12" stroke-linejoin="round"/>'),
     # Thinks: a brain, the face in it (the assist pipeline)
     "thinks": emkay(
         f'<g {W}><path d="M256 98 C232 70 168 72 158 122 C112 118 82 162 100 202 C64 226 66 290 108 306 '
