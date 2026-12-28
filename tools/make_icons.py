@@ -510,6 +510,11 @@ ICONS = {
         f'<path d="M176 84 L256 172 L336 84" {W}/>',
         '<path d="M138 240 H172 M210 240 H374 M138 294 H172 M210 294 H338 M138 348 H172 M210 348 H374" fill="none" stroke="#fff" '
         'stroke-width="24" stroke-linecap="round"/>'),
+    # ... with a play mark on it: "play UN TV" (ovos-media-provider-tv)
+    "tv-channels": tile("#01579B",
+        f'<rect x="84" y="176" width="344" height="236" rx="40" {W}/>',
+        f'<path d="M176 84 L256 172 L336 84" {W}/>',
+        '<path d="M212 236 L312 294 L212 352 Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>'),
     # ... with the globe on it: the United Nations' and the European Union's own television (ovos-tv-provider-public)
     "tv-public": tile("#006978",
         f'<rect x="84" y="176" width="344" height="236" rx="40" {W}/>',

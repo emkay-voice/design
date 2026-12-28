@@ -117,7 +117,7 @@ PROVIDER = """# Provider
 
 ## Without the control panel
 
-It is turned on in `~/.config/mycroft/skills/ovos-skill-tv.emkay-voice/settings.json`.
+It is turned on in `~/.config/mycroft/media_providers/tv.json`.
 
 First read [the terms](https://example.org/terms). Turning it on
 means you have read and accept them:
@@ -161,7 +161,7 @@ def tv(tmp_path):
     return tmp_path
 
 
-def test_a_provider_in_its_skills_file(tv):
+def test_a_provider_in_the_televisions_file(tv):
     assert settings.problems(tv) == []
     (tv / "README.md").write_text(PROVIDER.replace('"x": {', '"y": {'))
     assert settings.problems(tv) == ["the example doesn't go in under providers → x"]
