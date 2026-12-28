@@ -95,6 +95,7 @@ store. Taken so far:
 | `#7B5E2B` | routing judge |
 | `#37474F` | every data package (kept for them) |
 | `#A8551C` | taking sentences apart (ovos-sentence) |
+| `#4A148C` | people (ovos-people-plugin) |
 
 ## Brand logos
 
