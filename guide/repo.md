@@ -4,8 +4,17 @@
   `ovos-tts-plugin-…` and so on – one skill or plugin per repo. Emkay's own
   parts (emkay, design, dev, blocks, store …) have short names.
 - **Description**: one sentence, ending "Made for Emkay, works on any OpenVoiceOS" where true.
-- **Topics, right away** – without them Klondike can't find it:
-  `emkay`, `openvoiceos`, `ovos`, plus `ovos-skill` or `ovos-plugin`, plus a few about what it does.
+- **Topics, right away**: `emkay`, plus a few about what it is. Then ask: *can someone who runs
+  OpenVoiceOS without Emkay use this repo for something?*
+  - **Yes** – add `openvoiceos` and `ovos`, plus `ovos-skill` or `ovos-plugin` if it is one.
+    Klondike finds it by them. This is every skill, plugin, library and data package
+    (`ovos-teacher-data-…` too), OpenVoiceOS you can run (emkay, the bootable images), the tools
+    for making skills (blocks, code, dev), and what is about OpenVoiceOS (atlas, klondike,
+    nugget, ovos-guide).
+  - **No** – leave those two out, so Klondike doesn't list it. This is Emkay's own workings:
+    design, the websites, the manuals, media, builds and models made for Emkay, the hardware
+    ideas. A design document for a skill that isn't built leaves them out too, until there is
+    something to install.
 - **License**: Apache-2.0, everywhere (`LICENSE`, pyproject, `skill.json`, README).
 - **Discussions**: only in [emkay-voice/emkay](https://github.com/emkay-voice/emkay/discussions), not in each repo.
 - **Versions**: `0.1.0a1`, `0.1.0a2` … while it is alpha; the first non-alpha
