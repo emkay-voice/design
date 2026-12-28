@@ -373,6 +373,10 @@ ICONS = {
     "bus-names": tile("#A23B72",
         f'<g {W}><path d="M112 196 H384 M320 132 L384 196 L320 260"/>'
         '<path d="M400 316 H128 M192 252 L128 316 L192 380"/></g>'),
+    # somebody big and somebody small: who is talking (ovos-people-plugin)
+    "people": tile("#4A148C",
+        f'<g {W}><circle cx="192" cy="176" r="62"/><path d="M84 400 V372 A108 108 0 0 1 300 372 V400"/>'
+        '<circle cx="354" cy="236" r="44"/><path d="M356 324 A76 76 0 0 1 432 400"/></g>'),
     # an ear and a swearing speech bubble: overheard manners
     "overheard": tile("#E07B39",
         f'<g {W} transform="translate(60 70)">{EAR}</g>',
