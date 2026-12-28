@@ -397,6 +397,16 @@ ICONS = {
     "book": tile("#4F6D8F", open_book(118, 420, 30),
         f'<g {W.replace("26", "20")}><path d="M118 204 H214 M118 258 H214 M118 312 H190 '
         'M298 204 H394 M298 258 H394 M298 312 H370"/></g>'),
+    # a mixing bowl and a whisk: the everyday dishes and what goes in them (ovos-skill-kitchen-basics)
+    "kitchen-basics": tile("#C77700",
+        f'<g {W}><path d="M76 250 H436 Q430 420 306 424 H206 Q82 420 76 250 Z"/></g>',
+        f'<g {W.replace("26", "20")}><path d="M300 250 C236 206 262 128 330 122 C398 116 410 190 352 250 '
+        'M322 250 C296 200 312 150 330 122 C356 146 356 200 336 250 M330 122 L346 66"/></g>'),
+    # the same bowl, smaller, and a question mark (ovos-skill-cooking-practice)
+    "cooking-practice": tile("#C77700",
+        f'<g {W}><path d="M64 270 H316 Q312 400 226 404 H154 Q68 400 64 270 Z"/></g>',
+        f'<g {W.replace("26", "18")}><path d="M206 270 C156 234 176 170 230 166 C284 162 294 222 248 270 '
+        'M230 166 L242 104 M230 166 C214 200 214 236 226 270"/></g>', question(406, 316)),
     # a flask and a question mark
     "science-practice": tile("#27AE60",
         f'<g {W}><path d="M140 92 H260 M172 92 V200 L92 392 Q84 420 114 420 H286 Q316 420 308 392 L228 200 V92"/>'
