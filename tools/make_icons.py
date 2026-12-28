@@ -550,6 +550,13 @@ ICONS = {
         '<path d="M140 276 H252 M140 314 H252 M140 352 H252"/><circle cx="348" cy="314" r="44"/></g>',
         '<circle cx="256" cy="96" r="24" fill="#fff"/>'),
 
+    # the same radio with a play mark on the speaker: "play P1" (ovos-media-provider-radio)
+    "radio-stations": tile("#283593",
+        f'<g {W}><rect x="76" y="186" width="360" height="236" rx="40"/><path d="M150 186 L340 92"/>'
+        '<path d="M318 270 H372 M318 330 H372"/></g>',
+        '<circle cx="340" cy="92" r="16" fill="#fff"/>',
+        '<path d="M150 254 L252 304 L150 354 Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>'),
+
     # a question bubble and an answer bubble: teach the assistant answers (ovos-skill-fallback-learn)
     "learn": tile("#00695C",
         f'<g {W}><path d="M108 70 H300 Q340 70 340 110 V214 Q340 254 300 254 H186 L130 302 V254 H108 '
