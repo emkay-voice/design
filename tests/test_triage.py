@@ -1,7 +1,7 @@
 import os, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
-from triage import first_status, label_changes  # noqa: E402
+from triage import area, first_status, label_changes  # noqa: E402
 
 
 def test_a_new_issue_goes_under_new():
@@ -25,3 +25,13 @@ def test_nothing_changes_when_they_agree():
     assert label_changes("Later", {"later", "waiting"}) == (set(), set())
     assert label_changes("Waiting", {"next", "waiting"}) == (set(), set())
     assert label_changes("New", {"bug"}) == (set(), set())
+
+
+def test_the_area_comes_from_the_repo():
+    assert area("emkay") == area("ovos-gui-web") == "Emkay"
+    assert area("emkay-home-bootable") == area("ovos-home-plugin-homey") == "Emkay Home"
+    assert area("emkay-bootable") == "Devices"
+    assert area("ovos-skill-math-teacher") == area("ovos-teacher-core") == "Teachers"
+    assert area("ovos-skill-calendar") == "Skills"
+    assert area("ovos-PHAL-plugin-netpolicy") == "Plugins"
+    assert area("store") == area("atlas") == area("ovos-routing-judge") == "Tools and sites"

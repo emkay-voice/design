@@ -6,12 +6,13 @@
   label says (now, next, later) when it already has one.
 - The project decides: an issue's Status becomes its label, and the old one goes.
 - An issue that is open again after Done goes back to New.
+- An issue without an Area gets the one its repo belongs to.
 
 Needs `gh` with a token that may write the organisation's projects and the
 repos' issues (GH_TOKEN). It prints only numbers and never a repo or a title:
 the log is public, and some of the repos aren't.
 """
-import argparse, collections, json, subprocess, time
+import argparse, collections, json, re, subprocess, time
 
 ORG = "emkay-voice"
 PROJECT = 1
@@ -25,6 +26,21 @@ LABELS = {
     "later": ("cfd3d7", "Good, but no hurry"),
     "waiting": ("f9d0c4", "Waiting for an answer, a person or hardware"),
 }
+
+#: the project's Area: the first that matches the repo's name. Emkay, Emkay Home
+#: and Devices are the core, with the parts they can't do without (guide/issues.md)
+AREAS = [
+    ("Emkay", r"emkay|my|ovos-gui-web|ovos-phal-plugin-browser|ovos-PHAL-plugin-sync|ovos-xray"),
+    ("Emkay Home", r"emkay-home.*|ovos-PHAL-plugin-(home|peers)|ovos-home-plugin.*"),
+    ("Devices", r"emkay-(bootable|brick|capsule|reference)|ovos-PHAL-plugin-esphome"),
+    ("Teachers", r"ovos-teacher-.*|ovos-skill-.*-teacher"),
+    ("Skills", r"ovos-skill-.*"),
+    ("Plugins", r"ovos-.*-(plugin|provider)-.*|ha-ovos-integration"),
+]
+
+
+def area(repo):
+    return next((a for a, names in AREAS if re.fullmatch(names, repo)), "Tools and sites")
 
 
 def first_status(labels):
@@ -87,11 +103,13 @@ ISSUE = "id number state repository{name isArchived} labels(first:50){nodes{name
 
 def project():
     p = gql("""query($o:String!,$n:Int!){organization(login:$o){projectV2(number:$n){id
-      field(name:"Status"){... on ProjectV2SingleSelectField{id options{id name}}}}}}""",
+      field(name:"Status"){... on ProjectV2SingleSelectField{id options{id name}}}
+      area:field(name:"Area"){... on ProjectV2SingleSelectField{id options{id name}}}}}}""",
             o=ORG, n=PROJECT)["organization"]["projectV2"]
     items = pages("""query($o:String!,$n:Int!,$after:String){organization(login:$o){projectV2(number:$n){
       items(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{id
         fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}}
+        area:fieldValueByName(name:"Area"){... on ProjectV2ItemFieldSingleSelectValue{name}}
         content{... on Issue{%s}}}}}}}""" % ISSUE, ("organization", "projectV2", "items"), o=ORG, n=PROJECT)
     return p, [i for i in items if (i["content"] or {}).get("id")]
 
@@ -113,13 +131,12 @@ def main():
     dry = ap.parse_args().dry_run
     count = collections.Counter()
     p, items = project()
-    field, option = p["field"]["id"], {o["name"]: o["id"] for o in p["field"]["options"]}
 
-    def set_status(item, status):
+    def choose(item, field, name):
         if not dry:
             gql("""mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{
               projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}""",
-                p=p["id"], i=item, f=field, o=option[status])
+                p=p["id"], i=item, f=field["id"], o=next(o["id"] for o in field["options"] if o["name"] == name))
 
     work = []
     for i in items:
@@ -128,8 +145,11 @@ def main():
             continue
         if status in (None, "Done"):
             status = "New"
-            set_status(i["id"], status)
+            choose(i["id"], p["field"], status)
             count["back to New"] += 1
+        if not i["area"]:
+            choose(i["id"], p["area"], area(issue["repository"]["name"]))
+            count["given an area"] += 1
         work.append((issue, status))
     known = {i["content"]["id"] for i in items}
     for issue in open_issues():
@@ -139,7 +159,8 @@ def main():
         if not dry:
             item = gql("""mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){
               item{id}}}""", p=p["id"], c=issue["id"])["addProjectV2ItemById"]["item"]["id"]
-            set_status(item, status)
+            choose(item, p["field"], status)
+            choose(item, p["area"], area(issue["repository"]["name"]))
         count[f"added under {status}"] += 1
         work.append((issue, status))
     made = set()
