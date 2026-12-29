@@ -29,6 +29,9 @@ skill can move to OpenVoiceOS without being rebuilt.
 - `python tools/make_icons.py` – draws every icon in [icons/](icons) (SVG and 512 px PNG).
 - `python tools/make_expressions.py` – draws the emkay face in every expression, as one sheet
   ([faces/](faces)).
+- `python tools/family.py` – runs every repo's own tests with the newest release of
+  everything it builds on. Every night it keeps the issue "Family tests" up to date
+  with what fails.
 - `python tools/audit.py` – checks every emkay-voice skill and plugin against
   these pages and prints what is missing – also which of
   [Emkay's languages](languages.json) a repo's texts lack. It also runs every day as a

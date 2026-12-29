@@ -24,7 +24,10 @@
 - **Releases**: `.github/workflows/publish.yml` builds and tests every push to
   `main`; pushing a tag `vX.Y.Z` (matching the version) publishes to PyPI with
   trusted publishing. Andreas sets up each PyPI project's trusted publisher.
-- **Tests**: `pytest` in `tests/`, run by the same workflow.
+- **Tests**: `pytest` in `tests/`, run by the same workflow. A repo
+  with a `pytest` step there is also tested every night with the newest release of
+  what it builds on (`tools/family.py`). A method that is meant to replace one of
+  the base class's keeps its argument names; any other gets a name of its own.
 - **Golden utterances**: every skill has
   `test/end2end/golden_utterances_<lang>.jsonl` for every language it speaks –
   the sentences it must get when everything else is installed too, one row

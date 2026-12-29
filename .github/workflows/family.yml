@@ -1,0 +1,97 @@
+# Every night: run every repo's own tests with the newest release of everything it builds on, and keep one issue
+# ("Family tests") up to date with what fails. See tools/family.py.
+name: Family tests
+
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: ["tools/family.py", "tools/family_names/**", ".github/workflows/family.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: family-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.list.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The check itself
+        run: pip install -q pytest pyyaml && pytest -q tests/test_family.py
+      - id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shards=$(python tools/family.py list --shards 12)
+          echo "shards=$shards" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        repos: ${{ fromJSON(needs.list.outputs.shards) }}
+    name: test (${{ strategy.job-index }})
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          REPOS: ${{ matrix.repos }}
+        run: |
+          pip install -q pyyaml
+          python tools/family.py run $REPOS --out result-${{ strategy.job-index }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ strategy.job-index }}
+          path: result-*.json
+
+  report:
+    needs: [list, test]
+    if: always() && needs.list.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+      - name: Report
+        env:
+          SHARDS: ${{ needs.list.outputs.shards }}
+        run: |
+          python tools/family.py report results --expected "$(jq -r 'join(" ")' <<< "$SHARDS")" > report.md || true
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          cat report.md
+      - name: The issue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search '"Family tests" in:title' --json number --jq '.[0].number')
+          if grep -q "^All pass" report.md; then
+            [ -z "$n" ] || gh issue close "$n" --comment "All pass again."
+          elif [ -n "$n" ]; then
+            gh issue edit "$n" --body-file report.md
+          else
+            gh issue create --title "Family tests" --body-file report.md
+          fi
