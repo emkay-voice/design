@@ -9,7 +9,7 @@ all carry Emkay's face.
 
 | Family | Looks | Use it for |
 |---|---|---|
-| **Emkay** | black tile, white strokes (26 px), Emkay's face | things that are about Emkay itself: Guardian, the store, the house, the house’s buttons (ovos-skill-home-panel), peers, the house’s music (lender and peer provider), sync, the browser plugins, Hears/Speaks/Thinks, the terminal, the screen in a terminal (ovos-gui-tui), Emkay Brick, the media, the wake word, the speech models |
+| **Emkay** | black tile, white strokes (26 px), Emkay's face | things that are about Emkay itself: Guardian, the store, the house, the house’s buttons (ovos-skill-home-panel), peers, the house’s music (lender and peer provider), sync, the browser plugins, Hears/Speaks/Thinks, the terminal, the screen in a terminal (ovos-gui-tui), Emkay Brick, the profiles, the media, the wake word, the speech models |
 | **Tile** | a coloured tile, one white symbol, no face | skills and plugins meant for any OpenVoiceOS: calculator, geography, the calendar, the reading providers … |
 | **Teacher** | dark navy (`#1E2735`), coloured details | the teacher and music skills: exercise coach, dance, music, maths, reading, language, AI, code, rights, body, religion, tooth, health, science and space teacher, ovos-teacher-core, jam band, karaoke, MIDI |
 | **Data** | one grey tile (`#37474F`) and one drum for all, a white sign on it for what is inside | data packages – things to fetch, not skills: food, words, sentences, pictures, bricks. A new one needs only a new sign (`data()` in the tool) |
