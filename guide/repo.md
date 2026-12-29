@@ -65,10 +65,18 @@
 
   Take both away when it is used for real – or as soon as it is released as
   an alpha, since work that is out should be seen in the store. Instead the
-  README says it is an alpha under its first line, and a skill whose texts
-  still need reading through by people who know the field (children's
-  rights, the brain, religion, the body, kitchen safety) says *not reviewed*
-  everywhere an adult meets it: the README and so PyPI, the control panel in
-  every language, and the store's *not reviewed yet* label
-  (emkay-voice/store `data/categories.json` "notes", with its reason in every
-  language). Its workflow refuses a final release until it is reviewed.
+  README says it is an alpha under its first line.
+
+- **Texts nobody in the field has read**: a teacher, or another skill whose
+  texts ought to be read through by people who know the field, may have a real
+  release before they are. It then says *not reviewed by professionals* everywhere
+  an adult meets it:
+
+  - the README, right under the first lines, and so PyPI
+  - the end of `description` in `skill.json`, in every language, and so the store
+  - the control panel, in every language, when the subject is a sensitive one
+    (children's rights, the brain, religion, the body, health, kitchen safety),
+    and the store's *not reviewed yet* label (emkay-voice/store
+    `data/categories.json` "notes", with its reason in every language)
+
+  Take it away when the texts have been read.
