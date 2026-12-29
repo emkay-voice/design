@@ -184,6 +184,11 @@ ICONS = {
         f'<g {W}><path d="M116 186 H396 L374 436 Q372 452 356 452 H156 Q140 452 138 436 Z"/>'
         '<path d="M198 186 V150 a58 58 0 0 1 116 0 V186"/></g>',
         face(256, 276, 50, 30, 362, 44, 22)),
+    # two cards, the face on the front one: an Emkay for each occasion (profiles)
+    "profiles": emkay(
+        f'<path d="M176 96 H392 a32 32 0 0 1 32 32 V340" fill="none" stroke="{BLUE}" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>',
+        f'<rect x="88" y="164" width="264" height="260" rx="32" {W}/>',
+        face(220, 268, 52, 32, 340, 42, 22)),
     # a screen on a stand, the face on the screen: kiosk
     "kiosk": emkay(
         f'<g {W}><rect x="84" y="88" width="344" height="244" rx="30"/><path d="M256 332 V404 M172 424 H340"/></g>',
