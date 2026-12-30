@@ -19,6 +19,18 @@
 - **Discussions**: only in [emkay-voice/emkay](https://github.com/emkay-voice/emkay/discussions), not in each repo.
 - **Versions**: `0.1.0a1`, `0.1.0a2` … while it is alpha; the first non-alpha
   release is `0.1.0`. The version lives in `pyproject.toml` only.
+- **When a version goes up**: the same everywhere – skills, plugins, Emkay, Emkay
+  Home, Emkay Code and the images. What counts up by itself is the number at
+  the end, and it promises nothing: the `a5` in `0.2.0a5`, or Emkay's build
+  number. **The version itself (`0.1.0`, `0.1.1`, `0.2.0`) only goes up when
+  Andreas has agreed to it**, never because something was merged or built.
+  - `0.1.0` → `0.1.1`: something is repaired, and nothing else changes.
+  - `0.1.x` → `0.2.0`: something new, or something works differently.
+  - `1.0.0`: we stand by it, and don't change what others build on without saying so.
+  - Work on the next one is `0.1.1a1` or `0.2.0a1` and up. An alpha may be released
+    to PyPI when it is needed for a test.
+  - The websites (dev, Blocks, the store, My Emkay, Atlas, the manuals) have no
+    version: there is only one of each, and it is always the newest.
 - **Default branch**: `main`, in every repo – no `dev` or other long-lived
   branches; work goes in a branch and a PR to `main`.
 - **Releases**: `.github/workflows/publish.yml` builds and tests every push to
