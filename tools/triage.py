@@ -14,9 +14,11 @@ the log is public, and some of the repos aren't.
 """
 import argparse, collections, json, re, subprocess, time
 
+import out_loud
+
 ORG = "emkay-voice"
 PROJECT = 1
-#: their issues are ideas for articles, not work
+#: their issues are ideas for articles, not work (news has a board of its own: tools/out_loud.py)
 SKIP = {"news", "nugget"}
 PRIORITY = {"Now": "now", "Next": "next", "Later": "later"}
 #: name: (colour, description) – guide/issues.md
@@ -181,6 +183,7 @@ def main():
     waiting = sum(s == "New" for _, s in work)
     print(("Would do: " if dry else "") + (", ".join(f"{v} {k}" for k, v in count.items() if v) or "nothing to do"))
     print(f"{len(work)} open issues, {waiting} under New")
+    out_loud.sync(gh, gql, pages, dry)      # the paper's own board
 
 
 if __name__ == "__main__":

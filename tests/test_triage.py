@@ -35,3 +35,15 @@ def test_the_area_comes_from_the_repo():
     assert area("ovos-skill-calendar") == "Skills"
     assert area("ovos-PHAL-plugin-netpolicy") == "Plugins"
     assert area("store") == area("atlas") == area("ovos-routing-judge") == "Tools and sites"
+
+
+def test_where_a_story_belongs_on_the_papers_board():
+    from out_loud import column
+    card = {"status": "Ideas", "state": "OPEN", "reason": None, "milestone": None, "drafted": False}
+    assert column(card, 3) == "Ideas"
+    assert column({**card, "drafted": True}, 3) == "Drafted"
+    assert column({**card, "status": "Next issue", "drafted": True}, 3) == "Next issue"
+    assert column({**card, "status": "Next issue"}, 3, moved_up=True) == "This issue"
+    assert column({**card, "status": None, "milestone": "Issue 3"}, 3) == "This issue"      # the writer's own
+    assert column({**card, "status": "This issue", "state": "CLOSED", "reason": "COMPLETED"}, 3) == "Printed"
+    assert column({**card, "state": "CLOSED", "reason": "NOT_PLANNED"}, 3) is None

@@ -1,0 +1,102 @@
+"""Carry the board "Emkay Out Loud" over to the paper's repo, emkay-voice/news.
+
+The board decides what goes in the paper and in which order, but the paper's own
+workflows can't read a project. So the columns become milestones there:
+
+- This issue and Next issue are the milestones "Issue 7" and "Issue 8". The order
+  of the cards stands in the milestone's description: "Order: 12 7 15".
+- An idea with a text (the label "drafted") goes from Ideas to Drafted.
+- A new idea is added to the board, and one that is printed goes to Printed, where
+  the card still shows which issue it was in.
+- When an issue is printed its milestone is closed, and Next issue moves up.
+
+tools/triage.py runs it every hour. It prints only numbers, like the rest.
+"""
+import collections
+import re
+from datetime import datetime, timedelta
+
+ORG, REPO, PROJECT = "emkay-voice", "news", 2
+THIS, NEXT, DRAFTED, IDEAS, PRINTED = "This issue", "Next issue", "Drafted", "Ideas", "Printed"
+CONTENT = "id number state stateReason milestone{number title} labels(first:30){nodes{name}} repository{name}"
+
+
+def number(title):
+    m = re.fullmatch(r"Issue (\d+)", title or "")
+    return int(m[1]) if m else 0
+
+
+def column(card, now, moved_up=False):
+    """Where a card belongs. card: {status, state, reason, milestone, drafted}; now: the number of this issue. None: it leaves the board."""
+    if card["state"] == "CLOSED":
+        return None if card["reason"] == "NOT_PLANNED" else PRINTED
+    if moved_up and card["status"] == NEXT:
+        return THIS
+    if card["status"] in (THIS, NEXT):
+        return card["status"]
+    if not card["status"] and number(card["milestone"]) in (now, now + 1):
+        return THIS if number(card["milestone"]) == now else NEXT
+    return DRAFTED if card["drafted"] else IDEAS
+
+
+def sync(gh, gql, pages, dry=False):
+    count = collections.Counter()
+    repo = f"repos/{ORG}/{REPO}"
+    stones = {number(m["title"]): m for m in gh(f"{repo}/milestones?state=all&per_page=100") if number(m["title"])}
+    now = min((n for n, m in stones.items() if m["state"] == "open"), default=max(stones, default=0) + 1)
+    # what was Next issue the last time is the first open one now: the one before it has been printed
+    moved_up = (stones.get(now, {}).get("description") or "").startswith(NEXT)
+    p = gql("""query($o:String!,$n:Int!){organization(login:$o){projectV2(number:$n){id
+      field(name:"Status"){... on ProjectV2SingleSelectField{id options{id name}}}}}}""", o=ORG, n=PROJECT)["organization"]["projectV2"]
+    items = [i for i in pages("""query($o:String!,$n:Int!,$after:String){organization(login:$o){projectV2(number:$n){
+      items(first:100,after:$after,orderBy:{field:POSITION,direction:ASC}){pageInfo{hasNextPage endCursor} nodes{id isArchived
+        fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}} content{... on Issue{%s}}}}}}}""" % CONTENT,
+                              ("organization", "projectV2", "items"), o=ORG, n=PROJECT) if (i["content"] or {}).get("id") and not i["isArchived"]]
+    there = {i["content"]["id"] for i in items}
+    for issue in pages("""query($q:String!,$after:String){search(query:$q,type:ISSUE,first:100,after:$after){
+      pageInfo{hasNextPage endCursor} nodes{... on Issue{%s}}}}""" % CONTENT, ("search",), q=f"repo:{ORG}/{REPO} is:issue is:open label:idea"):
+        if issue.get("id") and issue["id"] not in there:
+            item = "" if dry else gql("mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}", p=p["id"], c=issue["id"])["addProjectV2ItemById"]["item"]["id"]
+            items.append({"id": item, "fieldValueByName": None, "content": issue})
+            count["new on the board"] += 1
+
+    order = {THIS: [], NEXT: []}
+    options = {o["name"]: o["id"] for o in p["field"]["options"]}
+    for i in items:
+        issue, was = i["content"], (i["fieldValueByName"] or {}).get("name")
+        goes = column({"status": was, "state": issue["state"], "reason": issue["stateReason"], "milestone": (issue["milestone"] or {}).get("title"),
+                       "drafted": "drafted" in {l["name"] for l in issue["labels"]["nodes"]}}, now, moved_up)
+        if goes is None:
+            count["taken off the board"] += 1
+            if not dry:
+                gql("mutation($p:ID!,$i:ID!){archiveProjectV2Item(input:{projectId:$p,itemId:$i}){clientMutationId}}", p=p["id"], i=i["id"])
+            continue
+        if goes != was:
+            count["cards moved"] += 1
+            if not dry:
+                gql("""mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,
+                  value:{singleSelectOptionId:$o}}){clientMutationId}}""", p=p["id"], i=i["id"], f=p["field"]["id"], o=options[goes])
+        if goes in order:
+            order[goes].append(issue)
+
+    for name, n in ((THIS, now), (NEXT, now + 1)):
+        says = f"{name}. Order: {' '.join(str(i['number']) for i in order[name]) or 'nothing chosen yet'}"
+        if n not in stones:
+            before = stones.get(n - 1, {}).get("due_on")
+            due = {"due_on": (datetime.fromisoformat(before.replace("Z", "+00:00")) + timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")} if before else {}
+            count["milestones made"] += 1
+            stones[n] = {"number": 0} if dry else gh(f"{repo}/milestones", "--input", "-", body={"title": f"Issue {n}", "description": says, **due})
+        elif stones[n].get("description") != says:
+            count["orders written"] += 1
+            if not dry:
+                gh("-X", "PATCH", f"{repo}/milestones/{stones[n]['number']}", "--input", "-", body={"description": says})
+    for i in items:
+        issue = i["content"]
+        if issue["state"] == "CLOSED":
+            continue
+        want = next((n for name, n in ((THIS, now), (NEXT, now + 1)) if issue in order[name]), 0)
+        if number((issue["milestone"] or {}).get("title")) != want or (issue["milestone"] and not want):
+            count["milestones set"] += 1
+            if not dry:
+                gh("-X", "PATCH", f"{repo}/issues/{issue['number']}", "--input", "-", body={"milestone": stones[want]["number"] if want else None})
+    print("Emkay Out Loud: " + ("would do: " if dry else "") + (", ".join(f"{v} {k}" for k, v in count.items() if v) or "nothing to do"))
