@@ -10,7 +10,7 @@ workflows can't read a project. So the columns become milestones there:
   the card still shows which issue it was in.
 - When an issue is printed its milestone is closed, and Next issue moves up.
 
-tools/triage.py runs it every hour. It prints only numbers, like the rest.
+Runs every ten minutes, and with tools/triage.py. It prints only numbers, like the rest.
 """
 import collections
 import re
@@ -100,3 +100,8 @@ def sync(gh, gql, pages, dry=False):
             if not dry:
                 gh("-X", "PATCH", f"{repo}/issues/{issue['number']}", "--input", "-", body={"milestone": stones[want]["number"] if want else None})
     print("Emkay Out Loud: " + ("would do: " if dry else "") + (", ".join(f"{v} {k}" for k, v in count.items() if v) or "nothing to do"))
+
+
+if __name__ == "__main__":
+    import triage
+    sync(triage.gh, triage.gql, triage.pages)
