@@ -1,0 +1,25 @@
+# Every ten minutes: the board "Emkay Out Loud" is carried over to the paper's
+# milestones in emkay-voice/news (tools/out_loud.py), so its pages follow it.
+name: Emkay Out Loud's board
+
+on:
+  schedule:
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: out-loud-board
+
+jobs:
+  board:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/out_loud.py | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ secrets.TRIAGE_TOKEN }}
