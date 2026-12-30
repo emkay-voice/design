@@ -47,3 +47,6 @@ def test_where_a_story_belongs_on_the_papers_board():
     assert column({**card, "status": None, "milestone": "Issue 3"}, 3) == "This issue"      # the writer's own
     assert column({**card, "status": "This issue", "state": "CLOSED", "reason": "COMPLETED"}, 3) == "Printed"
     assert column({**card, "state": "CLOSED", "reason": "NOT_PLANNED"}, 3) is None
+    assert column({**card, "status": None, "proof": True}, 3) == "Proof"
+    assert column({**card, "status": "This issue", "proof": True}, 3) == "Proof"        # it is no story
+    assert column({**card, "status": "Proof", "proof": True, "state": "CLOSED", "reason": "COMPLETED"}, 3) is None
