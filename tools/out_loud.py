@@ -8,6 +8,8 @@ workflows can't read a project. So the columns become milestones there:
 - An idea with a text (the label "drafted") goes from Ideas to Drafted.
 - A new idea is added to the board, and one that is printed goes to Printed, where
   the card still shows which issue it was in.
+- The issue "Proof: issue-7", where the paper is translated and printed, stands in
+  Proof until it is closed. It is no story, so it gets no milestone.
 - When an issue is printed its milestone is closed, and Next issue moves up.
 
 Runs every ten minutes (.github/workflows/out-loud-board.yml). It prints only numbers: the log is public.
@@ -17,7 +19,7 @@ import re
 from datetime import datetime, timedelta
 
 ORG, REPO, PROJECT = "emkay-voice", "news", 2
-THIS, NEXT, DRAFTED, IDEAS, PRINTED = "This issue", "Next issue", "Drafted", "Ideas", "Printed"
+PROOF, THIS, NEXT, DRAFTED, IDEAS, PRINTED = "Proof", "This issue", "Next issue", "Drafted", "Ideas", "Printed"
 CONTENT = "id number state stateReason milestone{number title} labels(first:30){nodes{name}} repository{name}"
 
 
@@ -27,7 +29,9 @@ def number(title):
 
 
 def column(card, now, moved_up=False):
-    """Where a card belongs. card: {status, state, reason, milestone, drafted}; now: the number of this issue. None: it leaves the board."""
+    """Where a card belongs. card: {status, state, reason, milestone, drafted, proof}; now: the number of this issue. None: it leaves the board."""
+    if card.get("proof"):
+        return None if card["state"] == "CLOSED" else PROOF
     if card["state"] == "CLOSED":
         return None if card["reason"] == "NOT_PLANNED" else PRINTED
     if moved_up and card["status"] == NEXT:
@@ -54,7 +58,7 @@ def sync(gh, gql, pages, dry=False):
                               ("organization", "projectV2", "items"), o=ORG, n=PROJECT) if (i["content"] or {}).get("id") and not i["isArchived"]]
     there = {i["content"]["id"] for i in items}
     for issue in pages("""query($q:String!,$after:String){search(query:$q,type:ISSUE,first:100,after:$after){
-      pageInfo{hasNextPage endCursor} nodes{... on Issue{%s}}}}""" % CONTENT, ("search",), q=f"repo:{ORG}/{REPO} is:issue is:open label:idea"):
+      pageInfo{hasNextPage endCursor} nodes{... on Issue{%s}}}}""" % CONTENT, ("search",), q=f"repo:{ORG}/{REPO} is:issue is:open label:idea,proof"):
         if issue.get("id") and issue["id"] not in there:
             item = "" if dry else gql("mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}", p=p["id"], c=issue["id"])["addProjectV2ItemById"]["item"]["id"]
             items.append({"id": item, "fieldValueByName": None, "content": issue})
@@ -65,7 +69,10 @@ def sync(gh, gql, pages, dry=False):
     for i in items:
         issue, was = i["content"], (i["fieldValueByName"] or {}).get("name")
         goes = column({"status": was, "state": issue["state"], "reason": issue["stateReason"], "milestone": (issue["milestone"] or {}).get("title"),
-                       "drafted": "drafted" in {l["name"] for l in issue["labels"]["nodes"]}}, now, moved_up)
+                       "drafted": "drafted" in {l["name"] for l in issue["labels"]["nodes"]},
+                       "proof": "proof" in {l["name"] for l in issue["labels"]["nodes"]}}, now, moved_up)
+        if goes == PROOF and PROOF not in options:
+            continue
         if goes is None:
             count["taken off the board"] += 1
             if not dry:
@@ -92,7 +99,7 @@ def sync(gh, gql, pages, dry=False):
                 gh("-X", "PATCH", f"{repo}/milestones/{stones[n]['number']}", "--input", "-", body={"description": says})
     for i in items:
         issue = i["content"]
-        if issue["state"] == "CLOSED":
+        if issue["state"] == "CLOSED" or "proof" in {l["name"] for l in issue["labels"]["nodes"]}:
             continue
         want = next((n for name, n in ((THIS, now), (NEXT, now + 1)) if issue in order[name]), 0)
         if number((issue["milestone"] or {}).get("title")) != want or (issue["milestone"] and not want):
