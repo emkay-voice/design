@@ -10,7 +10,7 @@ workflows can't read a project. So the columns become milestones there:
   the card still shows which issue it was in.
 - When an issue is printed its milestone is closed, and Next issue moves up.
 
-Runs every ten minutes, and with tools/triage.py. It prints only numbers, like the rest.
+Runs every ten minutes (.github/workflows/out-loud-board.yml). It prints only numbers: the log is public.
 """
 import collections
 import re
