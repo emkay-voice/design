@@ -98,7 +98,7 @@ def pages(query, path, **variables):
         after = part["pageInfo"]["endCursor"]
 
 
-ISSUE = "id number state repository{name isArchived} labels(first:50){nodes{name}}"
+ISSUE = "id number state repository{name isArchived owner{login}} labels(first:50){nodes{name}}"
 
 
 def project():
@@ -121,6 +121,12 @@ def open_issues():
     return [i for i in found if i.get("id") and i["repository"]["name"] not in SKIP]
 
 
+def ours(issue):
+    """The board may hold issues from repos outside the organisation (andlo's own):
+    they are left alone, as the script may neither label them nor guess an area."""
+    return issue["repository"]["owner"]["login"].lower() == ORG.lower()
+
+
 def names(issue):
     return {l["name"] for l in issue["labels"]["nodes"]}
 
@@ -138,9 +144,12 @@ def main():
               projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}""",
                 p=p["id"], i=item, f=field["id"], o=next(o["id"] for o in field["options"] if o["name"] == name))
 
-    work = []
+    work, outside = [], 0
     for i in items:
         issue, status = i["content"], (i["fieldValueByName"] or {}).get("name")
+        if not ours(issue):
+            outside += 1
+            continue
         if issue["state"] != "OPEN" or issue["repository"]["isArchived"]:
             continue
         if status in (None, "Done"):
@@ -180,7 +189,8 @@ def main():
             gh("-X", "DELETE", f"{repo}/issues/{issue['number']}/labels/{l}", ok=("HTTP 404",))
     waiting = sum(s == "New" for _, s in work)
     print(("Would do: " if dry else "") + (", ".join(f"{v} {k}" for k, v in count.items() if v) or "nothing to do"))
-    print(f"{len(work)} open issues, {waiting} under New")
+    print(f"{len(work)} open issues, {waiting} under New"
+          + (f", {outside} from outside {ORG} left alone" if outside else ""))
 
 
 if __name__ == "__main__":

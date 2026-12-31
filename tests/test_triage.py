@@ -1,5 +1,7 @@
 import os, sys
 
+import pytest
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
 from triage import area, first_status, label_changes  # noqa: E402
 
@@ -50,3 +52,27 @@ def test_where_a_story_belongs_on_the_papers_board():
     assert column({**card, "status": None, "proof": True}, 3) == "Proof"
     assert column({**card, "status": "This issue", "proof": True}, 3) == "Proof"        # it is no story
     assert column({**card, "status": "Proof", "proof": True, "state": "CLOSED", "reason": "COMPLETED"}, 3) is None
+
+
+def issue(owner, repo="common-reading", labels=()):
+    return {"id": f"{owner}/{repo}", "number": 61, "state": "OPEN",
+            "repository": {"name": repo, "isArchived": False, "owner": {"login": owner}},
+            "labels": {"nodes": [{"name": l} for l in labels]}}
+
+
+def test_issues_outside_emkay_voice_are_left_alone(monkeypatch, capsys):
+    import triage
+    p = {"id": "P", "field": {"id": "F", "options": []}, "area": {"id": "A", "options": []}}
+    items = [{"id": "1", "fieldValueByName": None, "area": None, "content": issue("andlo", labels=["next"])},
+             {"id": "2", "fieldValueByName": {"name": "Now"}, "area": None, "content": issue("emkay-voice", "emkay")}]
+    monkeypatch.setattr(triage, "project", lambda: (p, items))
+    monkeypatch.setattr(triage, "open_issues", lambda: [])
+    monkeypatch.setattr(triage, "gql", lambda *a, **k: pytest.fail("no writes in a dry run"))
+    monkeypatch.setattr(sys, "argv", ["triage.py", "--dry-run"])
+    assert triage.ours(issue("emkay-voice")) and triage.ours(issue("Emkay-Voice"))
+    assert not triage.ours(issue("andlo"))
+    triage.main()
+    out = capsys.readouterr().out
+    assert "back to New" not in out              # only andlo's issue had no Status
+    assert "1 given an area" in out              # emkay-voice's did; andlo's didn't
+    assert "1 open issues" in out and "1 from outside emkay-voice left alone" in out
