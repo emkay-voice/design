@@ -3,7 +3,7 @@ import os, sys
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
-from triage import area, first_status, label_changes  # noqa: E402
+from triage import area, first_status, label_changes, pull_status  # noqa: E402
 
 
 def test_a_new_issue_goes_under_new():
@@ -37,7 +37,7 @@ def test_the_area_comes_from_the_repo():
     assert area("ovos-skill-calendar") == "Skills"
     assert area("ovos-PHAL-plugin-netpolicy") == "Plugins"
     assert area("ovos-network-log") == area("channel-watch") == "Plugins"
-    assert area("ovos-skill-emkay-out-loud") == "Out Loud"
+    assert area("ovos-skill-emkay-out-loud") == area("news") == "Out Loud"
     assert area("ovos-people-plugin") == area("ovos-skill-home-panel") == area("ha-ovos-integration") == "Emkay Home"
     assert area("ovos-skill-home-example") == "Skills"
     assert area("code") == area("terminal") == "Emkay Dev"
@@ -60,6 +60,37 @@ def test_where_a_story_belongs_on_the_papers_board():
     assert column({**card, "status": "Proof", "proof": True, "state": "CLOSED", "reason": "COMPLETED"}, 3) is None
 
 
+def pull(login="somebody", kind="User", issues=0, id="PR"):
+    return {"id": id, "repository": {"name": "code"}, "author": login and {"login": login, "__typename": kind},
+            "closingIssuesReferences": {"totalCount": issues}}
+
+
+def test_only_somebody_elses_pull_request_without_an_issue_is_new():
+    assert pull_status(pull()) == pull_status(pull(None)) == "New"
+    assert pull_status(pull(issues=1)) is None
+    assert pull_status(pull("andlo")) is None
+    assert pull_status(pull("ovos-localize", "Bot")) is None
+
+
+def test_pull_requests_come_on_the_board_once(monkeypatch, capsys):
+    import triage
+    def item(p, status):
+        return {"id": p["id"], "fieldValueByName": status and {"name": status}, "area": {"name": "Emkay Dev"},
+                "content": {**p, "__typename": "PullRequest"}}
+    p = {"id": "P", "field": {"id": "F", "options": []}, "area": {"id": "A", "options": []}}
+    seen, again, mine = pull(id="1"), pull(id="2"), pull("andlo", id="3")
+    monkeypatch.setattr(triage, "project", lambda: (p, [item(seen, "Later"), item(again, "Done"), item(mine, None)]))
+    monkeypatch.setattr(triage, "open_issues", lambda: [])
+    monkeypatch.setattr(triage, "open_pulls", lambda: [seen, again, mine, pull(id="4"), pull("andlo", id="5")])
+    monkeypatch.setattr(triage, "gql", lambda *a, **k: pytest.fail("no writes in a dry run"))
+    monkeypatch.setattr(sys, "argv", ["triage.py", "--dry-run"])
+    triage.main()
+    out = capsys.readouterr().out
+    assert "1 pull requests to New" in out and "1 pull requests added under New" in out
+    assert "1 pull requests added," in out or "1 pull requests added\n" in out
+    assert "0 open issues" in out
+
+
 def issue(owner, repo="common-reading", labels=()):
     return {"id": f"{owner}/{repo}", "number": 61, "state": "OPEN",
             "repository": {"name": repo, "isArchived": False, "owner": {"login": owner}},
@@ -73,6 +104,7 @@ def test_issues_outside_emkay_voice_are_left_alone(monkeypatch, capsys):
              {"id": "2", "fieldValueByName": {"name": "Now"}, "area": None, "content": issue("emkay-voice", "emkay")}]
     monkeypatch.setattr(triage, "project", lambda: (p, items))
     monkeypatch.setattr(triage, "open_issues", lambda: [])
+    monkeypatch.setattr(triage, "open_pulls", lambda: [])
     monkeypatch.setattr(triage, "gql", lambda *a, **k: pytest.fail("no writes in a dry run"))
     monkeypatch.setattr(sys, "argv", ["triage.py", "--dry-run"])
     assert triage.ours(issue("emkay-voice")) and triage.ours(issue("Emkay-Voice"))

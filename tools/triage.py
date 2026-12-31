@@ -7,6 +7,9 @@
 - The project decides: an issue's Status becomes its label, and the old one goes.
 - An issue that is open again after Done goes back to New.
 - An issue without an Area gets the one its repo belongs to.
+- An open pull request is added too, with an Area, for the tab Pull requests.
+  Only one from somebody else that no issue covers goes under New: the rest get no
+  Status, and stay off the board. A pull request's labels are left alone.
 
 Needs `gh` with a token that may write the organisation's projects and the
 repos' issues (GH_TOKEN). It prints only numbers and never a repo or a title:
@@ -18,6 +21,8 @@ ORG = "emkay-voice"
 PROJECT = 1
 #: their issues are ideas for articles, not work (news has a board of its own: tools/out_loud.py)
 SKIP = {"news", "nugget"}
+#: whose pull requests aren't news
+OURS = {"andlo"}
 PRIORITY = {"Now": "now", "Next": "next", "Later": "later"}
 #: name: (colour, description) – guide/issues.md
 LABELS = {
@@ -30,7 +35,7 @@ LABELS = {
 #: the project's Area: the first that matches the repo's name. Emkay, Emkay Home
 #: and Devices are the core, with the parts they can't do without (guide/issues.md)
 AREAS = [
-    ("Out Loud", r"ovos-skill-emkay-out-loud"),
+    ("Out Loud", r"ovos-skill-emkay-out-loud|news"),
     ("Emkay", r"emkay|my|ovos-gui-web|ovos-phal-plugin-browser|ovos-PHAL-plugin-sync|ovos-xray"),
     ("Emkay Home", r"emkay-home.*|ovos-PHAL-plugin-(home|peers)|ovos-home-plugin.*"
                    r"|ovos-skill-(home|home-panel|when)|ovos-people-plugin|ha-ovos-integration"),
@@ -38,7 +43,7 @@ AREAS = [
     ("Teachers", r"ovos-teacher-.*|ovos-skill-.*-teacher"),
     ("Skills", r"ovos-skill-.*"),
     ("Emkay Dev", r"blocks|code|dev|terminal"),
-    ("Klondike and Atlas", r"klondike|atlas|books|ovos-(guide|prospector|routing-judge)"),
+    ("Klondike and Atlas", r"klondike|atlas|books|nugget|ovos-(guide|prospector|routing-judge)"),
     ("Plugins", r"ovos-.*|channel-watch"),
 ]
 
@@ -52,6 +57,16 @@ def first_status(labels):
     if "waiting" in labels and "later" not in labels:
         return "Waiting"
     return next((s for s, l in PRIORITY.items() if l in labels), "New")
+
+
+def pull_status(pull):
+    """New for a pull request somebody else waits for an answer on, None for the
+    rest: our own, a bot's (what tools/localize.py leaves gets an issue), and one
+    whose issue is on the board."""
+    who = pull["author"] or {}  # nobody: the account is gone
+    if who.get("login") in OURS or who.get("__typename") == "Bot":
+        return None
+    return None if pull["closingIssuesReferences"]["totalCount"] else "New"
 
 
 def label_changes(status, labels):
@@ -103,6 +118,8 @@ def pages(query, path, **variables):
 
 
 ISSUE = "id number state repository{name isArchived owner{login}} labels(first:50){nodes{name}}"
+PULL = ("id state repository{name isArchived owner{login}} author{login __typename} "
+        "closingIssuesReferences(first:1){totalCount}")
 
 
 def project():
@@ -114,7 +131,7 @@ def project():
       items(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{id
         fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}}
         area:fieldValueByName(name:"Area"){... on ProjectV2ItemFieldSingleSelectValue{name}}
-        content{... on Issue{%s}}}}}}}""" % ISSUE, ("organization", "projectV2", "items"), o=ORG, n=PROJECT)
+        content{__typename ... on Issue{%s} ... on PullRequest{%s}}}}}}}""" % (ISSUE, PULL), ("organization", "projectV2", "items"), o=ORG, n=PROJECT)
     return p, [i for i in items if (i["content"] or {}).get("id")]
 
 
@@ -123,6 +140,13 @@ def open_issues():
       pageInfo{hasNextPage endCursor} nodes{... on Issue{%s}}}}""" % ISSUE, ("search",),
                   q=f"org:{ORG} is:issue is:open archived:false")
     return [i for i in found if i.get("id") and i["repository"]["name"] not in SKIP]
+
+
+def open_pulls():
+    found = pages("""query($q:String!,$after:String){search(query:$q,type:ISSUE,first:100,after:$after){
+      pageInfo{hasNextPage endCursor} nodes{... on PullRequest{%s}}}}""" % PULL, ("search",),
+                  q=f"org:{ORG} is:pr is:open archived:false")
+    return [p for p in found if p.get("id")]
 
 
 def ours(issue):
@@ -148,6 +172,30 @@ def main():
               projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}""",
                 p=p["id"], i=item, f=field["id"], o=next(o["id"] for o in field["options"] if o["name"] == name))
 
+    def add(content, status, where):
+        if not dry:
+            item = gql("""mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){
+              item{id}}}""", p=p["id"], c=content["id"])["addProjectV2ItemById"]["item"]["id"]
+            if status:
+                choose(item, p["field"], status)
+            choose(item, p["area"], where)
+
+    known = {i["content"]["id"] for i in items}
+    there = {i["content"]["id"]: i for i in items if i["content"].get("__typename") == "PullRequest"}
+    items = [i for i in items if i["content"]["id"] not in there]
+    for pull in open_pulls():
+        status, where = pull_status(pull), area(pull["repository"]["name"])
+        i = there.get(pull["id"])
+        if not i:
+            add(pull, status, where)
+            count["pull requests added" + (f" under {status}" if status else "")] += 1
+            continue
+        if status and (i["fieldValueByName"] or {}).get("name") in (None, "Done"):
+            choose(i["id"], p["field"], status)
+            count["pull requests to New"] += 1
+        if not i["area"]:
+            choose(i["id"], p["area"], where)
+
     work, outside = [], 0
     for i in items:
         issue, status = i["content"], (i["fieldValueByName"] or {}).get("name")
@@ -164,26 +212,21 @@ def main():
             choose(i["id"], p["area"], area(issue["repository"]["name"]))
             count["given an area"] += 1
         work.append((issue, status))
-    known = {i["content"]["id"] for i in items}
     for issue in open_issues():
         if issue["id"] in known:
             continue
         status = first_status(names(issue))
-        if not dry:
-            item = gql("""mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){
-              item{id}}}""", p=p["id"], c=issue["id"])["addProjectV2ItemById"]["item"]["id"]
-            choose(item, p["field"], status)
-            choose(item, p["area"], area(issue["repository"]["name"]))
+        add(issue, status, area(issue["repository"]["name"]))
         count[f"added under {status}"] += 1
         work.append((issue, status))
     made = set()
     for issue, status in work:
         repo = f"repos/{ORG}/{issue['repository']['name']}"
-        add, drop = label_changes(status, names(issue))
-        count["labels changed"] += bool(add or drop)
+        new, drop = label_changes(status, names(issue))
+        count["labels changed"] += bool(new or drop)
         if dry:
             continue
-        for l in add:
+        for l in new:
             if (repo, l) not in made:
                 gh(f"{repo}/labels", "--input", "-", ok=("already_exists",),
                    body={"name": l, "color": LABELS[l][0], "description": LABELS[l][1]})
