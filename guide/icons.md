@@ -78,6 +78,7 @@ store. Taken so far:
 | `#2F6F4F` | network scanner (skill and plugin) |
 | `#546E7A` | patient listening (the library) |
 | `#F25C54` | knock knock (jokes) |
+| `#FF7043` | funny faces |
 | `#B5651D` | the Molbo stories |
 | `#355C7D` | when (plans for later and when something happens) |
 | `#A23B72` | bus names (ovos-bus-names) |
