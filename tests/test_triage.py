@@ -36,7 +36,13 @@ def test_the_area_comes_from_the_repo():
     assert area("ovos-skill-math-teacher") == area("ovos-teacher-core") == "Teachers"
     assert area("ovos-skill-calendar") == "Skills"
     assert area("ovos-PHAL-plugin-netpolicy") == "Plugins"
-    assert area("store") == area("atlas") == area("ovos-routing-judge") == "Tools and sites"
+    assert area("ovos-network-log") == area("channel-watch") == "Plugins"
+    assert area("ovos-skill-emkay-out-loud") == "Out Loud"
+    assert area("ovos-people-plugin") == area("ovos-skill-home-panel") == area("ha-ovos-integration") == "Emkay Home"
+    assert area("ovos-skill-home-example") == "Skills"
+    assert area("code") == area("terminal") == "Emkay Dev"
+    assert area("atlas") == area("ovos-routing-judge") == "Klondike and Atlas"
+    assert area("store") == area("design") == "Tools and sites"
 
 
 def test_where_a_story_belongs_on_the_papers_board():
