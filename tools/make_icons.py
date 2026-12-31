@@ -449,6 +449,12 @@ ICONS = {
         '<circle cx="226" cy="214" r="34" fill="none" stroke="#fff" stroke-width="18"/>'
         '<circle cx="226" cy="182" r="12" fill="#fff"/><circle cx="296" cy="290" r="16" fill="#fff"/>'),
 
+    # a face pulling a face: one eye winks, the tongue is out (ovos-skill-funny-faces)
+    "funny-faces": tile("#FF7043",
+        f'<g {W}><circle cx="180" cy="208" r="40"/><path d="M290 214 Q332 170 374 214"/>'
+        '<path d="M138 300 Q256 400 374 300"/></g>',
+        '<path d="M224 344 V384 A32 32 0 0 0 288 384 V344 Z" fill="#fff"/>'),
+
     # two notes, one of them a heart: "play some music" plays what you like (ovos-skill-my-music)
     "my-music": tile("#AD1457",
         f'<g {W}><path d="M200 364 V146 L396 104 V300"/><circle cx="158" cy="364" r="42"/></g>',
