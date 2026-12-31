@@ -30,12 +30,16 @@ LABELS = {
 #: the project's Area: the first that matches the repo's name. Emkay, Emkay Home
 #: and Devices are the core, with the parts they can't do without (guide/issues.md)
 AREAS = [
+    ("Out Loud", r"ovos-skill-emkay-out-loud"),
     ("Emkay", r"emkay|my|ovos-gui-web|ovos-phal-plugin-browser|ovos-PHAL-plugin-sync|ovos-xray"),
-    ("Emkay Home", r"emkay-home.*|ovos-PHAL-plugin-(home|peers)|ovos-home-plugin.*"),
+    ("Emkay Home", r"emkay-home.*|ovos-PHAL-plugin-(home|peers)|ovos-home-plugin.*"
+                   r"|ovos-skill-(home|home-panel|when)|ovos-people-plugin|ha-ovos-integration"),
     ("Devices", r"emkay-(bootable|brick|capsule|reference)|ovos-PHAL-plugin-esphome"),
     ("Teachers", r"ovos-teacher-.*|ovos-skill-.*-teacher"),
     ("Skills", r"ovos-skill-.*"),
-    ("Plugins", r"ovos-.*-(plugin|provider)-.*|ha-ovos-integration"),
+    ("Emkay Dev", r"blocks|code|dev|terminal"),
+    ("Klondike and Atlas", r"klondike|atlas|books|ovos-(guide|prospector|routing-judge)"),
+    ("Plugins", r"ovos-.*|channel-watch"),
 ]
 
 

@@ -22,12 +22,17 @@ in every repo. All of them are in one project, *Emkay overview*.
 | Area | |
 |---|---|
 | Emkay | Emkay itself, its screen, My Emkay, and the plugins it is built on |
-| Emkay Home | The house, its images, and the home with its brands |
+| Emkay Home | The house, its images, the home with its brands, the people in it, and Home Assistant |
 | Devices | emkay-bootable and the hardware: Brick, Capsule, the reference |
 | Teachers | The teachers, their library and their data |
 | Skills | All other skills |
-| Plugins | Plugins and integrations that stand on their own |
-| Tools and sites | Emkay Dev, Emkay Code, the store, Klondike, OVOS Atlas, this repo … |
+| Plugins | Plugins and libraries that stand on their own |
+| Out Loud | The skill that reads the paper, and what the paper is made with. The stories have their own board |
+| Emkay Dev | Emkay Dev, Emkay Code, Emkay Blocks and Emkay Terminal |
+| Klondike and Atlas | The maps of OpenVoiceOS and the books: Klondike, OVOS Atlas, the prospector, the routing judge, the guides |
+| Tools and sites | The rest: the store, the manuals, emkay.ai, this repo … |
+
+The tab *Areas* shows them one by one.
 
 The first three are the **core**. When two things matter equally, the core comes first.
 
