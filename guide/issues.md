@@ -41,3 +41,11 @@ The first three are the **core**. When two things matter equally, the core comes
 - **A new issue** comes into the project under New by itself. When it is
   created with one of the labels, it goes straight to the right place.
 - `news` and `nugget` are left out: their issues are ideas for articles.
+
+**Pull requests** are all in the tab *Pull requests*, also those without an issue.
+
+- One from somebody else that no issue covers comes in under New, so nobody waits
+  for an answer without us knowing. Write "Closes #12" in it, and the issue covers it.
+- My own have no Status and stay off the board: the tab is enough.
+- OVOS Localize's are [merged by themselves](languages.md#translations-from-ovos-localize).
+  Those that can't be are listed in the issue "Translations to look at", which comes in under New.
