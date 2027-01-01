@@ -1,4 +1,6 @@
-"""Carry the board "Emkay Out Loud" over to the paper's repo, emkay-voice/news.
+"""Carry a paper's board over to the paper's repo: "Emkay Out Loud" to emkay-voice/news, "OVOS Klondike Nugget" to emkay-voice/nugget.
+
+    python3 tools/out_loud.py [news|nugget] [--dry]     news when no paper is named; --dry changes nothing and says what it would do
 
 The board decides what goes in the paper and in which order, but the paper's own
 workflows can't read a project. So the columns become milestones there:
@@ -12,13 +14,24 @@ workflows can't read a project. So the columns become milestones there:
   Proof until it is closed. It is no story, so it gets no milestone.
 - When an issue is printed its milestone is closed, and Next issue moves up.
 
-Runs every ten minutes (.github/workflows/out-loud-board.yml). It prints only numbers: the log is public.
+Both papers work the same way. What differs is in PAPERS: which issues come on the board, what counts as a text,
+whether a new issue is due two weeks after the one before, and which number the first issue has when there is no
+milestone yet. The Nugget's signed pieces (the label "submission") get a card too; they are printed as they were sent,
+so they still need "approved" as well.
+
+Out Loud's runs every ten minutes (.github/workflows/out-loud-board.yml), the Nugget's from its own repo. It prints only numbers: the log is public.
 """
 import collections
 import re
+import sys
 from datetime import datetime, timedelta
 
-ORG, REPO, PROJECT = "emkay-voice", "news", 2
+ORG = "emkay-voice"
+PAPERS = {
+    "news": {"name": "Emkay Out Loud", "repo": "news", "project": 2, "cards": "idea,proof", "texts": ("drafted",), "days": 14, "first": 1},
+    # no fixed day: the paper comes when there is enough to tell; issues 1 to 3 were printed before the board
+    "nugget": {"name": "OVOS Klondike Nugget", "repo": "nugget", "project": 3, "cards": "idea,tip,submission,proof", "texts": ("drafted", "submission"), "days": 0, "first": 4},
+}
 PROOF, THIS, NEXT, DRAFTED, IDEAS, PRINTED = "Proof", "This issue", "Next issue", "Drafted", "Ideas", "Printed"
 CONTENT = "id number state stateReason milestone{number title} labels(first:30){nodes{name}} repository{name}"
 
@@ -43,11 +56,12 @@ def column(card, now, moved_up=False):
     return DRAFTED if card["drafted"] else IDEAS
 
 
-def sync(gh, gql, pages, dry=False):
-    count = collections.Counter()
+def sync(gh, gql, pages, dry=False, paper="news"):
+    count, own = collections.Counter(), PAPERS[paper]
+    REPO, PROJECT = own["repo"], own["project"]
     repo = f"repos/{ORG}/{REPO}"
     stones = {number(m["title"]): m for m in gh(f"{repo}/milestones?state=all&per_page=100") if number(m["title"])}
-    now = min((n for n, m in stones.items() if m["state"] == "open"), default=max(stones, default=0) + 1)
+    now = min((n for n, m in stones.items() if m["state"] == "open"), default=max(stones, default=own["first"] - 1) + 1)
     # what was Next issue the last time is the first open one now: the one before it has been printed
     moved_up = (stones.get(now, {}).get("description") or "").startswith(NEXT)
     p = gql("""query($o:String!,$n:Int!){organization(login:$o){projectV2(number:$n){id
@@ -58,7 +72,7 @@ def sync(gh, gql, pages, dry=False):
                               ("organization", "projectV2", "items"), o=ORG, n=PROJECT) if (i["content"] or {}).get("id") and not i["isArchived"]]
     there = {i["content"]["id"] for i in items}
     for issue in pages("""query($q:String!,$after:String){search(query:$q,type:ISSUE,first:100,after:$after){
-      pageInfo{hasNextPage endCursor} nodes{... on Issue{%s}}}}""" % CONTENT, ("search",), q=f"repo:{ORG}/{REPO} is:issue is:open label:idea,proof"):
+      pageInfo{hasNextPage endCursor} nodes{... on Issue{%s}}}}""" % CONTENT, ("search",), q=f"repo:{ORG}/{REPO} is:issue is:open label:{own['cards']}"):
         if issue.get("id") and issue["id"] not in there:
             item = "" if dry else gql("mutation($p:ID!,$c:ID!){addProjectV2ItemById(input:{projectId:$p,contentId:$c}){item{id}}}", p=p["id"], c=issue["id"])["addProjectV2ItemById"]["item"]["id"]
             items.append({"id": item, "fieldValueByName": None, "content": issue})
@@ -69,7 +83,7 @@ def sync(gh, gql, pages, dry=False):
     for i in items:
         issue, was = i["content"], (i["fieldValueByName"] or {}).get("name")
         goes = column({"status": was, "state": issue["state"], "reason": issue["stateReason"], "milestone": (issue["milestone"] or {}).get("title"),
-                       "drafted": "drafted" in {l["name"] for l in issue["labels"]["nodes"]},
+                       "drafted": bool(set(own["texts"]) & {l["name"] for l in issue["labels"]["nodes"]}),
                        "proof": "proof" in {l["name"] for l in issue["labels"]["nodes"]}}, now, moved_up)
         if goes == PROOF and PROOF not in options:
             continue
@@ -90,7 +104,7 @@ def sync(gh, gql, pages, dry=False):
         says = f"{name}. Order: {' '.join(str(i['number']) for i in order[name]) or 'nothing chosen yet'}"
         if n not in stones:
             before = stones.get(n - 1, {}).get("due_on")
-            due = {"due_on": (datetime.fromisoformat(before.replace("Z", "+00:00")) + timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")} if before else {}
+            due = {"due_on": (datetime.fromisoformat(before.replace("Z", "+00:00")) + timedelta(days=own["days"])).strftime("%Y-%m-%dT%H:%M:%SZ")} if before and own["days"] else {}
             count["milestones made"] += 1
             stones[n] = {"number": 0} if dry else gh(f"{repo}/milestones", "--input", "-", body={"title": f"Issue {n}", "description": says, **due})
         elif stones[n].get("description") != says:
@@ -106,9 +120,10 @@ def sync(gh, gql, pages, dry=False):
             count["milestones set"] += 1
             if not dry:
                 gh("-X", "PATCH", f"{repo}/issues/{issue['number']}", "--input", "-", body={"milestone": stones[want]["number"] if want else None})
-    print("Emkay Out Loud: " + ("would do: " if dry else "") + (", ".join(f"{v} {k}" for k, v in count.items() if v) or "nothing to do"))
+    print(f"{own['name']}: " + ("would do: " if dry else "") + (", ".join(f"{v} {k}" for k, v in count.items() if v) or "nothing to do"))
 
 
 if __name__ == "__main__":
     import triage
-    sync(triage.gh, triage.gql, triage.pages)
+    named = [a for a in sys.argv[1:] if not a.startswith("--")]
+    sync(triage.gh, triage.gql, triage.pages, dry="--dry" in sys.argv, paper=named[0] if named else "news")
