@@ -57,6 +57,7 @@ store. Taken so far:
 | `#27AE60` | science practice |
 | `#F39C12` | trivia quiz |
 | `#C2185B` | the house's speakers (media output) |
+| `#00A86B` | this device as a speaker for others (media receiver) |
 | `#7A3E48` | hygge (screensavers) |
 | `#E05C8A` | photo frame |
 | `#00695C` | teach me (fallback-learn) |
