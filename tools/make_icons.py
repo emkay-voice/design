@@ -335,6 +335,12 @@ ICONS = {
         f'<g {W}><rect x="112" y="72" width="216" height="368" rx="34"/><circle cx="220" cy="320" r="68"/>'
         '<circle cx="220" cy="160" r="26"/></g>',
         f'<g {W.replace("26", "22")}><path d="M380 196 q30 60 0 120 M424 156 q52 100 0 200"/></g>'),
+    # a loudspeaker, sound coming in: this device as a speaker for others, Music Assistant
+    # and later Snapcast and AirPlay (ovos-PHAL-plugin-media-receiver)
+    "speaker-receiver": tile("#00A86B",
+        f'<g {W}><rect x="184" y="72" width="216" height="368" rx="34"/><circle cx="292" cy="320" r="68"/>'
+        '<circle cx="292" cy="160" r="26"/></g>',
+        f'<g {W.replace("26", "22")}><path d="M132 196 q30 60 0 120 M88 156 q52 100 0 200"/></g>'),
     # a cooking pot, steam rising: recipes, read a step at a time (ovos-skill-recipe-helper)
     "recipe": tile("#D4483B",
         f'<g {W}><path d="M108 236 H404 V356 Q404 424 336 424 H176 Q108 424 108 356 Z"/>'
